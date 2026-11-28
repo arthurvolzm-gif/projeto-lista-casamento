@@ -5,18 +5,19 @@
   'use strict';
   var PL = window.PL, U = PL.ui, e = PL.esc;
 
+  /* img: foto redonda de cada categoria (ex.: '/img/loja/vestidos.webp') */
   var CATS = [
-    { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente' },
-    { id: 'vestidos', nome: 'Vestidos', icone: 'user' },
-    { id: 'acessorios', nome: 'Acessórios', icone: 'gota' },
-    { id: 'noivo', nome: 'Traje do noivo', icone: 'duo' },
-    { id: 'decoracao', nome: 'Decoração', icone: 'taca' },
-    { id: 'papelaria', nome: 'Papelaria', icone: 'carta' },
-    { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo' },
-    { id: 'festa', nome: 'Pista e saída', icone: 'musica' },
-    { id: 'cha', nome: 'Chá e despedida', icone: 'taca' },
-    { id: 'casa', nome: 'Para sua casa', icone: 'sofa' },
-    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao' }
+    { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente', img: '' },
+    { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '' },
+    { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '' },
+    { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '' },
+    { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '' },
+    { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '' },
+    { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '' },
+    { id: 'festa', nome: 'Pista e saída', icone: 'musica', img: '' },
+    { id: 'cha', nome: 'Chá e despedida', icone: 'taca', img: '' },
+    { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '' },
+    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '' }
   ];
 
   var PRODUTOS = [
@@ -59,7 +60,7 @@
   PL.mod('loja', {
     titulo: 'Lojinha', icone: 'sacola', menu: 'Lojinha',
     render: function () {
-      var cat = PL.temp.lojaCat || 'todos';
+      var cat = PL.temp.lojaCat || 'todos';   /* 'todos' = recomendados (nenhuma bola marcada) */
       var lista = cat === 'todos' ? PRODUTOS : PRODUTOS.filter(function (p) { return p.cat === cat; });
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
@@ -69,9 +70,10 @@
       html += '<section class="loja-promo"><div class="loja-promo-tx"><span class="loja-promo-selo">Exclusivo</span><b>Grupo de promoções <i>para casa nova</i></b>' +
         '<small>Ofertas selecionadas de eletrodomésticos, utensílios, cama, mesa, banho e decoração para montar sua casa.</small></div>' +
         (link ? '<a class="loja-promo-bt" href="' + e(link) + '" target="_blank" rel="noopener">Entrar no grupo</a>' : '<button type="button" class="loja-promo-bt" data-act="grupoEmBreve">Entrar no grupo</button>') + '</section>';
-      html += '<div class="loja-cats">' + [{ id: 'todos', nome: 'Todos' }].concat(CATS).map(function (c) {
-        return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '">' + e(c.nome) + '</button>';
+      html += '<div class="loja-bolas">' + CATS.map(function (c) {
+        return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '"><span class="loja-bola"' + (c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : '') + '>' + (c.img ? '' : PL.ic(c.icone)) + '</span><span class="loja-bola-nome">' + e(c.nome) + '</span></button>';
       }).join('') + '</div>';
+      html += '<h2 class="loja-titulo">' + (cat === 'todos' ? 'Recomendados' : e(nomeCat(cat))) + (cat === 'todos' ? '' : '<button type="button" data-act="lojaCat" data-c="todos">Ver recomendados</button>') + '</h2>';
       html += '<div class="loja-grade">' + lista.map(function (p) {
         return '<button type="button" class="loja-prod" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
           '<span class="loja-img"' + (p.img ? ' style="background-image:url(\'' + e(p.img) + '\')"' : '') + '>' + (p.img ? '' : PL.ic(icCat(p.cat))) + '</span>' +
@@ -82,7 +84,7 @@
       return html;
     }
   });
-  PL.acoes.lojaCat = function (d) { PL.temp.lojaCat = d.c; PL.render(true); window.scrollTo(0, 0); };
+  PL.acoes.lojaCat = function (d) { PL.temp.lojaCat = PL.temp.lojaCat === d.c ? 'todos' : d.c; PL.render(true); };
   PL.acoes.lojaAbrir = function (d) {
     if (!d.link) { PL.toast('Este produto chega em breve na lojinha.'); return; }
     window.open(d.link, '_blank', 'noopener');
