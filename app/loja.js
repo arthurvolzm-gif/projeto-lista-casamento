@@ -7,11 +7,11 @@
 
   /* img: foto redonda de cada categoria (ex.: '/img/loja/vestidos.webp') */
   var CATS = [
-    { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente', img: '' },
-    { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '' },
-    { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '' },
-    { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '' },
-    { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '' },
+    { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente', img: '/img/loja/lembrancinhas.webp' },
+    { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '/img/loja/vestidos.webp' },
+    { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
+    { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
+    { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
     { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '' },
     { id: 'festa', nome: 'Pista e saída', icone: 'musica', img: '' },
