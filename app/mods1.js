@@ -194,10 +194,10 @@
       var partes = [[t.pago, 'var(--ok)'], [t.falta, 'var(--azul)']];
       /* contorno roxo fino só por fora do conjunto (sem linha entre o verde e o azul) */
       var tot = Math.min(C, (t.pago + t.falta) / base * C);
-      /* pontas retas (estilo quadrado); o contorno roxo passa 1,5 além de cada ponta */
-      var ct = tot < C - 3 ? tot + 3 : C;
-      var arcos = (tot > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="butt" stroke-dasharray="' + ct.toFixed(2) + ' ' + (C - ct + 0.01).toFixed(2) + '" stroke-dashoffset="' + (ct < C ? 1.5 : 0) + '" transform="rotate(-90 70 70)"/>' : '') +
+      var arcos = '' +
         partes.map(function (x) { var l = Math.min(x[0] / base * C, C - off); var a = l > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="' + x[1] + '" stroke-width="13" stroke-linecap="butt" stroke-dasharray="' + l.toFixed(2) + ' ' + (C - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : ''; off += l; return a; }).join('');
+      /* roxo só na ponta do azul (a pagar) */
+      if (t.falta > 0 && tot > 0) arcos += '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--acc)" stroke-width="13" stroke-linecap="butt" stroke-dasharray="2 ' + (C - 2).toFixed(2) + '" stroke-dashoffset="' + (-(Math.min(tot, C) - 2)).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
       html += '<section class="fin-hero">' +
         '<div class="fin-topo"><div class="fin-orc"><span>' + (acima ? 'Acima do orçamento' : 'Disponível') + '</span><b class="' + (acima ? 'erro' : '') + '">' + PL.brl(Math.abs(disp)) + '</b>' +
           '<small>' + (orc ? 'de ' + PL.brl(orc) + ' de orçamento' : 'Defina o orçamento') + '</small></div>' +
