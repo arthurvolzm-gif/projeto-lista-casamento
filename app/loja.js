@@ -14,8 +14,6 @@
     { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
     { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '' },
-    { id: 'festa', nome: 'Pista e saída', icone: 'musica', img: '' },
-    { id: 'cha', nome: 'Chá e despedida', icone: 'taca', img: '' },
     { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '' },
     { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '' }
   ];
@@ -45,11 +43,6 @@
     { cat: 'papelaria', nome: 'Livro de assinaturas', img: '', preco: '', link: '' },
     { cat: 'padrinhos', nome: 'Caixa "Quer ser meu padrinho?"', img: '', preco: '', link: '' },
     { cat: 'padrinhos', nome: 'Robes para as madrinhas', img: '', preco: '', link: '' },
-    { cat: 'festa', nome: 'Pétalas para a saída', img: '', preco: '', link: '' },
-    { cat: 'festa', nome: 'Varinhas de LED', img: '', preco: '', link: '' },
-    { cat: 'festa', nome: 'Óculos divertidos', img: '', preco: '', link: '' },
-    { cat: 'cha', nome: 'Kit decoração do chá', img: '', preco: '', link: '' },
-    { cat: 'cha', nome: 'Faixa e tiara de noiva', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Jogo de cama', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Jogo de toalhas', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Jogo de panelas', img: '', preco: '', link: '' },

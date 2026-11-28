@@ -1207,3 +1207,9 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-titulo button{border:0;background:none;font:inherit;font-family:var(--corpo);font-size:12.5px;font-weight:600;color:var(--acc-esc);cursor:pointer;padding:0}
 .loja-bolas button{width:80px}.loja-bola-nome{font-size:11px;overflow-wrap:anywhere}
 .loja-bolas button{width:84px}.loja-bola-nome{overflow-wrap:normal;font-size:11px}
+/* Lojinha: bolas em 2 filas, sem rolar */
+.loja-bolas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 6px;overflow:visible;margin:4px 0 6px;padding:4px 0 8px}
+.loja-bolas button{width:auto;min-width:0}
+.loja-bola{width:min(62px,100%);height:auto;aspect-ratio:1/1}
+.loja-bola-nome{font-size:10.5px}
+@media (min-width:901px){.loja-bolas{grid-template-columns:repeat(9,minmax(0,1fr))}.loja-bola{width:72px}}
