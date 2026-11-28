@@ -15,7 +15,8 @@
     { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '' },
     { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '' },
-    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '' }
+    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '' },
+    { id: 'lembrancas', nome: 'Lembranças', icone: 'foto', img: '' }
   ];
 
   var PRODUTOS = [
@@ -47,7 +48,14 @@
     { cat: 'casa', nome: 'Jogo de toalhas', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Jogo de panelas', img: '', preco: '', link: '' },
     { cat: 'luamel', nome: 'Malas de viagem', img: '', preco: '', link: '' },
-    { cat: 'luamel', nome: 'Nécessaire', img: '', preco: '', link: '' }
+    { cat: 'luamel', nome: 'Nécessaire', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Caixa da aliança para o pedido', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Letreiros para o pedido', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Balões para o pedido', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Porta-retratos', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Álbum do casamento', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Quadro com a data', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Caixa de memórias', img: '', preco: '', link: '' }
   ];
 
   PL.mod('loja', {
