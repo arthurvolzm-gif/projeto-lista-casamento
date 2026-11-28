@@ -192,9 +192,10 @@
       /* destaque: disponível, orçamento e gráfico */
       var base = Math.max(orc, t.prev) || 1, C = 2 * Math.PI * 52, off = 0;
       var partes = [[t.pago, 'var(--ok)'], [t.falta, 'var(--azul)']];
-      var arcos = partes.map(function (x) { var l = x[0] / base * C; var dash = 'stroke-linecap="round" stroke-dasharray="' + Math.max(0, l - 3).toFixed(2) + ' ' + (C - l + 3).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"';
-        /* contorno roxo por baixo de cada parte (verde e azul) */
-        var a = l > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--acc)" stroke-width="18" ' + dash + '/><circle cx="70" cy="70" r="52" fill="none" stroke="' + x[1] + '" stroke-width="13" ' + dash + '/>' : ''; off += l; return a; }).join('');
+      /* contorno roxo fino só por fora do conjunto (sem linha entre o verde e o azul) */
+      var tot = Math.min(C, (t.pago + t.falta) / base * C);
+      var arcos = (tot > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + Math.max(0, tot - 1).toFixed(2) + ' ' + (C - tot + 1).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : '') +
+        partes.map(function (x) { var l = x[0] / base * C; var a = l > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="' + x[1] + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + Math.max(0, l - 1).toFixed(2) + ' ' + (C - l + 1).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : ''; off += l; return a; }).join('');
       html += '<section class="fin-hero">' +
         '<div class="fin-topo"><div class="fin-orc"><span>' + (acima ? 'Acima do orçamento' : 'Disponível') + '</span><b class="' + (acima ? 'erro' : '') + '">' + PL.brl(Math.abs(disp)) + '</b>' +
           '<small>' + (orc ? 'de ' + PL.brl(orc) + ' de orçamento' : 'Defina o orçamento') + '</small></div>' +
