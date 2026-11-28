@@ -12,11 +12,11 @@
     { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
     { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
-    { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '' },
+    { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '/img/loja/papelaria.webp' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '/img/loja/padrinhos.webp' },
-    { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '' },
-    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '' },
-    { id: 'lembrancas', nome: 'Lembranças', icone: 'foto', img: '' }
+    { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '/img/loja/casa.webp' },
+    { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '/img/loja/luamel.webp' },
+    { id: 'lembrancas', nome: 'Lembranças', icone: 'foto', img: '/img/loja/lembrancas.webp' }
   ];
 
   var PRODUTOS = [
