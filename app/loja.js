@@ -70,6 +70,7 @@
     { cat: 'noivo', nome: 'Gravata slim social', vendas: 10000, nota: 4.9, img: '/img/loja/prod/gravata-slim.webp', preco: 'R$ 20,33', link: 'https://meli.la/2vjg8Ez' },
     { cat: 'noivo', nome: 'Gravata slim premium', vendas: 10000, nota: 4.7, img: '/img/loja/prod/gravata-slim-azul.webp', preco: 'R$ 23,08', link: 'https://meli.la/2KZmg2S' },
     { cat: 'noivo', nome: 'Sapato social masculino', vendas: 50000, nota: 4.7, img: '/img/loja/prod/sapato-social.webp', preco: 'R$ 66,40', link: 'https://meli.la/2Y7yQVy' },
+    { cat: 'noivo', nome: 'Sapato social masculino com fivela', vendas: 100, nota: 4.8, img: '/img/loja/prod/sapato-social-2.webp', preco: 'R$ 50,72', link: 'https://meli.la/2koGKBk' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
