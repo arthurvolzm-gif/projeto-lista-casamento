@@ -1215,3 +1215,4 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 @media (min-width:901px){.loja-bolas{grid-template-columns:repeat(10,minmax(0,1fr))}.loja-bola{width:72px}}
 .cer-card[data-to="civil"]{background-position:40% center}
 .loja-img{background-color:#fff}.loja-img[style]{background-size:contain;background-color:#fff}
+.loja-qtd{font-size:11.5px;font-weight:600;color:var(--suave);line-height:1.3}

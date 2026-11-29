@@ -20,25 +20,25 @@
   ];
 
   var PRODUTOS = [
-    { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', link: 'https://meli.la/1ofBAZK' },
-    { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', link: 'https://meli.la/32YQVij' },
-    { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', link: 'https://meli.la/27tnSi7' },
-    { cat: 'lembrancinhas', nome: 'Mini velas aromáticas', img: 'https://http2.mlstatic.com/D_Q_NP_2X_907362-MLB118082356995_092026-E--10-lembrancinha-vela-aromatica-personalizada-organza-e-terco.webp', preco: 'R$ 159,39', link: 'https://meli.la/2K6hzgX' },
-    { cat: 'lembrancinhas', nome: 'Sabonetes artesanais', img: 'https://http2.mlstatic.com/D_Q_NP_2X_690505-MLB121202350125_112026-E-kit-50-lembrancinhas-sabonete-rosa-flor-encontro-mulheres.webp', preco: 'R$ 69,47', link: 'https://meli.la/1zR6nPW' },
-    { cat: 'lembrancinhas', nome: 'Chinelos para a pista', img: 'https://http2.mlstatic.com/D_Q_NP_2X_869841-MLB118274918429_092026-E--10-pares-chinelos-personalizados-casamento-aniversario.webp', preco: 'R$ 199,00', link: 'https://meli.la/31EbDpz' },
-    { cat: 'lembrancinhas', nome: 'Mudas de plantas em tubete', img: 'https://http2.mlstatic.com/D_Q_NP_2X_624735-MLB116418876538_092026-E--10-mudas-mini-suculentas-coloridas-lembrancinha-presente.webp', preco: 'R$ 38,70', link: 'https://meli.la/2wrt6JQ' },
-    { cat: 'lembrancinhas', nome: 'Sachês perfumados', img: 'https://http2.mlstatic.com/D_Q_NP_2X_724755-MLB89837760484_082025-E.webp', preco: 'R$ 41,00', link: 'https://meli.la/2A1shYo' },
-    { cat: 'lembrancinhas', nome: 'Mini garrafas de cachaça ou licor', img: 'https://http2.mlstatic.com/D_Q_NP_2X_645905-MLB100759002495_122025-E-kit-40-mini.webp', preco: 'R$ 71,24', link: 'https://meli.la/2JjPGR4' },
-    { cat: 'lembrancinhas', nome: 'Caixinhas para bem-casados', img: 'https://http2.mlstatic.com/D_Q_NP_2X_858816-MLB69456717264_052023-E.webp', preco: 'R$ 56,90', link: 'https://meli.la/2vwdsPz' },
-    { cat: 'lembrancinhas', nome: 'Tubetes personalizados', img: '/img/loja/prod/tubetes.webp', preco: 'R$ 32,10', link: 'https://meli.la/1Q6wYHX' },
-    { cat: 'lembrancinhas', nome: 'Mini álcool em gel', img: '/img/loja/prod/alcool-gel.webp', preco: 'R$ 78,50', link: 'https://meli.la/1Mm7gRv' },
-    { cat: 'lembrancinhas', nome: 'Leques', img: 'https://http2.mlstatic.com/D_Q_NP_2X_778177-MLA119363955508_112026-E.webp', preco: 'R$ 51,20', link: 'https://meli.la/2VT6NSB' },
-    { cat: 'lembrancinhas', nome: 'Imãs de geladeira', img: 'https://http2.mlstatic.com/D_Q_NP_2X_885014-MLB76600291065_052024-E--ima-de-geladeira-personalizado-lembrancinha-30-unidades.webp', preco: 'R$ 49,80', link: 'https://meli.la/2k5XxyH' },
-    { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', link: 'https://meli.la/2JQ6V8r' },
-    { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', link: 'https://meli.la/1MDGBGZ' },
-    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', link: 'https://meli.la/1Kb9Jxf' },
-    { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', link: 'https://meli.la/12aPyga' },
-    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', link: 'https://meli.la/1x1sW2E' },
+    { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
+    { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
+    { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
+    { cat: 'lembrancinhas', nome: 'Mini velas aromáticas', img: 'https://http2.mlstatic.com/D_Q_NP_2X_907362-MLB118082356995_092026-E--10-lembrancinha-vela-aromatica-personalizada-organza-e-terco.webp', preco: 'R$ 159,39', qtd: '10 unidades', link: 'https://meli.la/2K6hzgX' },
+    { cat: 'lembrancinhas', nome: 'Sabonetes artesanais', img: 'https://http2.mlstatic.com/D_Q_NP_2X_690505-MLB121202350125_112026-E-kit-50-lembrancinhas-sabonete-rosa-flor-encontro-mulheres.webp', preco: 'R$ 69,47', qtd: '50 unidades', link: 'https://meli.la/1zR6nPW' },
+    { cat: 'lembrancinhas', nome: 'Chinelos para a pista', img: 'https://http2.mlstatic.com/D_Q_NP_2X_869841-MLB118274918429_092026-E--10-pares-chinelos-personalizados-casamento-aniversario.webp', preco: 'R$ 199,00', qtd: '10 pares', link: 'https://meli.la/31EbDpz' },
+    { cat: 'lembrancinhas', nome: 'Mudas de plantas em tubete', img: 'https://http2.mlstatic.com/D_Q_NP_2X_624735-MLB116418876538_092026-E--10-mudas-mini-suculentas-coloridas-lembrancinha-presente.webp', preco: 'R$ 38,70', qtd: '10 mudas de suculentas', link: 'https://meli.la/2wrt6JQ' },
+    { cat: 'lembrancinhas', nome: 'Sachês perfumados', img: 'https://http2.mlstatic.com/D_Q_NP_2X_724755-MLB89837760484_082025-E.webp', preco: 'R$ 41,00', qtd: '5 unidades de 10g', link: 'https://meli.la/2A1shYo' },
+    { cat: 'lembrancinhas', nome: 'Mini garrafas de cachaça ou licor', img: 'https://http2.mlstatic.com/D_Q_NP_2X_645905-MLB100759002495_122025-E-kit-40-mini.webp', preco: 'R$ 71,24', qtd: '100 garrafinhas PVC 50ml (vazias)', link: 'https://meli.la/2JjPGR4' },
+    { cat: 'lembrancinhas', nome: 'Caixinhas para bem-casados', img: 'https://http2.mlstatic.com/D_Q_NP_2X_858816-MLB69456717264_052023-E.webp', preco: 'R$ 56,90', qtd: '100 caixinhas', link: 'https://meli.la/2vwdsPz' },
+    { cat: 'lembrancinhas', nome: 'Tubetes personalizados', img: '/img/loja/prod/tubetes.webp', preco: 'R$ 32,10', qtd: '50 tubetes acrílicos 8cm', link: 'https://meli.la/1Q6wYHX' },
+    { cat: 'lembrancinhas', nome: 'Mini álcool em gel', img: '/img/loja/prod/alcool-gel.webp', preco: 'R$ 78,50', qtd: '50 unidades', link: 'https://meli.la/1Mm7gRv' },
+    { cat: 'lembrancinhas', nome: 'Leques', img: 'https://http2.mlstatic.com/D_Q_NP_2X_778177-MLA119363955508_112026-E.webp', preco: 'R$ 51,20', qtd: '12 leques de madeira', link: 'https://meli.la/2VT6NSB' },
+    { cat: 'lembrancinhas', nome: 'Imãs de geladeira', img: 'https://http2.mlstatic.com/D_Q_NP_2X_885014-MLB76600291065_052024-E--ima-de-geladeira-personalizado-lembrancinha-30-unidades.webp', preco: 'R$ 49,80', qtd: '30 unidades', link: 'https://meli.la/2k5XxyH' },
+    { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
+    { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', qtd: '100 caixinhas 5x5cm', link: 'https://meli.la/1MDGBGZ' },
+    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
+    { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
+    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
     { cat: 'vestidos', nome: 'Vestido para o civil', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Segundo look para a festa', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Vestido para o chá', img: '', preco: '', link: '' },
@@ -94,6 +94,7 @@
         return '<button type="button" class="loja-prod" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
           '<span class="loja-img"' + (p.img ? ' style="background-image:url(\'' + e(p.img) + '\')"' : '') + '>' + (p.img ? '' : PL.ic(icCat(p.cat))) + '</span>' +
           '<span class="loja-info"><small>' + e(nomeCat(p.cat)) + '</small><b>' + e(p.nome) + '</b>' +
+          (p.qtd ? '<span class="loja-qtd">' + e(p.qtd) + '</span>' : '') +
           (p.preco ? '<span class="loja-preco">' + e(p.preco) + '</span>' : '') +
           '<span class="loja-ver">' + (p.link ? 'Ver na loja' : 'Em breve') + '</span></span></button>';
       }).join('') + '</div>';
