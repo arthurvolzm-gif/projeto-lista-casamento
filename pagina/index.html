@@ -297,8 +297,8 @@ header{position:sticky;top:0;z-index:40}
 .passos3 h3{font-size:clamp(20px,4.6vw,27px);font-weight:800;margin-top:4px}
 .passos3 p{font-size:14.5px;color:var(--suave);margin-top:4px}
 .c3 .fone{margin:0;flex:none;width:min(320px,60vw,calc((100svh - 170px) * .49))}
-.c3 .fone img{opacity:0;transition:opacity .45s}
-.c3 .fone img.on{opacity:1}
+.c3 .fone img[data-p]{opacity:0;transition:opacity .45s}
+.c3 .fone img[data-p].on{opacity:1}
 @media (max-width:760px){
   .pilha-area{flex-direction:column;gap:10px;margin-top:1vh}
   .pilha{height:min(300px,40vh)}
@@ -338,6 +338,17 @@ body{background:#f8f7fc}
 #planos{padding-top:30px}
 #planos+section{padding-top:0}
 section[style*="padding-top:0"]{padding-bottom:34px}
+/* animação das telas: o vídeo fica só na área da tela, e a moldura do celular vai por cima */
+.fone .tela-anim{position:absolute;overflow:hidden;border-radius:7% / 3.3%;opacity:0;pointer-events:none}
+.fone .tela-anim.on{opacity:1}
+.fone .tela-anim video{display:block;width:100%;height:100%;object-fit:fill}
+.fone img.moldura{z-index:2;pointer-events:none}
+/* cena 2: Cerimônia */
+.c2-txt{max-width:520px}
+.c2 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.c2 h2{margin-top:4px}
+#fone2{margin-top:2.4vh;width:min(300px,62vw,calc((100svh - 310px) * .49))}
+.sem-anim #fone2{width:min(300px,70vw)}
 /* barra de passos (cena 3) */
 .c3{flex-direction:column;gap:18px}
 .passos-bar{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;margin:0 auto}
@@ -377,28 +388,15 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 </section>
 
 <section class="cena c2" id="cena2">
-  <h2>Veja o casamento inteiro <em>de uma vez</em></h2>
-  <div class="pilha-area">
-    <div class="pilha"><div class="pilha-in">
-      <div class="camada" data-i="0" data-o="7"><img src="/img/pagina/camada-enxoval.webp?v=2" alt="Enxoval da casa nova no app" loading="lazy" width="460" height="323"></div>
-      <div class="camada" data-i="1" data-o="6"><img src="/img/pagina/camada-votos.webp?v=2" alt="Votos dos noivos" loading="lazy" width="460" height="570"></div>
-      <div class="camada" data-i="2" data-o="5"><img src="/img/pagina/camada-cortejo.webp" alt="Ordem de entrada do cortejo" loading="lazy" width="460" height="545"></div>
-      <div class="camada" data-i="3" data-o="4"><img src="/img/pagina/camada-luamel.webp?v=2" alt="Lua de mel no app" loading="lazy" width="460" height="323"></div>
-      <div class="camada" data-i="4" data-o="3"><img class="meio" src="/img/pagina/camada-mural.webp?v=2" alt="Mural com fotos de inspiração" loading="lazy" width="460" height="369"></div>
-      <div class="camada" data-i="5" data-o="2"><img src="/img/pagina/camada-mesas.webp" alt="Mapa de mesas com convidados" loading="lazy" width="460" height="333"></div>
-      <div class="camada" data-i="6" data-o="1"><img src="/img/pagina/camada-cerimonia.webp" alt="Aba Cerimônia do app" loading="lazy" width="460" height="323"></div>
-      <div class="camada" data-i="7" data-o="0"><img src="/img/pagina/camada-contagem.webp?v=2" alt="Contagem regressiva do casamento" loading="lazy" width="460" height="323"></div>
-    </div></div>
-    <ul class="rotulos">
-      <li data-o="0"><i></i><span><b>Contagem regressiva</b><small>Quanto falta para o grande dia</small></span></li>
-      <li data-o="1"><i></i><span><b>Cerimônia</b><small>Convidados, padrinhos, convites e cada detalhe do grande dia</small></span></li>
-      <li data-o="2"><i></i><span><b>Mapa de mesas</b><small>Quem senta em cada mesa</small></span></li>
-      <li data-o="3"><i></i><span><b>Mural de inspiração</b><small>As referências de cada parte do casamento</small></span></li>
-      <li data-o="4"><i></i><span><b>Lua de mel</b><small>Destino, datas, reservas e o que preparar antes de viajar</small></span></li>
-      <li data-o="5"><i></i><span><b>Ordem de entrada</b><small>Quem entra e em que ordem na cerimônia</small></span></li>
-      <li data-o="6"><i></i><span><b>Votos</b><small>Um espaço só seu para guardar pensamentos, emoções e lembranças desta fase tão especial.</small></span></li>
-      <li data-o="7"><i></i><span><b>Enxoval da casa nova</b><small>O que comprar para cada cômodo da casa nova</small></span></li>
-    </ul>
+  <div class="c2-txt">
+    <span class="k">Cerimônia</span>
+    <h2>Cuide de cada detalhe <em>da cerimônia</em></h2>
+    <p class="sub">Do cortejo à lua de mel: mapa de mesas, votos, playlist, chás, mural, civil e enxoval, tudo na mesma aba.</p>
+  </div>
+  <div class="fone" id="fone2">
+    <img src="/img/pagina/fone-cerimonia.webp?v=4" alt="Aba Cerimônia do app, do cortejo à lua de mel" loading="lazy" width="560" height="1146">
+    <div class="tela-anim" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-cer.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+    <img class="moldura" src="/img/pagina/moldura.webp?v=1" alt="" width="560" height="1146" aria-hidden="true">
   </div>
 </section>
 
@@ -409,13 +407,17 @@ section[style*="padding-top:0"]{padding-bottom:34px}
       <li data-p="0"><span class="k">Finanças</span><h3>Controle cada gasto</h3><p>O valor de cada custo, o que já foi pago e quanto ainda sobra do orçamento + a organização de cada gasto e fornecedores da festa.</p></li>
       <li data-p="1"><span class="k">Convidados</span><h3>Controle os convidados</h3><p>Lista de presença, ordem de entrada e organização do mapa das mesas.</p></li>
       <li data-p="2"><span class="k">Tarefas</span><h3>Não perca nenhum prazo</h3><p>Acompanhe os prazos e organize cada tarefa do seu casamento.</p></li>
-      <li data-p="3"><span class="k">Cerimônia</span><h3>Cuide de cada detalhe da cerimônia</h3><p>Do cortejo à lua de mel: mapa de mesas, votos, playlist, chás, mural, civil e enxoval, tudo na mesma aba.</p></li>
+      <li data-p="3"><span class="k">Lojinha</span><h3>Encontre o que falta para o grande dia</h3><p>Vestidos, traje do noivo, acessórios, lembrancinhas e itens para a casa nova, com o link direto da loja.</p></li>
     </ul>
     <div class="fone" id="fone3">
       <img data-p="0" src="/img/pagina/fone-financeiro.webp?v=4" alt="Tela do financeiro" loading="lazy" width="560" height="1146">
       <img data-p="1" src="/img/pagina/fone-convidados.webp?v=4" alt="Tela da lista de convidados" loading="lazy" width="560" height="1146">
       <img data-p="2" src="/img/pagina/fone-tarefas.webp?v=2" alt="Tela das tarefas por mês" loading="lazy" width="560" height="1146">
-      <img data-p="3" src="/img/pagina/fone-cerimonia.webp?v=4" alt="Tela da playlist na aba Cerimônia" loading="lazy" width="560" height="1146">
+      <img data-p="3" src="/img/pagina/fone-loja.webp?v=1" alt="Tela da Lojinha do app" loading="lazy" width="560" height="1146">
+      <div class="tela-anim" data-v="0" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-fin.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="1" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-conv.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="3" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-loja.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <img class="moldura" src="/img/pagina/moldura.webp?v=1" alt="" width="560" height="1146" aria-hidden="true">
     </div>
   </div>
 </section>
@@ -561,10 +563,24 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 /* Cenas animadas pela rolagem. Sem GSAP ou com "reduzir movimento", a página fica parada e completa. */
 window.addEventListener('DOMContentLoaded', function () {
   var calma = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var p3 = document.querySelectorAll('.passos3 li'), t3 = document.querySelectorAll('#fone3 img'), r2 = document.querySelectorAll('.rotulos li');
+  var p3 = document.querySelectorAll('.passos3 li'), t3 = document.querySelectorAll('#fone3 img[data-p]'), v3 = document.querySelectorAll('#fone3 .tela-anim'), r2 = document.querySelectorAll('.rotulos li');
   var pbB = document.querySelectorAll('.pb-bola'), pbL = document.querySelectorAll('.pb-linha i');
   function barra(prog) { var t = prog * 4; pbB.forEach(function (b, k) { b.classList.toggle('on', t >= k); }); pbL.forEach(function (l, k) { l.style.width = Math.max(0, Math.min(1, t - k)) * 100 + '%'; }); }
-  function passo(n) { p3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); }); t3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); }); }
+  /* vídeo da tela: volta ao começo e toca uma vez; se o navegador não deixar tocar, fica o print parado */
+  function tocar(box) {
+    var v = box.querySelector('video'); if (!v) return;
+    try { v.currentTime = 0; } catch (e) {}
+    box.classList.add('on');
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () { box.classList.remove('on'); });
+  }
+  function parar(box) { box.classList.remove('on'); var v = box.querySelector('video'); if (v) v.pause(); }
+  var atual = -1;
+  function passo(n, anima) {
+    p3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); }); t3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); });
+    if (!anima || n === atual) return;
+    atual = n;
+    v3.forEach(function (b) { if (+b.dataset.v === n) tocar(b); else parar(b); });
+  }
   passo(0);
   if (calma || !window.gsap || !window.ScrollTrigger) { document.body.classList.add('sem-anim'); r2.forEach(function (x) { x.classList.add('on'); }); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -614,69 +630,21 @@ window.addEventListener('DOMContentLoaded', function () {
   tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
   gsap.fromTo('#cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none', stagger: .08,
     scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: 1 } });
-  gsap.fromTo('.pilha-area', { opacity: 0, y: 70, scale: .85 }, { opacity: 1, y: 0, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: 1 } });
-
-  /* cena 2: o app se abre em camadas, com o nome de cada parte */
-  var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length;
-  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: '+=200%', scrub: 1, pin: true, invalidateOnRefresh: true,
-    onUpdate: function (st) { var k = Math.floor(st.progress * 2.4 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
-  tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
-  cams.forEach(function (c) { var i = +c.dataset.i; tl2.to(c, { z: (i - (NC - 1) / 2) * gap * 2, y: '-50%', ease: 'none', duration: .7 }, .25); });
-  /* final: os títulos e os tópicos somem e as camadas se espalham em grade, 2 por linha, ocupando a tela */
-  /* a grade fica entre o subtítulo e os tópicos (no computador, à esquerda dos tópicos) */
-  var gy = function (el) { return gsap.getProperty(el, 'y') || 0; }, gx = function (el) { return gsap.getProperty(el, 'x') || 0; };
-  function desceRot() {
-    if (!cel) return 0;
-    var sec = document.getElementById('cena2').getBoundingClientRect(), r = document.querySelector('.rotulos'), b = r.getBoundingClientRect();
-    return (innerHeight - 14) - (b.bottom - sec.top - gy(r));
-  }
-  function espaco() {
-    var sec = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), pl = pe.getBoundingClientRect();
-    var sub = document.querySelector('#cena2 .sub') || document.querySelector('#cena2 h2'), sb = sub.getBoundingClientRect(), r = document.querySelector('.rotulos'), rb = r.getBoundingClientRect();
-    var ini = sb.bottom - sec.top - gy(sub) + (cel ? 12 : 18);
-    var fim = cel ? (rb.top - sec.top - gy(r)) + desceRot() - 12 : innerHeight - 14;
-    return { h: fim - ini, ini: ini, dy: (ini + fim) / 2 - (pl.top + pl.height / 2 - sec.top - gy(pe)) };
-  }
-  function zona() {
-    var a = document.getElementById('cena2').getBoundingClientRect();
-    if (cel) return { cx: a.left + a.width / 2, larg: Math.min(innerWidth - 16, 1000) };
-    var rl = document.querySelector('.rotulos').getBoundingClientRect().left, L = a.left + 24, R = rl - 28;
-    return { cx: (L + R) / 2, larg: Math.min(R - L, 1000) };
-  }
-  var alturaGrade = 0;
-  function grade(c) {
-    var W = c.offsetWidth, g = cel ? 8 : 12, linhas = Math.ceil(NC / 2), larg = zona().larg, k = (larg / 2 - g / 2) / W;
-    var bruto = function (l) { return Math.max.apply(null, cams.filter(function (x) { return Math.floor(+x.dataset.o / 2) === l; }).map(function (x) { return x.offsetHeight; })); };
-    var soma = 0; for (var q = 0; q < linhas; q++) soma += bruto(q);
-    k = Math.min(k, (espaco().h - g * (linhas - 1)) / soma);
-    var cel1 = W * k, pos = +c.dataset.o, col = pos % 2, lin = Math.floor(pos / 2), alt = [];
-    for (var l = 0; l < linhas; l++) alt.push(bruto(l) * k);
-    var total = alt.reduce(function (s, v) { return s + v; }, 0) + g * (linhas - 1), topo = -total / 2;
-    for (var m = 0; m < lin; m++) topo += alt[m] + g;
-    alturaGrade = total;
-    return { k: k, x: (col ? 1 : -1) * (cel1 / 2 + g / 2), y: topo + alt[lin] / 2 };
-  }
-  function centro() { var pe = document.querySelector('.pilha'), p = pe.getBoundingClientRect(); return zona().cx - (p.left + p.width / 2 - gx(pe)); }
-  tl2.add(function () { r2.forEach(function (li) { li.classList.add('on'); }); }, .95)
-     /* os textos ficam, só ficam mais claros; no celular os tópicos descem para o pé da tela e abrem espaço para a grade */
-     .to('#cena2 h2, #cena2 .sub, .rotulos', { opacity: .5, ease: 'power2.inOut', duration: .5 }, 1.05)
-     .to('.rotulos', { y: desceRot, ease: 'power2.inOut', duration: .6 }, 1.1);
-  tl2.to('.pilha', { scale: 1, x: centro, y: function () { return espaco().dy; }, ease: 'power2.inOut', duration: .6 }, 1.1)
-     .to('.pilha-in', { rotateX: 0, rotateZ: 0, ease: 'power2.inOut', duration: .6 }, 1.1);
-  cams.forEach(function (c) {
-    tl2.to(c, { z: 0, scale: function () { return grade(c).k; }, x: function () { return grade(c).x; }, y: function () { return grade(c).y; }, yPercent: -50,
-      boxShadow: '0 14px 28px -16px rgba(40,10,90,.45)', ease: 'power2.inOut', duration: .6 }, 1.1);
-  });
-  tl2.to({}, { duration: .45 });
-  /* ligação 2 → 3: a grade se junta no centro e encolhe, virando o celular da próxima cena */
-  tl2.to(cams, { x: 0, y: 0, scale: .25, opacity: 0, rotation: function (i) { return (i % 2 ? 6 : -6); }, ease: 'power2.in', duration: .45 }, '>')
-  tl2.to('.pilha', { x: 0, y: 0, ease: 'power2.in', duration: .45 }, '<');
-  tl2.to('#cena2 h2, #cena2 .sub, .rotulos', { opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: .45 }, '<');
+  /* cena 2: o celular da Cerimônia entra, fica parado um trecho e a tela anima como no app */
+  gsap.fromTo('#fone2', { opacity: 0, y: 120, scale: .6, rotateY: -22 }, { opacity: 1, y: 0, scale: 1, rotateY: 0, ease: 'none',
+    scrollTrigger: { trigger: '#cena2', start: 'top 95%', end: 'top 15%', scrub: 1 } });
+  var cer = document.querySelector('#fone2 .tela-anim');
+  ScrollTrigger.create({ trigger: '#cena2', start: 'top 25%', end: 'bottom top',
+    onEnter: function () { tocar(cer); }, onEnterBack: function () { tocar(cer); }, onLeaveBack: function () { parar(cer); } });
+  ScrollTrigger.create({ trigger: '#cena2', start: 'top top', end: '+=70%', pin: true });
+  /* ligação 2 → 3: o celular sobe e some enquanto o passo a passo chega */
+  gsap.to('#cena2 .c2-txt, #fone2', { opacity: 0, y: -60, filter: 'blur(6px)', ease: 'none',
+    scrollTrigger: { trigger: '#cena3', start: 'top 95%', end: 'top 45%', scrub: 1 } });
 
   /* cena 3: a tela do celular troca a cada passo */
   ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: '+=190%', pin: true, scrub: true,
-    onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4))); barra(st.progress); } });
+    onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
+    onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
   barra(0);
   gsap.fromTo('#fone3', { y: 120, opacity: 0, scale: .55, rotateY: 22 }, { y: 0, opacity: 1, scale: 1, rotateY: 0, ease: 'none',
     scrollTrigger: { trigger: '#cena3', start: 'top 100%', end: 'top 25%', scrub: 1 } });
