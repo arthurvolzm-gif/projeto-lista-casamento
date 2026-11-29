@@ -20,9 +20,9 @@
   ];
 
   var PRODUTOS = [
-    { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
-    { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
-    { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
+    { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', vendas: 1000, img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
+    { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', vendas: 1000, img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
+    { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', vendas: 1000, img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
     { cat: 'lembrancinhas', nome: 'Mini velas aromáticas', img: 'https://http2.mlstatic.com/D_Q_NP_2X_907362-MLB118082356995_092026-E--10-lembrancinha-vela-aromatica-personalizada-organza-e-terco.webp', preco: 'R$ 159,39', qtd: '10 unidades', link: 'https://meli.la/2K6hzgX' },
     { cat: 'lembrancinhas', nome: 'Sabonetes artesanais', img: 'https://http2.mlstatic.com/D_Q_NP_2X_690505-MLB121202350125_112026-E-kit-50-lembrancinhas-sabonete-rosa-flor-encontro-mulheres.webp', preco: 'R$ 69,47', qtd: '50 unidades', link: 'https://meli.la/1zR6nPW' },
     { cat: 'lembrancinhas', nome: 'Chinelos para a pista', img: 'https://http2.mlstatic.com/D_Q_NP_2X_869841-MLB118274918429_092026-E--10-pares-chinelos-personalizados-casamento-aniversario.webp', preco: 'R$ 199,00', qtd: '10 pares', link: 'https://meli.la/31EbDpz' },
@@ -38,7 +38,7 @@
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', qtd: '100 caixinhas 5x5cm', link: 'https://meli.la/1MDGBGZ' },
     { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
     { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
-    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
+    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
     { cat: 'vestidos', nome: 'Vestido para o civil', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Segundo look para a festa', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Vestido para o chá', img: '', preco: '', link: '' },
@@ -50,7 +50,7 @@
     { cat: 'noivo', nome: 'Gravata-borboleta', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
-    { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
+    { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
     { cat: 'decoracao', nome: 'Placa de boas-vindas', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Números de mesa', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Velas e lanternas', img: '', preco: '', link: '' },
@@ -60,26 +60,26 @@
     { cat: 'papelaria', nome: 'Livro de assinaturas', img: '', preco: '', link: '' },
     { cat: 'padrinhos', nome: 'Caixa "Quer ser meu padrinho?"', img: '', preco: '', link: '' },
     { cat: 'padrinhos', nome: 'Robes para as madrinhas', img: '', preco: '', link: '' },
-    { cat: 'casa', nome: 'Air fryer oven 15 litros Philco', img: '/img/loja/prod/airfryer.webp', preco: 'R$ 492,91', link: 'https://meli.la/1FayS42' },
-    { cat: 'casa', nome: 'Jogo de jantar 10 peças', img: '/img/loja/prod/jogo-jantar.webp', preco: 'R$ 159,90', link: 'https://meli.la/1w9CSbc' },
-    { cat: 'casa', nome: 'Espelho 60x40 com LED', img: '/img/loja/prod/espelho.webp', preco: 'R$ 131,90', link: 'https://meli.la/1KwK3Y1' },
-    { cat: 'casa', nome: 'Smart TV 40" Roku AOC', img: '/img/loja/prod/smart-tv.webp', preco: 'R$ 1.499,00', link: 'https://meli.la/2xHytiJ' },
-    { cat: 'casa', nome: 'Sanduicheira Mondial', img: '/img/loja/prod/sanduicheira.webp', preco: 'R$ 108,76', link: 'https://meli.la/1TyFkTt' },
-    { cat: 'casa', nome: 'Jogo de lençol 4 peças percal', img: '/img/loja/prod/lencol.webp', preco: 'R$ 64,84', link: 'https://meli.la/28knbKg' },
-    { cat: 'casa', nome: 'Garrafa térmica nórdica 1L', img: '/img/loja/prod/garrafa-termica.webp', preco: 'R$ 54,99', link: 'https://meli.la/1QpKup9' },
-    { cat: 'casa', nome: 'Lava e seca LG 14kg', img: '/img/loja/prod/lava-seca.webp?v=2', preco: 'R$ 6.015,00', link: 'https://meli.la/1tyhVKK' },
-    { cat: 'casa', nome: 'Cafeteira italiana 6 xícaras', img: '/img/loja/prod/cafeteira-italiana.webp', preco: 'R$ 52,99', link: 'https://meli.la/1VtRxjh' },
-    { cat: 'casa', nome: 'Air fryer Philco 6,5 litros', img: '/img/loja/prod/airfryer-65.webp', preco: 'R$ 318,66', link: 'https://meli.la/1efejcr' },
-    { cat: 'casa', nome: 'Manta para sofá 240x180', img: '/img/loja/prod/manta-sofa.webp', preco: 'R$ 39,98', link: 'https://meli.la/14Ftsjx' },
-    { cat: 'casa', nome: 'Aparelho de jantar 30 peças', img: '/img/loja/prod/aparelho-jantar-30.webp', preco: 'R$ 75,04', link: 'https://meli.la/2QLrKut' },
-    { cat: 'casa', nome: 'Espelho oval 100x40', img: '/img/loja/prod/espelho-oval.webp', preco: 'R$ 86,90', link: 'https://meli.la/1y9cbAC' },
-    { cat: 'casa', nome: 'Geladeira Brastemp 3 portas 630L', img: '/img/loja/prod/geladeira.webp', preco: 'R$ 6.584,00', link: 'https://meli.la/2afWcfc' },
-    { cat: 'casa', nome: 'Ventilador de coluna Ventisol 30cm', img: '/img/loja/prod/ventilador.webp', preco: 'R$ 174,26', link: 'https://meli.la/24gSwFs' },
-    { cat: 'casa', nome: 'Cama box baú casal com colchão', img: '/img/loja/prod/cama-box.webp', preco: 'R$ 395,00', link: 'https://meli.la/2yh3tjB' },
-    { cat: 'casa', nome: 'Espelho redondo 50cm com LED', img: '/img/loja/prod/espelho-redondo.webp', preco: 'R$ 64,60', link: 'https://meli.la/2hHydiW' },
-    { cat: 'casa', nome: 'Jogo de toalhas Camesa 4 peças', img: '/img/loja/prod/toalha-camesa.webp', preco: 'R$ 83,61', link: 'https://meli.la/34193Ep' },
-    { cat: 'casa', nome: 'Jogo de toalhas Buddemeyer', img: '/img/loja/prod/toalha-buddemeyer.webp', preco: 'R$ 179,91', link: 'https://meli.la/1YTWcjk' },
-    { cat: 'casa', nome: 'Jogo de panelas Tramontina 5 peças', img: '/img/loja/prod/panelas.webp', preco: 'R$ 533,49', link: 'https://meli.la/2haPYrP' },
+    { cat: 'casa', nome: 'Air fryer oven 15 litros Philco', vendas: 10000, img: '/img/loja/prod/airfryer.webp', preco: 'R$ 492,91', link: 'https://meli.la/1FayS42' },
+    { cat: 'casa', nome: 'Jogo de jantar 10 peças', vendas: 1000, img: '/img/loja/prod/jogo-jantar.webp', preco: 'R$ 159,90', link: 'https://meli.la/1w9CSbc' },
+    { cat: 'casa', nome: 'Espelho 60x40 com LED', vendas: 500, img: '/img/loja/prod/espelho.webp', preco: 'R$ 131,90', link: 'https://meli.la/1KwK3Y1' },
+    { cat: 'casa', nome: 'Smart TV 40" Roku AOC', vendas: 10000, img: '/img/loja/prod/smart-tv.webp', preco: 'R$ 1.499,00', link: 'https://meli.la/2xHytiJ' },
+    { cat: 'casa', nome: 'Sanduicheira Mondial', vendas: 50000, img: '/img/loja/prod/sanduicheira.webp', preco: 'R$ 108,76', link: 'https://meli.la/1TyFkTt' },
+    { cat: 'casa', nome: 'Jogo de lençol 4 peças percal', vendas: 100, img: '/img/loja/prod/lencol.webp', preco: 'R$ 64,84', link: 'https://meli.la/28knbKg' },
+    { cat: 'casa', nome: 'Garrafa térmica nórdica 1L', vendas: 5000, img: '/img/loja/prod/garrafa-termica.webp', preco: 'R$ 54,99', link: 'https://meli.la/1QpKup9' },
+    { cat: 'casa', nome: 'Lava e seca LG 14kg', vendas: 1000, img: '/img/loja/prod/lava-seca.webp?v=2', preco: 'R$ 6.015,00', link: 'https://meli.la/1tyhVKK' },
+    { cat: 'casa', nome: 'Cafeteira italiana 6 xícaras', vendas: 1000, img: '/img/loja/prod/cafeteira-italiana.webp', preco: 'R$ 52,99', link: 'https://meli.la/1VtRxjh' },
+    { cat: 'casa', nome: 'Air fryer Philco 6,5 litros', vendas: 10000, img: '/img/loja/prod/airfryer-65.webp', preco: 'R$ 318,66', link: 'https://meli.la/1efejcr' },
+    { cat: 'casa', nome: 'Manta para sofá 240x180', vendas: 5000, img: '/img/loja/prod/manta-sofa.webp', preco: 'R$ 39,98', link: 'https://meli.la/14Ftsjx' },
+    { cat: 'casa', nome: 'Aparelho de jantar 30 peças', vendas: 5000, img: '/img/loja/prod/aparelho-jantar-30.webp', preco: 'R$ 75,04', link: 'https://meli.la/2QLrKut' },
+    { cat: 'casa', nome: 'Espelho oval 100x40', vendas: 5000, img: '/img/loja/prod/espelho-oval.webp', preco: 'R$ 86,90', link: 'https://meli.la/1y9cbAC' },
+    { cat: 'casa', nome: 'Geladeira Brastemp 3 portas 630L', vendas: 500, img: '/img/loja/prod/geladeira.webp', preco: 'R$ 6.584,00', link: 'https://meli.la/2afWcfc' },
+    { cat: 'casa', nome: 'Ventilador de coluna Ventisol 30cm', vendas: 50000, img: '/img/loja/prod/ventilador.webp', preco: 'R$ 174,26', link: 'https://meli.la/24gSwFs' },
+    { cat: 'casa', nome: 'Cama box baú casal com colchão', vendas: 1000, img: '/img/loja/prod/cama-box.webp', preco: 'R$ 395,00', link: 'https://meli.la/2yh3tjB' },
+    { cat: 'casa', nome: 'Espelho redondo 50cm com LED', vendas: 10000, img: '/img/loja/prod/espelho-redondo.webp', preco: 'R$ 64,60', link: 'https://meli.la/2hHydiW' },
+    { cat: 'casa', nome: 'Jogo de toalhas Camesa 4 peças', vendas: 5000, img: '/img/loja/prod/toalha-camesa.webp', preco: 'R$ 83,61', link: 'https://meli.la/34193Ep' },
+    { cat: 'casa', nome: 'Jogo de toalhas Buddemeyer', vendas: 10000, img: '/img/loja/prod/toalha-buddemeyer.webp', preco: 'R$ 179,91', link: 'https://meli.la/1YTWcjk' },
+    { cat: 'casa', nome: 'Jogo de panelas Tramontina 5 peças', vendas: 10000, img: '/img/loja/prod/panelas.webp', preco: 'R$ 533,49', link: 'https://meli.la/2haPYrP' },
     { cat: 'luamel', nome: 'Malas de viagem', img: '', preco: '', link: '' },
     { cat: 'luamel', nome: 'Nécessaire', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Caixa da aliança para o pedido', img: '', preco: '', link: '' },
@@ -95,7 +95,10 @@
     titulo: 'Lojinha', icone: 'sacola', menu: 'Lojinha',
     render: function () {
       var cat = PL.temp.lojaCat || 'todos';   /* 'todos' = recomendados (nenhuma bola marcada) */
-      var lista = cat === 'todos' ? PRODUTOS : PRODUTOS.filter(function (p) { return p.cat === cat; });
+      /* Recomendados: só produtos com link, do mais vendido (número de vendas do anúncio) para o menos */
+      var lista = cat === 'todos'
+        ? PRODUTOS.filter(function (p) { return p.link; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
+        : PRODUTOS.filter(function (p) { return p.cat === cat; });
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
       var html = U.cab('Lojinha', 'Tudo para o <i>seu casamento</i>');
