@@ -68,6 +68,7 @@
     { cat: 'acessorios', nome: 'Almofada porta-alianças de renda branca', vendas: 500, nota: 4.9, img: '/img/loja/prod/porta-alianca-02.webp', preco: 'R$ 27,00', link: 'https://meli.la/19jCieQ' },
     { cat: 'noivo', nome: 'Gravata-borboleta com regulador', vendas: 5000, nota: 4.8, img: '/img/loja/prod/gravata-borboleta.webp', preco: 'R$ 19,85', qtd: '2 unidades', link: 'https://meli.la/127Q55q' },
     { cat: 'noivo', nome: 'Gravata slim social', vendas: 10000, nota: 4.9, img: '/img/loja/prod/gravata-slim.webp', preco: 'R$ 20,33', link: 'https://meli.la/2vjg8Ez' },
+    { cat: 'noivo', nome: 'Gravata slim premium', vendas: 10000, nota: 4.7, img: '/img/loja/prod/gravata-slim-azul.webp', preco: 'R$ 23,08', link: 'https://meli.la/2KZmg2S' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
