@@ -725,6 +725,8 @@ window.addEventListener('DOMContentLoaded', function () {
   tl2.to('.rotulos', { opacity: 0, ease: 'power2.out', duration: .4 }, '<');
   /* no computador o celular vai para o centro, onde estavam os tópicos e a grade */
   if (!cel) tl2.to('.pilha', { x: function () { var a = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), r = pe.getBoundingClientRect(); return a.left + a.width / 2 - (r.left + r.width / 2 - gx(pe)); }, ease: 'power2.inOut', duration: .6 }, '<');
+  /* pousados, os cards dão lugar ao próprio print (sem sobra de borda nem texto duplicado em cima da barra do app) */
+  tl2.to(cams, { opacity: 0, ease: 'none', duration: .15 }, '>');
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
