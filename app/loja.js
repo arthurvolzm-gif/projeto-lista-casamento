@@ -19,6 +19,8 @@
     { id: 'lembrancas', nome: 'Lembranças', icone: 'foto', img: '/img/loja/lembrancas.webp' }
   ];
 
+  /* categorias que não aparecem em Recomendados (só dentro da própria categoria) */
+  var FORA_RECOMENDADOS = ['noivo'];
   var PRODUTOS = [
     { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
     { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
@@ -135,7 +137,7 @@
       var cat = CATS.some(function (c) { return c.id === seg; }) ? seg : 'todos';
       /* Recomendados: só produtos com link, do mais vendido (número de vendas do anúncio) para o menos */
       var lista = cat === 'todos'
-        ? PRODUTOS.filter(function (p) { return p.link; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
+        ? PRODUTOS.filter(function (p) { return p.link && FORA_RECOMENDADOS.indexOf(p.cat) < 0; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
         : PRODUTOS.filter(function (p) { return p.cat === cat; });
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
