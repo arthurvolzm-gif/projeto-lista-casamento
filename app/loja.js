@@ -79,6 +79,7 @@
     { cat: 'noivo', nome: 'Terno italiano slim preto', vendas: 50000, nota: 4.5, img: '/img/loja/prod/terno-preto.webp', preco: 'R$ 169,23', link: 'https://meli.la/1BNQ1ji' },
     { cat: 'noivo', nome: 'Terno italiano slim bege', vendas: 50000, nota: 4.5, img: '/img/loja/prod/terno-bege.webp', preco: 'R$ 199,10', link: 'https://meli.la/1BNQ1ji' },
     { cat: 'noivo', nome: 'Terno slim oxford azul', vendas: 10000, nota: 4.5, img: '/img/loja/prod/terno-azul.webp', preco: 'R$ 161,09', link: 'https://meli.la/1qqKz5K' },
+    { cat: 'noivo', nome: 'Calça alfaiataria masculina com elastano', vendas: 50000, nota: 4.8, img: '/img/loja/prod/calca-alfaiataria.webp', preco: 'R$ 120,00', link: 'https://meli.la/1q7eZiH' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
