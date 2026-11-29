@@ -6,29 +6,62 @@
 
   /* continua no grupo Cerimônia e convidados */
   var ST = ['Pendente', 'Confirmado', 'Não vai'], FX = ['Adulto', 'Criança', 'Bebê'];
+  /* cor da bolinha de iniciais por grupo */
+  var COR_GRUPO = { 'Família da noiva': '#c86b98', 'Família do noivo': '#4f7fc9', 'Amigos da noiva': '#d79a54', 'Amigos do noivo': '#4f9d8a', 'Amigos do casal': '#8a63d2', 'Trabalho': '#6d7b8f', 'Outros': '#9a8f86' };
+  function iniciais(n) { var p = (n || '?').trim().split(/\s+/); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
   PL.mod('convidados', {
     titulo: 'Convidados', icone: 'grupo',
     render: function () {
       var c = PL.s.convidados, n = function (s) { return c.filter(function (x) { return x.status === s; }).length; };
       var filtro = PL.temp.filtroConv || 'Todos', lista = filtro === 'Todos' ? c : c.filter(function (x) { return x.status === filtro; });
       var mesas = {}; PL.s.mesas.forEach(function (m) { mesas[m.id] = m.nome; });
-      var html = U.cab('Convidados', 'Lista de <i>convidados</i>', 'Quem vai, quem ainda não respondeu e de que lado é cada um.', [U.btnPrint()]);
-      html += U.kpis([{ r: 'Total', v: c.length, s: n('Não vai') ? PL.t('sem contar quem não vai: {n}', { n: c.length - n('Não vai') }) : '' }, { r: 'Confirmados', v: n('Confirmado'), cls: 'ok' }, { r: 'Pendentes', v: n('Pendente'), cls: 'alerta' }, { r: 'Não vão', v: n('Não vai'), cls: n('Não vai') ? 'erro' : '' },
-        { r: 'Crianças e bebês', v: c.filter(function (x) { return x.faixa !== 'Adulto'; }).length }]);
-      html += '<div class="g2"><section class="card"><h2>Adicionar convidado</h2>' + U.form('conv', [U.f('nome', 'Nome', { req: true }), U.f('grupo', 'Grupo', { opts: D.gruposConvidados }), U.f('faixa', 'Idade', { opts: FX }), U.f('status', 'Presença', { opts: ST }), U.f('tel', 'Telefone')]) + '</section>' +
+      var conf = n('Confirmado'), pend = n('Pendente'), nao = n('Não vai'), kids = c.filter(function (x) { return x.faixa !== 'Adulto'; }).length;
+      var html = U.cab('Convidados', 'Lista de <i>convidados</i>');
+      /* destaque: confirmados e barra de proporção */
+      var tot = c.length || 1, pc = function (v) { return (v / tot * 100).toFixed(2) + '%'; };
+      html += '<section class="cv-hero"><span class="cv-rot">Confirmados</span><div class="cv-num"><b>' + conf + '</b><span>de ' + c.length + ' convidados</span></div>' +
+        '<div class="cv-barra" aria-hidden="true"><i style="width:' + pc(conf) + ';background:var(--ok)"></i><i style="width:' + pc(pend) + ';background:var(--azul)"></i><i style="width:' + pc(nao) + ';background:#c9c4d6"></i></div>' +
+        '<div class="fin-trio"><div><i style="background:var(--azul)"></i><span>Pendentes</span><b>' + pend + '</b></div><div><i style="background:#c9c4d6"></i><span>Não vão</span><b>' + nao + '</b></div><div><i style="background:var(--acc)"></i><span>Crianças e bebês</span><b>' + kids + '</b></div></div></section>';
+      /* atalhos */
+      html += '<div class="fin-atalhos">' +
+        '<button type="button" class="' + (PL.temp.cvAdd ? 'on' : '') + '" data-act="cvAdd"><span>' + PL.ic('mais') + '</span>Adicionar convidado</button>' +
+        '<button type="button" data-act="ir" data-to="mesas"><span>' + PL.ic('mesa') + '</span>Mapa de mesas</button>' +
+        '<button type="button" data-act="ir" data-to="convites"><span>' + PL.ic('carta') + '</span>Enviar convites</button></div>';
+      if (PL.temp.cvAdd || !c.length) html += '<div class="g2 cv-novo"><section class="card"><h2>Novo convidado</h2>' + U.form('conv', [U.f('nome', 'Nome', { req: true }), U.f('grupo', 'Grupo', { opts: D.gruposConvidados }), U.f('faixa', 'Idade', { opts: FX }), U.f('status', 'Presença', { opts: ST }), U.f('tel', 'Telefone')]) + '</section>' +
         '<section class="card"><h2>Colar uma lista</h2><form data-form="lote" data-k="lote" style="display:flex;flex-direction:column;gap:10px"><textarea name="nomes" rows="4" placeholder="Um nome por linha" aria-label="Nomes, um por linha"></textarea><div class="lin"><select name="grupo" aria-label="Grupo" style="flex:1">' +
         D.gruposConvidados.map(function (g) { return '<option>' + e(g) + '</option>'; }).join('') + '</select><button class="btn" type="submit">' + PL.ic('mais') + 'Adicionar todos</button></div></form></section></div>';
-      html += '<section class="card"><div class="lin" style="margin-bottom:12px"><div class="filtros">' + ['Todos'].concat(ST).map(function (f) { return '<button type="button" class="' + (filtro === f ? 'on' : '') + '" data-act="filtroConv" data-f="' + f + '">' + f + '</button>'; }).join('') +
-        '</div><span class="esp"></span><input type="search" placeholder="Buscar por nome ou grupo" data-busca="#tb-conv tbody tr" aria-label="Buscar" style="max-width:260px"></div>' +
-        (lista.length ? '<div class="tabela"><table class="tb" id="tb-conv"><thead><tr><th>Nome</th><th>Grupo</th><th>Idade</th><th>Presença</th><th>Telefone</th><th>Mesa</th><th></th></tr></thead><tbody>' + lista.map(function (x) {
-          return '<tr data-txt="' + e(x.nome + ' ' + x.grupo) + '"><td style="min-width:170px">' + U.inp('convidados', x.id, 'nome', x.nome, { r: 0, aria: 'Nome' }) + '</td><td style="min-width:150px">' + U.sel('convidados', x.id, 'grupo', x.grupo, D.gruposConvidados, 'Grupo') + '</td>' +
-            '<td style="min-width:100px">' + U.sel('convidados', x.id, 'faixa', x.faixa, FX, 'Idade') + '</td><td style="min-width:125px">' + U.sel('convidados', x.id, 'status', x.status, ST, 'Presença') + '</td>' +
-            '<td style="min-width:130px">' + U.inp('convidados', x.id, 'tel', x.tel, { r: 0, aria: 'Telefone' }) + '</td><td>' + (x.mesa && mesas[x.mesa] ? '<span class="chip acc">' + e(mesas[x.mesa]) + '</span>' : '<span class="nota">sem mesa</span>') + '</td><td>' + U.del('convidados', x.id) + '</td></tr>';
-        }).join('') + '</tbody></table></div>' : U.vazio(c.length ? 'Ninguém com esse filtro.' : 'Nenhum convidado ainda. Adicione um a um ou cole uma lista de nomes.')) + '</section>';
-      return html;
+      /* lista estilo agenda, separada por grupo */
+      html += '<section class="card cv-lista"><div class="fin-filtro cv-filtro">' + ['Todos', 'Confirmado', 'Pendente', 'Não vai'].map(function (f) {
+          var rot = { Todos: 'Todos', Confirmado: 'Confirmados', Pendente: 'Pendentes', 'Não vai': 'Não vão' }[f];
+          return '<button type="button" class="' + (filtro === f ? 'on' : '') + '" data-act="filtroConv" data-f="' + f + '">' + rot + '</button>'; }).join('') + '</div>' +
+        '<input type="search" class="cv-busca" placeholder="Buscar por nome ou grupo" data-busca="#cv-itens .cv-item" aria-label="Buscar">';
+      if (!lista.length) html += U.vazio(c.length ? 'Ninguém com esse filtro.' : 'Nenhum convidado ainda. Adicione um a um ou cole uma lista de nomes.');
+      else {
+        html += '<div id="cv-itens">';
+        D.gruposConvidados.concat(['']).forEach(function (g) {
+          var doGrupo = lista.filter(function (x) { return g ? x.grupo === g : D.gruposConvidados.indexOf(x.grupo) < 0; });
+          if (!doGrupo.length) return;
+          html += '<h3 class="cv-grupo">' + e(g || 'Sem grupo') + ' <small>' + doGrupo.length + '</small></h3>';
+          html += doGrupo.map(function (x) {
+            var stc = x.status === 'Confirmado' ? 'ok' : x.status === 'Não vai' ? 'cinza' : 'azul';
+            return '<details class="cv-item" data-txt="' + e(x.nome + ' ' + x.grupo) + '"' + (PL.temp.cvAberto === x.id ? ' open' : '') + ' data-id="' + x.id + '"><summary>' +
+              '<span class="cv-av" style="background:' + (COR_GRUPO[x.grupo] || '#9a8f86') + '">' + e(iniciais(x.nome)) + '</span>' +
+              '<span class="fin-tx"><b>' + e(x.nome || 'Sem nome') + '</b><small>' + e(x.faixa !== 'Adulto' ? x.faixa : '') + (x.faixa !== 'Adulto' ? ' · ' : '') + (x.mesa && mesas[x.mesa] ? e(mesas[x.mesa]) : 'sem mesa') + '</small></span>' +
+              '<span class="chip ' + stc + '">' + e(x.status) + '</span></summary>' +
+              '<div class="fin-edit">' + U.campo('Nome', U.inp('convidados', x.id, 'nome', x.nome, { r: 0, aria: 'Nome' })) + U.campo('Grupo', U.sel('convidados', x.id, 'grupo', x.grupo, D.gruposConvidados, 'Grupo')) +
+                U.campo('Idade', U.sel('convidados', x.id, 'faixa', x.faixa, FX, 'Idade')) + U.campo('Presença', U.sel('convidados', x.id, 'status', x.status, ST, 'Presença')) +
+                U.campo('Telefone', U.inp('convidados', x.id, 'tel', x.tel, { r: 0, aria: 'Telefone' })) +
+                '<div class="fin-edit-pe"><span>Mesa <b>' + (x.mesa && mesas[x.mesa] ? e(mesas[x.mesa]) : 'nenhuma') + '</b></span>' + U.del('convidados', x.id) + '</div></div></details>';
+          }).join('');
+        });
+        html += '</div>';
+      }
+      return html + '</section>';
     }
   });
-  PL.forms.conv = function (d) { PL.add('convidados', { nome: d.nome, grupo: d.grupo, faixa: d.faixa, status: d.status, tel: d.tel, mesa: '', convite: false }); };
+  PL.acoes.cvAdd = function () { PL.temp.cvAdd = !PL.temp.cvAdd; PL.render(true); if (PL.temp.cvAdd) setTimeout(function () { var f = document.querySelector('.cv-novo'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); };
+  document.addEventListener('toggle', function (ev) { var d = ev.target; if (!d.classList || !d.classList.contains('cv-item')) return; if (d.open) PL.temp.cvAberto = d.getAttribute('data-id'); else if (PL.temp.cvAberto === d.getAttribute('data-id')) PL.temp.cvAberto = null; }, true);
+  PL.forms.conv = function (d) { PL.add('convidados', { nome: d.nome, grupo: d.grupo, faixa: d.faixa, status: d.status, tel: d.tel, mesa: '', convite: false }); PL.temp.cvAdd = false; };
   PL.forms.lote = function (d) {
     var nomes = (d.nomes || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
     if (!nomes.length) return false;
