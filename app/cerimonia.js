@@ -8,7 +8,7 @@
     { nome: 'Convidados', mods: ['convidados', 'padrinhos', 'convites'] },
     { nome: 'O dia', mods: ['cortejo', 'mesas', 'votos'] },
     { nome: 'Clima da festa', mods: ['playlist', 'eventos', 'moodboard'] },
-    { nome: 'Vida a dois', mods: ['enxoval', 'luamel'], fora: true }
+    { nome: 'Vida a dois', mods: ['civil', 'enxoval', 'luamel'], fora: true }
   ];
   PL.grupoCer = function (id) { return PL.GRUPOS_CER.filter(function (g) { return !g.fora && g.mods.indexOf(id) >= 0; })[0] || null; };
 
@@ -17,7 +17,7 @@
     convidados: '/img/cerimonia/convidados.webp', padrinhos: '/img/cerimonia/padrinhos.webp', convites: '/img/cerimonia/convites.webp',
     cortejo: '/img/cerimonia/cortejo.webp', mesas: '/img/cerimonia/mesas.webp', votos: '/img/cerimonia/votos.webp',
     playlist: '/img/cerimonia/playlist.webp', eventos: '/img/cerimonia/eventos.webp', moodboard: '/img/cerimonia/mural.webp',
-    enxoval: '/img/bonus1-casa.webp', luamel: '/img/bonus-luamel.webp'
+    civil: '/img/cerimonia/civil.webp', enxoval: '/img/bonus1-casa.webp', luamel: '/img/bonus-luamel.webp'
   };
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
   /* resumo de cada parte, a partir do que já foi preenchido */
