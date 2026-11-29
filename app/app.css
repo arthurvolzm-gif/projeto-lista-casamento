@@ -1326,3 +1326,4 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .cv-item[open] .fin-edit{animation:fin-sobe .3s ease-out both}
 .cv-novo{animation:fin-sobe .35s ease-out both}
 @media (prefers-reduced-motion:reduce){.cv-hero,.cv-barra i,.cv-lista,.cv-item,.cv-novo{animation:none!important}}
+.cv-filtro>*{white-space:nowrap;padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important}
