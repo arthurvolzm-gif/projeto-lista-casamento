@@ -75,6 +75,7 @@
     { cat: 'noivo', nome: 'Sapato social branco', vendas: 1000, nota: 4.7, img: '/img/loja/prod/sapato-branco.webp', preco: 'R$ 92,89', link: 'https://meli.la/22pa2bx' },
     { cat: 'noivo', nome: 'Camisa social masculina manga longa', vendas: 100, nota: 5.0, img: '/img/loja/prod/camisa-01.webp', preco: 'R$ 65,45', link: 'https://meli.la/216G7FT' },
     { cat: 'noivo', nome: 'Camisa social com elastano', vendas: 10000, nota: 4.6, img: '/img/loja/prod/camisa-02.webp', preco: 'R$ 58,67', link: 'https://meli.la/11Udze7' },
+    { cat: 'noivo', nome: 'Camisa social slim fit branca', vendas: 250000, nota: 4.7, img: '/img/loja/prod/camisa-03.webp', preco: 'R$ 62,60', link: 'https://meli.la/1zM3tCJ' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
