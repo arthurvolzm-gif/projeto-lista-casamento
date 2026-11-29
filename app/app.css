@@ -1217,3 +1217,8 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-img{background-color:#fff}.loja-img[style]{background-size:contain;background-color:#fff}
 .loja-qtd{font-size:11.5px;font-weight:600;color:var(--suave);line-height:1.3}
 .loja-aval{font-size:11.5px;color:var(--suave);font-weight:500}.loja-aval i{font-style:normal;color:#3483fa}
+/* página de uma categoria da Lojinha */
+.loja-cat-topo{display:flex;align-items:center;gap:14px;margin:4px 2px 16px}
+.loja-cat-topo .loja-bola{width:64px;height:64px;flex:none}
+.loja-cat-topo h1{font-family:var(--disp);font-size:26px;font-weight:600;color:var(--tinta);line-height:1.1}
+.loja-cat-topo small{font-size:12.5px;color:var(--suave)}

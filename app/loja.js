@@ -96,13 +96,22 @@
   PL.mod('loja', {
     titulo: 'Lojinha', icone: 'sacola', menu: 'Lojinha',
     render: function () {
-      var cat = PL.temp.lojaCat || 'todos';   /* 'todos' = recomendados (nenhuma bola marcada) */
+      /* categoria vem do endereço (#loja/vestidos): abre como outra página, e o voltar do celular funciona */
+      var seg = (location.hash || '').replace('#', '').split('/')[1] || '';
+      var cat = CATS.some(function (c) { return c.id === seg; }) ? seg : 'todos';
       /* Recomendados: só produtos com link, do mais vendido (número de vendas do anúncio) para o menos */
       var lista = cat === 'todos'
         ? PRODUTOS.filter(function (p) { return p.link; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
         : PRODUTOS.filter(function (p) { return p.cat === cat; });
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
+      if (cat !== 'todos') {
+        /* página da categoria: caminho de volta, título e só os produtos dela */
+        var html = '<div class="cer-volta no-print"><button type="button" data-act="ir" data-to="loja">' + PL.ic('baixo') + 'Lojinha</button><span>' + e(nomeCat(cat)) + '</span></div>' +
+          '<div class="loja-cat-topo"><span class="loja-bola"' + (function () { var c = CATS.filter(function (x) { return x.id === cat; })[0]; return c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : ''; })() + '></span>' +
+          '<div><h1>' + e(nomeCat(cat)) + '</h1><small>' + lista.length + (lista.length === 1 ? ' produto' : ' produtos') + '</small></div></div>';
+        return html + grade(lista);
+      }
       var html = U.cab('Lojinha', 'Tudo para o <i>seu casamento</i>');
       /* aviso do grupo de promoções no topo */
       var link = PL.grupoPromo ? PL.grupoPromo() : '';
@@ -112,8 +121,9 @@
       html += '<div class="loja-bolas">' + CATS.map(function (c) {
         return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '"><span class="loja-bola"' + (c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : '') + '>' + (c.img ? '' : PL.ic(c.icone)) + '</span><span class="loja-bola-nome">' + e(c.nome) + '</span></button>';
       }).join('') + '</div>';
-      html += '<h2 class="loja-titulo">' + (cat === 'todos' ? 'Recomendados' : e(nomeCat(cat))) + (cat === 'todos' ? '' : '<button type="button" data-act="lojaCat" data-c="todos">Ver recomendados</button>') + '</h2>';
-      html += '<div class="loja-grade">' + lista.map(function (p) {
+      html += '<h2 class="loja-titulo">Recomendados</h2>';
+      return html + grade(lista);
+      function grade(lista) { return '<div class="loja-grade">' + lista.map(function (p) {
         return '<button type="button" class="loja-prod" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
           '<span class="loja-img"' + (p.img ? ' style="background-image:url(\'' + e(p.img) + '\')"' : '') + '>' + (p.img ? '' : PL.ic(icCat(p.cat))) + '</span>' +
           '<span class="loja-info"><small>' + e(nomeCat(p.cat)) + '</small><b>' + e(p.nome) + '</b>' +
@@ -121,11 +131,10 @@
           (p.nota || p.vendas ? '<span class="loja-aval">' + (p.nota ? '<i>★</i> ' + String(p.nota).replace('.', ',') : '') + (p.nota && p.vendas ? ' · ' : '') + (p.vendas ? vendidos(p.vendas) : '') + '</span>' : '') +
           (p.preco ? '<span class="loja-preco">' + e(p.preco) + '</span>' : '') +
           '<span class="loja-ver">' + (p.link ? 'Ver na loja' : 'Em breve') + '</span></span></button>';
-      }).join('') + '</div>';
-      return html;
+      }).join('') + '</div>'; }
     }
   });
-  PL.acoes.lojaCat = function (d) { PL.temp.lojaCat = PL.temp.lojaCat === d.c ? 'todos' : d.c; PL.render(true); };
+  PL.acoes.lojaCat = function (d) { location.hash = d.c === 'todos' ? 'loja' : 'loja/' + d.c; };
   PL.acoes.lojaAbrir = function (d) {
     if (!d.link) { PL.toast('Este produto chega em breve na lojinha.'); return; }
     window.open(d.link, '_blank', 'noopener');
