@@ -57,6 +57,7 @@
     { cat: 'acessorios', nome: 'Coroa tiara de noiva com strass', vendas: 1000, nota: 4.9, img: '/img/loja/prod/tiara-01.webp', preco: 'R$ 42,90', link: 'https://meli.la/1AoTJTk' },
     { cat: 'acessorios', nome: 'Arranjo de cabelo com flores e pérolas', vendas: 1000, nota: 4.8, img: '/img/loja/prod/tiara-02.webp', preco: 'R$ 30,40', link: 'https://meli.la/1TfiNUk' },
     { cat: 'acessorios', nome: 'Pente de noiva prata com pérolas e cristais', vendas: 100, nota: 5.0, img: '/img/loja/prod/tiara-03.webp', preco: 'R$ 34,19', link: 'https://meli.la/1Y9bd2j' },
+    { cat: 'acessorios', nome: 'Grinalda de noiva com pérolas', vendas: 1000, nota: 4.8, img: '/img/loja/prod/tiara-04.webp', preco: 'R$ 29,44', link: 'https://meli.la/11hdt1c' },
     { cat: 'acessorios', nome: 'Conjunto colar e brincos gota de strass', vendas: 1000, nota: 4.9, img: '/img/loja/prod/joia-01.webp', preco: 'R$ 29,73', link: 'https://meli.la/1K5cHBw' },
     { cat: 'acessorios', nome: 'Conjunto colar e brincos prata para noiva', vendas: 1000, nota: 4.7, img: '/img/loja/prod/joia-02.webp', preco: 'R$ 47,40', link: 'https://meli.la/2Picegn' },
     { cat: 'acessorios', nome: 'Colar prata 925 ponto de luz coração', vendas: 5000, nota: 4.8, img: '/img/loja/prod/joia-03.webp?v=2', preco: 'R$ 28,18', link: 'https://meli.la/1yXR66u' },
