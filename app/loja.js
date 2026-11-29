@@ -48,7 +48,6 @@
     { cat: 'vestidos', nome: 'Vestido de noiva simples longo', vendas: 1000, nota: 4.8, img: '/img/loja/prod/vestido-07.webp?v=2', preco: 'R$ 185,90', link: 'https://meli.la/1ytUwsN' },
     { cat: 'vestidos', nome: 'Vestido para casamento civil', vendas: 100, nota: 4.6, img: '/img/loja/prod/vestido-08.webp?v=2', preco: 'R$ 100,99', link: 'https://meli.la/1Svvj3g' },
     { cat: 'vestidos', nome: 'Vestido de alcinha para o civil', vendas: 100, nota: 4.8, img: '/img/loja/prod/vestido-09.webp?v=2', preco: 'R$ 138,90', link: 'https://meli.la/1brFsKr' },
-    { cat: 'vestidos', nome: 'Vestido longo clássico ombro a ombro', vendas: 25, nota: 3.1, img: '/img/loja/prod/vestido-10.webp', preco: 'R$ 199,90', link: 'https://meli.la/2N78tPv' },
     { cat: 'vestidos', nome: 'Vestido godê de renda manga longa', vendas: 50, nota: 4.4, img: '/img/loja/prod/vestido-11.webp?v=2', preco: 'R$ 149,90', link: 'https://meli.la/1HgUnku' },
     { cat: 'vestidos', nome: 'Vestido sereia longo ombro a ombro', img: '/img/loja/prod/vestido-12.webp?v=2', preco: 'R$ 227,63', link: 'https://meli.la/1u3Vt46' },
     { cat: 'acessorios', nome: 'Véu e grinalda', img: '', preco: '', link: '' },
