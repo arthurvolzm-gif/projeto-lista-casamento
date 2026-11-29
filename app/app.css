@@ -1222,3 +1222,25 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-cat-topo .loja-bola{width:64px;height:64px;flex:none}
 .loja-cat-topo h1{font-family:var(--disp);font-size:26px;font-weight:600;color:var(--tinta);line-height:1.1}
 .loja-cat-topo small{font-size:12.5px;color:var(--suave)}
+/* ===== Lojinha: animações leves ===== */
+@keyframes lj-sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lj-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes lj-brilho{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
+.loja-promo{position:relative;overflow:hidden;animation:lj-sobe .5s ease-out both}
+.loja-promo::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:lj-brilho 4.5s ease-in-out 1s infinite}
+.loja-promo-bt{transition:transform .2s,box-shadow .2s}
+.loja-promo-bt:active{transform:scale(.96)}
+.loja-bolas button{animation:lj-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.loja-bolas button:nth-child(1){animation-delay:.05s}.loja-bolas button:nth-child(2){animation-delay:.09s}.loja-bolas button:nth-child(3){animation-delay:.13s}.loja-bolas button:nth-child(4){animation-delay:.17s}.loja-bolas button:nth-child(5){animation-delay:.21s}
+.loja-bolas button:nth-child(6){animation-delay:.25s}.loja-bolas button:nth-child(7){animation-delay:.29s}.loja-bolas button:nth-child(8){animation-delay:.33s}.loja-bolas button:nth-child(9){animation-delay:.37s}.loja-bolas button:nth-child(10){animation-delay:.41s}
+.loja-bolas button:active .loja-bola{transform:scale(.92)}
+.loja-titulo,.loja-cat-topo{animation:lj-sobe .45s ease-out .15s both}
+.loja-prod{animation:lj-sobe .5s ease-out both;transition:transform .2s ease,box-shadow .2s ease}
+.loja-prod:nth-child(1){animation-delay:.2s}.loja-prod:nth-child(2){animation-delay:.26s}.loja-prod:nth-child(3){animation-delay:.32s}.loja-prod:nth-child(4){animation-delay:.38s}
+.loja-prod:nth-child(5){animation-delay:.44s}.loja-prod:nth-child(6){animation-delay:.5s}.loja-prod:nth-child(n+7){animation-delay:.55s}
+.loja-prod:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(60,25,130,.55)}
+.loja-prod:active{transform:scale(.97)}
+.loja-img{transition:transform .35s ease}
+.loja-prod:hover .loja-img{transform:scale(1.04)}
+.loja-prod{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.loja-promo,.loja-promo::after,.loja-bolas button,.loja-titulo,.loja-cat-topo,.loja-prod{animation:none!important}}
