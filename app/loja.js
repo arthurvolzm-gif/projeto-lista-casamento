@@ -79,7 +79,7 @@
     { cat: 'casa', nome: 'Espelho redondo 50cm com LED', img: '/img/loja/prod/espelho-redondo.webp', preco: 'R$ 64,60', link: 'https://meli.la/2hHydiW' },
     { cat: 'casa', nome: 'Jogo de toalhas Camesa 4 peças', img: '/img/loja/prod/toalha-camesa.webp', preco: 'R$ 83,61', link: 'https://meli.la/34193Ep' },
     { cat: 'casa', nome: 'Jogo de toalhas Buddemeyer', img: '/img/loja/prod/toalha-buddemeyer.webp', preco: 'R$ 179,91', link: 'https://meli.la/1YTWcjk' },
-    { cat: 'casa', nome: 'Jogo de panelas', img: '', preco: '', link: '' },
+    { cat: 'casa', nome: 'Jogo de panelas Tramontina 5 peças', img: '/img/loja/prod/panelas.webp', preco: 'R$ 533,49', link: 'https://meli.la/2haPYrP' },
     { cat: 'luamel', nome: 'Malas de viagem', img: '', preco: '', link: '' },
     { cat: 'luamel', nome: 'Nécessaire', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Caixa da aliança para o pedido', img: '', preco: '', link: '' },
