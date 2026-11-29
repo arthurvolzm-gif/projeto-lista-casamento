@@ -22,6 +22,7 @@
   var PRODUTOS = [
     { cat: 'lembrancinhas', topo: true, nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
     { cat: 'lembrancinhas', topo: true, nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
+    { cat: 'lembrancinhas', topo: true, nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
     { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
     { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', vendas: 1000, nota: 4.8, img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
     { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', vendas: 1000, nota: 4.9, img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
@@ -36,7 +37,6 @@
     { cat: 'lembrancinhas', nome: 'Mini álcool em gel', img: '/img/loja/prod/alcool-gel.webp', preco: 'R$ 78,50', qtd: '50 unidades', link: 'https://meli.la/1Mm7gRv' },
     { cat: 'lembrancinhas', nome: 'Leques', img: 'https://http2.mlstatic.com/D_Q_NP_2X_778177-MLA119363955508_112026-E.webp', preco: 'R$ 51,20', qtd: '12 leques de madeira', link: 'https://meli.la/2VT6NSB' },
     { cat: 'lembrancinhas', nome: 'Imãs de geladeira', img: 'https://http2.mlstatic.com/D_Q_NP_2X_885014-MLB76600291065_052024-E--ima-de-geladeira-personalizado-lembrancinha-30-unidades.webp', preco: 'R$ 49,80', qtd: '30 unidades', link: 'https://meli.la/2k5XxyH' },
-    { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', qtd: '100 caixinhas 5x5cm', link: 'https://meli.la/1MDGBGZ' },
     { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
     { cat: 'vestidos', nome: 'Vestido longo para o civil com manga de renda', vendas: 500, nota: 4.8, img: '/img/loja/prod/vestido-01.webp?v=2', preco: 'R$ 110,20', link: 'https://meli.la/2nzGCnM' },
