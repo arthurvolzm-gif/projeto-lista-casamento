@@ -1244,3 +1244,17 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-prod:hover .loja-img{transform:scale(1.04)}
 .loja-prod{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.loja-promo,.loja-promo::after,.loja-bolas button,.loja-titulo,.loja-cat-topo,.loja-prod{animation:none!important}}
+/* ===== Cerimônia: animações leves ===== */
+@keyframes cer-sobe{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cer-linha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cer-grupo{animation:cer-sobe .45s ease-out both}
+.cer-grupo::after{transform-origin:left;animation:cer-linha .7s ease-out .2s both}
+.cer-cards .cer-card{animation:cer-sobe .5s ease-out both;transition:transform .25s ease,box-shadow .25s ease}
+.cer-cards .cer-card:nth-child(1){animation-delay:.08s}.cer-cards .cer-card:nth-child(2){animation-delay:.16s}.cer-cards .cer-card:nth-child(3){animation-delay:.24s}
+.cer-card.tem-foto{background-size:cover;transition:transform .25s ease,box-shadow .25s ease,background-size .5s ease}
+.cer-card:active{transform:scale(.96)}
+@media (hover:hover){.cer-card:hover{transform:translateY(-3px)}.cer-card.tem-foto:hover{background-size:112%}}
+.cer-txt b{transition:transform .3s ease}
+.cer-card:hover .cer-txt b{transform:translateX(2px)}
+.cer-volta{animation:cer-sobe .35s ease-out both}
+@media (prefers-reduced-motion:reduce){.cer-grupo,.cer-grupo::after,.cer-cards .cer-card,.cer-volta{animation:none!important}}
