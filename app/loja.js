@@ -20,6 +20,7 @@
   ];
 
   var PRODUTOS = [
+    { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', link: 'https://meli.la/27tnSi7' },
     { cat: 'lembrancinhas', nome: 'Mini velas aromáticas', img: 'https://http2.mlstatic.com/D_Q_NP_2X_907362-MLB118082356995_092026-E--10-lembrancinha-vela-aromatica-personalizada-organza-e-terco.webp', preco: 'R$ 159,39', link: 'https://meli.la/2K6hzgX' },
     { cat: 'lembrancinhas', nome: 'Sabonetes artesanais', img: 'https://http2.mlstatic.com/D_Q_NP_2X_690505-MLB121202350125_112026-E-kit-50-lembrancinhas-sabonete-rosa-flor-encontro-mulheres.webp', preco: 'R$ 69,47', link: 'https://meli.la/1zR6nPW' },
     { cat: 'lembrancinhas', nome: 'Chinelos para a pista', img: 'https://http2.mlstatic.com/D_Q_NP_2X_869841-MLB118274918429_092026-E--10-pares-chinelos-personalizados-casamento-aniversario.webp', preco: 'R$ 199,00', link: 'https://meli.la/31EbDpz' },
