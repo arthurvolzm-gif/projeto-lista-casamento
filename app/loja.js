@@ -38,7 +38,7 @@
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', link: 'https://meli.la/1MDGBGZ' },
     { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', link: 'https://meli.la/1Kb9Jxf' },
     { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', link: 'https://meli.la/12aPyga' },
-    { cat: 'lembrancinhas', nome: 'Bombons em caixinha', img: '', preco: 'R$ 39,00', link: 'https://meli.la/2b7ZCKv' },
+    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', link: 'https://meli.la/1x1sW2E' },
     { cat: 'vestidos', nome: 'Vestido para o civil', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Segundo look para a festa', img: '', preco: '', link: '' },
     { cat: 'vestidos', nome: 'Vestido para o chá', img: '', preco: '', link: '' },
