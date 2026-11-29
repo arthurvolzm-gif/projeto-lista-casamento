@@ -1327,3 +1327,6 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .cv-novo{animation:fin-sobe .35s ease-out both}
 @media (prefers-reduced-motion:reduce){.cv-hero,.cv-barra i,.cv-lista,.cv-item,.cv-novo{animation:none!important}}
 .cv-filtro>*{white-space:nowrap;padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important}
+/* círculos da Lojinha: a 2ª linha fica centralizada quando não fecha 5 */
+@media (max-width:900px){.loja-bolas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0}.loja-bolas button{width:20%}}
+@media (min-width:901px){.loja-bolas{grid-template-columns:repeat(9,minmax(0,1fr))}}

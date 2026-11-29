@@ -11,7 +11,7 @@
     { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '/img/loja/vestidos.webp' },
     { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
-    { id: 'decoracao', nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
+    { id: 'decoracao', oculta: true, nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
     { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '/img/loja/papelaria.webp' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '/img/loja/padrinhos.webp' },
     { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '/img/loja/casa.webp' },
@@ -137,7 +137,7 @@
       html += '<section class="loja-promo"><div class="loja-promo-tx"><span class="loja-promo-selo">Exclusivo</span><b>Grupo de promoções <i>para casa nova</i></b>' +
         '<small>Ofertas selecionadas de eletrodomésticos, utensílios, cama, mesa, banho e decoração para montar sua casa.</small></div>' +
         (link ? '<a class="loja-promo-bt" href="' + e(link) + '" target="_blank" rel="noopener">Entrar no grupo</a>' : '<button type="button" class="loja-promo-bt" data-act="grupoEmBreve">Entrar no grupo</button>') + '</section>';
-      html += '<div class="loja-bolas">' + CATS.map(function (c) {
+      html += '<div class="loja-bolas">' + CATS.filter(function (c) { return !c.oculta; }).map(function (c) {
         return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '"><span class="loja-bola"' + (c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : '') + '>' + (c.img ? '' : PL.ic(c.icone)) + '</span><span class="loja-bola-nome">' + e(c.nome) + '</span></button>';
       }).join('') + '</div>';
       html += '<h2 class="loja-titulo">Recomendados</h2>';
