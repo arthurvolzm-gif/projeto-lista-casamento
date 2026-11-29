@@ -26,7 +26,7 @@
       html += '<div class="fin-atalhos">' +
         '<button type="button" class="' + (PL.temp.cvAdd ? 'on' : '') + '" data-act="cvAdd"><span>' + PL.ic('mais') + '</span>Adicionar convidado</button>' +
         '<button type="button" data-act="ir" data-to="mesas"><span>' + PL.ic('mesa') + '</span>Mapa de mesas</button>' +
-        '<button type="button" data-act="ir" data-to="convites"><span>' + PL.ic('carta') + '</span>Enviar convites</button></div>';
+        '<button type="button" data-act="ir" data-to="cortejo"><span>' + PL.ic('fila') + '</span>Ordem de Entrada</button></div>';
       if (PL.temp.cvAdd || !c.length) html += '<div class="g2 cv-novo"><section class="card"><h2>Novo convidado</h2>' + U.form('conv', [U.f('nome', 'Nome', { req: true }), U.f('grupo', 'Grupo', { opts: D.gruposConvidados }), U.f('faixa', 'Idade', { opts: FX }), U.f('status', 'Presença', { opts: ST }), U.f('tel', 'Telefone')]) + '</section>' +
         '<section class="card"><h2>Colar uma lista</h2><form data-form="lote" data-k="lote" style="display:flex;flex-direction:column;gap:10px"><textarea name="nomes" rows="4" placeholder="Um nome por linha" aria-label="Nomes, um por linha"></textarea><div class="lin"><select name="grupo" aria-label="Grupo" style="flex:1">' +
         D.gruposConvidados.map(function (g) { return '<option>' + e(g) + '</option>'; }).join('') + '</select><button class="btn" type="submit">' + PL.ic('mais') + 'Adicionar todos</button></div></form></section></div>';
