@@ -34,7 +34,7 @@
     { cat: 'lembrancinhas', nome: 'Imãs de geladeira', img: 'https://http2.mlstatic.com/D_Q_NP_2X_885014-MLB76600291065_052024-E--ima-de-geladeira-personalizado-lembrancinha-30-unidades.webp', preco: 'R$ 49,80', link: 'https://meli.la/2k5XxyH' },
     { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', link: 'https://meli.la/2JQ6V8r' },
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', link: 'https://meli.la/1MDGBGZ' },
-    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '', preco: 'R$ 47,69', link: 'https://meli.la/1Kb9Jxf' },
+    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', link: 'https://meli.la/1Kb9Jxf' },
     { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', link: 'https://meli.la/12aPyga' },
     { cat: 'lembrancinhas', nome: 'Bombons em caixinha', img: '', preco: 'R$ 39,00', link: 'https://meli.la/2b7ZCKv' },
     { cat: 'vestidos', nome: 'Vestido para o civil', img: '', preco: '', link: '' },
