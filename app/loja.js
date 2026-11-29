@@ -20,6 +20,8 @@
   ];
 
   var PRODUTOS = [
+    { cat: 'lembrancinhas', topo: true, nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
+    { cat: 'lembrancinhas', topo: true, nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
     { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
     { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', vendas: 1000, nota: 4.8, img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
     { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', vendas: 1000, nota: 4.9, img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
@@ -37,8 +39,6 @@
     { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', qtd: '100 caixinhas 5x5cm', link: 'https://meli.la/1MDGBGZ' },
     { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
-    { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
-    { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
     { cat: 'vestidos', nome: 'Vestido longo para o civil com manga de renda', vendas: 500, nota: 4.8, img: '/img/loja/prod/vestido-01.webp?v=2', preco: 'R$ 110,20', link: 'https://meli.la/2nzGCnM' },
     { cat: 'vestidos', nome: 'Vestido de noiva midi ombro a ombro', vendas: 1000, nota: 4.9, img: '/img/loja/prod/vestido-02.webp?v=2', preco: 'R$ 187,18', link: 'https://meli.la/2YuyHUQ' },
     { cat: 'vestidos', nome: 'Vestido de noiva com peito bordado', vendas: 500, nota: 4.7, img: '/img/loja/prod/vestido-03.webp?v=2', preco: 'R$ 269,49', link: 'https://meli.la/2EEFBN4' },
@@ -115,9 +115,9 @@
       /* categoria vem do endereço (#loja/vestidos): abre como outra página, e o voltar do celular funciona */
       var seg = (location.hash || '').replace('#', '').split('/')[1] || '';
       var cat = CATS.some(function (c) { return c.id === seg; }) ? seg : 'todos';
-      /* Recomendados: só produtos com link, do mais vendido (número de vendas do anúncio) para o menos */
+      /* Recomendados: só produtos com link; os marcados com topo: true vêm primeiro, depois do mais vendido (número de vendas do anúncio) para o menos */
       var lista = cat === 'todos'
-        ? PRODUTOS.filter(function (p) { return p.link; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
+        ? PRODUTOS.filter(function (p) { return p.link; }).slice().sort(function (a, b) { return (b.topo ? 1 : 0) - (a.topo ? 1 : 0) || (b.vendas || 0) - (a.vendas || 0); })
         : PRODUTOS.filter(function (p) { return p.cat === cat; });
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
