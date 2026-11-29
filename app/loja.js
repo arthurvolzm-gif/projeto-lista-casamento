@@ -12,7 +12,7 @@
     { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
     { id: 'decoracao', oculta: true, nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
-    { id: 'papelaria', nome: 'Papelaria', icone: 'carta', img: '/img/loja/papelaria.webp' },
+    { id: 'papelaria', oculta: true, nome: 'Papelaria', icone: 'carta', img: '/img/loja/papelaria.webp' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '/img/loja/padrinhos.webp' },
     { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '/img/loja/casa.webp' },
     { id: 'luamel', nome: 'Lua de mel', icone: 'aviao', img: '/img/loja/luamel.webp' },
