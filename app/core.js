@@ -165,6 +165,7 @@
     if (abasArea && abasArea.mods.length > 1) html += '<div class="abas-caixa no-print"><button type="button" class="abas-seta esq" data-act="abasRolar" data-dir="-1" aria-label="Ver abas anteriores" tabindex="-1">' + PL.ic('baixo') + '</button><nav class="abas no-print" aria-label="' + PL.esc(abasArea.nome) + '">' + abasArea.mods.map(function (mid) {
       var mm = PL.mods[mid]; return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '"' + (mid === id ? ' aria-current="page"' : '') + '>' + PL.ic(mm.icone || 'tarefa') + '<span>' + PL.esc(mm.menu || mm.titulo) + '</span></a>';
     }).join('') + '</nav><button type="button" class="abas-seta dir" data-act="abasRolar" data-dir="1" aria-label="Ver mais abas" tabindex="-1">' + PL.ic('baixo') + '</button></div>';
+    main.setAttribute('data-tela', id);
     main.innerHTML = html + m.render();
     /* animação de entrada só quando muda de página (não a cada digitação) */
     var chaveTela = id + '|' + (PL.temp && PL.temp.doc || '');
