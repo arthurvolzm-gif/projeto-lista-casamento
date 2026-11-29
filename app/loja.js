@@ -72,6 +72,7 @@
     { cat: 'noivo', nome: 'Sapato social masculino', vendas: 50000, nota: 4.7, img: '/img/loja/prod/sapato-social.webp', preco: 'R$ 66,40', link: 'https://meli.la/2Y7yQVy' },
     { cat: 'noivo', nome: 'Sapato social masculino com fivela', vendas: 100, nota: 4.8, img: '/img/loja/prod/sapato-social-2.webp', preco: 'R$ 50,72', link: 'https://meli.la/2koGKBk' },
     { cat: 'noivo', nome: 'Sapato social masculino confortável', vendas: 10000, nota: 4.8, img: '/img/loja/prod/sapato-social-3.webp', preco: 'R$ 66,33', link: 'https://meli.la/2dPmLBQ' },
+    { cat: 'noivo', nome: 'Sapato social branco', vendas: 1000, nota: 4.7, img: '/img/loja/prod/sapato-branco.webp', preco: 'R$ 92,89', link: 'https://meli.la/22pa2bx' },
     { cat: 'noivo', nome: 'Abotoaduras', img: '', preco: '', link: '' },
     { cat: 'noivo', nome: 'Lenço de bolso', img: '', preco: '', link: '' },
     { cat: 'decoracao', nome: 'Kit boleiras, bandejas e vasos de vidro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/kit-boleiras.webp', preco: 'R$ 75,00', link: 'https://meli.la/1igM2k7' },
