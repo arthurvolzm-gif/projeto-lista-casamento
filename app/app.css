@@ -1214,3 +1214,4 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-bola-nome{font-size:10.5px}
 @media (min-width:901px){.loja-bolas{grid-template-columns:repeat(10,minmax(0,1fr))}.loja-bola{width:72px}}
 .cer-card[data-to="civil"]{background-position:40% center}
+.loja-img{background-color:#fff}.loja-img[style]{background-size:contain;background-color:#fff}
