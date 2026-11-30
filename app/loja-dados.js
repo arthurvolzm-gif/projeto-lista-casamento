@@ -123,6 +123,7 @@
     { cat: 'casa', nome: 'Jogo de panelas Tramontina 5 peças', vendas: 10000, nota: 4.9, img: '/img/loja/prod/panelas.webp', preco: 'R$ 533,49', link: 'https://meli.la/2haPYrP' },
     { cat: 'casa', nome: 'Conjunto de panelas antiaderente 10 peças', vendas: 100000, nota: 4.7, img: '/img/loja/prod/panelas-10.webp', preco: 'R$ 181,55', link: 'https://meli.la/17NdMJN' },
     { cat: 'natal', nome: 'Glamour Midnight O Boticário (colônia feminina)', vendas: 10000, nota: 4.7, img: '/img/loja/prod/glamour-midnight.webp', preco: 'R$ 99,90', link: 'https://meli.la/1DEEYjj' },
+    { cat: 'natal', nome: 'Pisca-pisca de Natal 100 LEDs 9,5m', vendas: 1000, nota: 4.9, img: '/img/loja/prod/pisca-pisca.webp', preco: 'R$ 21,28', link: 'https://meli.la/234a7Gb' },
     { cat: 'luamel', nome: 'Mala de bordo rígida ABS preta', vendas: 5000, nota: 4.8, img: '/img/loja/prod/mala-preta.webp?v=2', preco: 'R$ 160,95', link: 'https://meli.la/2td4R9u' },
     { cat: 'luamel', nome: 'Mala de bordo rígida rosa', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mala-rosa.webp?v=2', preco: 'R$ 166,50', link: 'https://meli.la/1PoxHXb' },
     { cat: 'luamel', nome: 'Kit organizador de malas', vendas: 10000, nota: 4.8, img: '/img/loja/prod/organizador-malas.webp', preco: 'R$ 29,20', link: 'https://meli.la/1QF6QDJ' },
