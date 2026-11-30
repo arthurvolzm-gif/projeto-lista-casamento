@@ -135,7 +135,7 @@
     { cat: 'lembrancas', nome: 'Balões para o pedido', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Porta-retratos', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Álbum do casamento', img: '', preco: '', link: '' },
-    { cat: 'lembrancas', nome: 'Quadro com a data', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Quadro do casal "Nosso dia" com data e fotos', vendas: 25, nota: 5.0, img: '/img/loja/prod/quadro-nosso-dia.webp', preco: 'R$ 57,30', link: 'https://meli.la/1s3CWij' },
     { cat: 'lembrancas', nome: 'Caixa de memórias', img: '', preco: '', link: '' }
   ];
   window.LOJA_CATS = CATS;
