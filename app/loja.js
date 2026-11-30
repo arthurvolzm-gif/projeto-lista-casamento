@@ -93,7 +93,7 @@
     { cat: 'papelaria', nome: 'Convites', img: '', preco: '', link: '' },
     { cat: 'papelaria', nome: 'Cardápios', img: '', preco: '', link: '' },
     { cat: 'papelaria', nome: 'Livro de assinaturas', img: '', preco: '', link: '' },
-    { cat: 'padrinhos', nome: 'Caixa "Quer ser meu padrinho?"', img: '', preco: '', link: '' },
+    { cat: 'padrinhos', nome: 'Caixa convite para padrinhos com gravata', vendas: 5000, nota: 4.9, img: '/img/loja/prod/caixa-padrinhos.webp', preco: 'R$ 46,99', link: 'https://meli.la/1e5X2iJ' },
     { cat: 'padrinhos', nome: 'Robes para as madrinhas', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Air fryer oven 15 litros Philco', vendas: 10000, nota: 4.9, img: '/img/loja/prod/airfryer.webp', preco: 'R$ 492,91', link: 'https://meli.la/1FayS42' },
     { cat: 'casa', nome: 'Jogo de jantar 10 peças', vendas: 1000, nota: 4.9, img: '/img/loja/prod/jogo-jantar.webp', preco: 'R$ 159,90', link: 'https://meli.la/1w9CSbc' },
