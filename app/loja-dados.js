@@ -137,7 +137,6 @@
     { cat: 'lembrancas', nome: 'Álbum de fotos maleta para 80 fotos', vendas: 100, nota: 4.8, img: '/img/loja/prod/album-maleta.webp', preco: 'R$ 93,65', link: 'https://meli.la/1Z2x2BJ' },
     { cat: 'lembrancas', nome: 'Caixa álbum para 200 fotos "Para durar uma vida inteira"', vendas: 50, nota: 4.7, img: '/img/loja/prod/caixa-album-200.webp?v=2', preco: 'R$ 177,89', link: 'https://meli.la/1SUrZHR' },
     { cat: 'lembrancas', nome: 'Quadro do casal "Nosso dia" com data e fotos', vendas: 25, nota: 5.0, img: '/img/loja/prod/quadro-nosso-dia.webp', preco: 'R$ 57,30', link: 'https://meli.la/1s3CWij' },
-    { cat: 'lembrancas', nome: 'Caixa de memórias', img: '', preco: '', link: '' }
   ];
   window.LOJA_CATS = CATS;
   window.LOJA_PRODUTOS = PRODUTOS;
