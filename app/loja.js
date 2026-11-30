@@ -69,6 +69,8 @@
     { cat: 'acessorios', nome: 'Kit colar, pulseira e brincos banhado a ouro', vendas: 5000, nota: 4.8, img: '/img/loja/prod/joia-06.webp?v=2', preco: 'R$ 35,62', link: 'https://meli.la/2B3bd6G' },
     { cat: 'acessorios', nome: 'Almofada porta-alianças de renda, pérola e cetim', vendas: 500, nota: 5.0, img: '/img/loja/prod/porta-alianca-01.webp', preco: 'R$ 49,00', link: 'https://meli.la/27r2UoG' },
     { cat: 'acessorios', nome: 'Almofada porta-alianças de renda branca', vendas: 500, nota: 4.9, img: '/img/loja/prod/porta-alianca-02.webp', preco: 'R$ 27,00', link: 'https://meli.la/19jCieQ' },
+    { cat: 'acessorios', nome: 'Pulseira bracelete de strass para noiva', vendas: 100, nota: 4.8, img: '/img/loja/prod/pulseira-01.webp', preco: 'R$ 25,55', link: 'https://meli.la/1VjkKNu' },
+    { cat: 'acessorios', nome: 'Pulseira de strass trançada para noiva', vendas: 1000, nota: 4.8, img: '/img/loja/prod/pulseira-02.webp', preco: 'R$ 28,40', link: 'https://meli.la/1y8GYep' },
     { cat: 'noivo', nome: 'Gravata-borboleta com regulador', vendas: 5000, nota: 4.8, img: '/img/loja/prod/gravata-borboleta.webp', preco: 'R$ 19,85', qtd: '2 unidades', link: 'https://meli.la/127Q55q' },
     { cat: 'noivo', nome: 'Gravata slim social', vendas: 10000, nota: 4.9, img: '/img/loja/prod/gravata-slim.webp', preco: 'R$ 20,33', link: 'https://meli.la/2vjg8Ez' },
     { cat: 'noivo', nome: 'Gravata slim premium', vendas: 10000, nota: 4.7, img: '/img/loja/prod/gravata-slim-azul.webp', preco: 'R$ 23,08', link: 'https://meli.la/2KZmg2S' },
