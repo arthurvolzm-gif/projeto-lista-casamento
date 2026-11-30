@@ -9,7 +9,7 @@
   var CATS = [
     { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente', img: '/img/loja/lembrancinhas.webp' },
     { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '/img/loja/vestidos.webp' },
-    { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
+    { id: 'acessorios', aleatorio: true, nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
     { id: 'decoracao', oculta: true, nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
     { id: 'natal', oculta: true, nome: 'Natal', icone: 'presente', img: '/img/loja/natal.webp?v=2' },
@@ -136,6 +136,7 @@
   ];
 
   /* número de vendas como o Mercado Livre mostra: +10mil, +1000, +500 */
+  var ORDEM = {};
   function vendidos(v) { return v === 1 ? '1 vendido' : (v >= 10000 ? '+' + Math.round(v / 1000) + 'mil' : '+' + v) + ' vendidos'; }
   PL.mod('loja', {
     titulo: 'Lojinha', icone: 'sacola', menu: 'Lojinha',
@@ -147,6 +148,13 @@
       var lista = cat === 'todos'
         ? PRODUTOS.filter(function (p) { return p.link && FORA_RECOMENDADOS.indexOf(p.cat) < 0; }).slice().sort(function (a, b) { return (b.vendas || 0) - (a.vendas || 0); })
         : PRODUTOS.filter(function (p) { return p.cat === cat; });
+      /* categorias com aleatorio: true mostram os produtos misturados; a ordem é sorteada uma vez por abertura do app */
+      var cObj = CATS.filter(function (x) { return x.id === cat; })[0];
+      if (cObj && cObj.aleatorio) {
+        ORDEM[cat] = ORDEM[cat] || lista.map(function () { return Math.random(); });
+        var sorte = ORDEM[cat];
+        lista = lista.map(function (p, i) { return { p: p, k: sorte[i] === undefined ? Math.random() : sorte[i] }; }).sort(function (x, y) { return x.k - y.k; }).map(function (x) { return x.p; });
+      }
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };
       var icCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.icone : 'presente'; };
       if (cat !== 'todos') {
