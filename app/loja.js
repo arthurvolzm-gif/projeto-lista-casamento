@@ -116,6 +116,7 @@
     { cat: 'casa', nome: 'Jogo de toalhas Buddemeyer', vendas: 10000, nota: 4.8, img: '/img/loja/prod/toalha-buddemeyer.webp', preco: 'R$ 179,91', link: 'https://meli.la/1YTWcjk' },
     { cat: 'casa', nome: 'Jogo de panelas Tramontina 5 peças', vendas: 10000, nota: 4.9, img: '/img/loja/prod/panelas.webp', preco: 'R$ 533,49', link: 'https://meli.la/2haPYrP' },
     { cat: 'casa', nome: 'Conjunto de panelas antiaderente 10 peças', vendas: 100000, nota: 4.7, img: '/img/loja/prod/panelas-10.webp', preco: 'R$ 181,55', link: 'https://meli.la/17NdMJN' },
+    { cat: 'natal', nome: 'Glamour Midnight O Boticário (colônia feminina)', vendas: 10000, nota: 4.7, img: '/img/loja/prod/glamour-midnight.webp', preco: 'R$ 99,90', link: 'https://meli.la/1DEEYjj' },
     { cat: 'luamel', nome: 'Malas de viagem', img: '', preco: '', link: '' },
     { cat: 'luamel', nome: 'Nécessaire', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Caixa da aliança para o pedido', img: '', preco: '', link: '' },
