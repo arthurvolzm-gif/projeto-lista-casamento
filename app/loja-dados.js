@@ -125,6 +125,7 @@
     { cat: 'natal', nome: 'Glamour Midnight O Boticário (colônia feminina)', vendas: 10000, nota: 4.7, img: '/img/loja/prod/glamour-midnight.webp', preco: 'R$ 99,90', link: 'https://meli.la/1DEEYjj' },
     { cat: 'natal', nome: 'Pisca-pisca de Natal 100 LEDs 9,5m', vendas: 1000, nota: 4.9, img: '/img/loja/prod/pisca-pisca.webp', preco: 'R$ 21,28', link: 'https://meli.la/234a7Gb' },
     { cat: 'natal', nome: 'Árvore de Natal pinheiro luxo 180cm', vendas: 1000, nota: 4.3, img: '/img/loja/prod/arvore-natal-180.webp', preco: 'R$ 119,51', link: 'https://meli.la/1zsqxdP' },
+    { cat: 'natal', nome: 'Conjunto 4 capas de almofada de Natal 45x45', vendas: 1000, img: '/img/loja/prod/capas-almofada-natal.webp', preco: 'R$ 56,90', qtd: '4 capas', link: 'https://meli.la/2AXo5we' },
     { cat: 'luamel', nome: 'Mala de bordo rígida ABS preta', vendas: 5000, nota: 4.8, img: '/img/loja/prod/mala-preta.webp?v=2', preco: 'R$ 160,95', link: 'https://meli.la/2td4R9u' },
     { cat: 'luamel', nome: 'Mala de bordo rígida rosa', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mala-rosa.webp?v=2', preco: 'R$ 166,50', link: 'https://meli.la/1PoxHXb' },
     { cat: 'luamel', nome: 'Kit organizador de malas', vendas: 10000, nota: 4.8, img: '/img/loja/prod/organizador-malas.webp', preco: 'R$ 29,20', link: 'https://meli.la/1QF6QDJ' },
