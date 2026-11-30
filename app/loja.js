@@ -99,7 +99,6 @@
     { cat: 'padrinhos', nome: 'Caixa convite padrinhos com 2 taças', vendas: 1000, nota: 4.8, img: '/img/loja/prod/caixa-tacas-padrinhos.webp', preco: 'R$ 51,31', link: 'https://meli.la/1fxanQc' },
     { cat: 'padrinhos', nome: 'Kit padrinhos com caixa e 2 taças personalizadas', vendas: 500, nota: 5.0, img: '/img/loja/prod/kit-tacas-floripa.webp', preco: 'R$ 75,04', link: 'https://meli.la/1e9khe9' },
     { cat: 'padrinhos', nome: 'Kit com 8 gravatas com tag para padrinhos', vendas: 100, nota: 5.0, img: '/img/loja/prod/kit-gravatas-padrinhos.webp', preco: 'R$ 150,00', qtd: '8 gravatas', link: 'https://meli.la/2MxvyzS' },
-    { cat: 'padrinhos', nome: 'Robes para as madrinhas', img: '', preco: '', link: '' },
     { cat: 'casa', nome: 'Air fryer oven 15 litros Philco', vendas: 10000, nota: 4.9, img: '/img/loja/prod/airfryer.webp', preco: 'R$ 492,91', link: 'https://meli.la/1FayS42' },
     { cat: 'casa', nome: 'Jogo de jantar 10 peças', vendas: 1000, nota: 4.9, img: '/img/loja/prod/jogo-jantar.webp', preco: 'R$ 159,90', link: 'https://meli.la/1w9CSbc' },
     { cat: 'casa', nome: 'Espelho 60x40 com LED', vendas: 500, nota: 4.8, img: '/img/loja/prod/espelho.webp', preco: 'R$ 131,90', link: 'https://meli.la/1KwK3Y1' },
