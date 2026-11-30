@@ -320,6 +320,7 @@
 
   /* ---------- início ---------- */
   window.PLConta = {
+    sb: sb,
     iniciar: async function () {
       if (!ATIVO) { PL.iniciar(); return; }
       var recuperando = /type=recovery/.test(location.hash);

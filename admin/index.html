@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel CheckLove</title>
+<link rel="icon" href="/app/icones/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/convite/config.js"></script>
+<style>
+:root{--acc:#7a3fd6;--acc-esc:#5b2bab;--acc-sua:#efe7fb;--tinta:#1f1b2e;--texto:#3a3550;--suave:#77718a;--linha:#e7e2f0;--bg:#f7f5fb;--card:#fff;--ok:#1f9d55;--ok-sua:#e3f6ea;--ruim:#c0392b;--ruim-sua:#fdecea;--aviso:#b7791f;--aviso-sua:#fdf3e1}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--texto);font-size:14px;min-height:100vh}
+button,input,select{font:inherit}
+.topo{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:12px;padding:12px max(16px,calc((100% - 1180px)/2))}
+.topo img{width:34px;height:34px}
+.topo b{font-size:19px;font-weight:700;color:var(--tinta)}.topo b i{font-style:normal;color:var(--acc)}
+.topo small{font-size:12px;color:var(--suave);margin-left:4px}
+.topo .sair{margin-left:auto;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--texto)}
+.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px max(16px,calc((100% - 1180px)/2)) 0}
+.abas button{flex:none;border:0;background:transparent;padding:9px 14px;border-radius:999px;cursor:pointer;color:var(--suave);font-weight:600;position:relative}
+.abas button.on{background:var(--acc);color:#fff}
+.abas .n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--ruim);color:#fff;font-size:11px;line-height:18px;text-align:center}
+main{padding:16px max(16px,calc((100% - 1180px)/2)) 40px}
+h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--tinta);margin:6px 0 14px}
+h1 i{color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+.kpi span{font-size:12px;color:var(--suave)}.kpi b{display:block;font-size:28px;font-weight:700;color:var(--tinta);line-height:1.2}
+.kpi.dest{background:linear-gradient(140deg,var(--acc),var(--acc-esc));border:0}.kpi.dest span,.kpi.dest b{color:#fff}
+.card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:15px;font-weight:600;color:var(--tinta);margin-bottom:10px}
+.barra-ferr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.barra-ferr input,.barra-ferr select{border:1px solid var(--linha);border-radius:10px;padding:8px 12px;background:#fff;min-width:0}
+.barra-ferr input[type=search]{flex:1 1 220px}
+.tab{width:100%;border-collapse:collapse;font-size:13px}
+.tab th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600;padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tab td{padding:9px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+.tab tr:last-child td{border-bottom:0}
+.rolar{overflow-x:auto}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--ok-sua);color:var(--ok)}.chip.ruim{background:var(--ruim-sua);color:var(--ruim)}.chip.aviso{background:var(--aviso-sua);color:var(--aviso)}.chip.neutro{background:var(--acc-sua);color:var(--acc-esc)}
+.sug{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linha)}
+.sug:last-child{border-bottom:0}
+.sug.lida{opacity:.55}
+.sug-tx{flex:1;min-width:0}
+.sug-tx p{font-size:14.5px;color:var(--tinta);white-space:pre-wrap;word-break:break-word}
+.sug-tx small{display:block;margin-top:4px;color:var(--suave);font-size:12px}
+.sug-bts{display:flex;gap:6px;flex:none}
+.bt{border:1px solid var(--linha);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12.5px;color:var(--texto)}
+.bt.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.bt:disabled{opacity:.6;cursor:default}
+.vazio{padding:20px;text-align:center;color:var(--suave)}
+.entrar{max-width:380px;margin:12vh auto 0;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.entrar img{width:52px;height:52px;margin:0 auto}
+.entrar h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--tinta)}
+.entrar p{color:var(--suave);font-size:13.5px}
+.entrar input{border:1px solid var(--linha);border-radius:12px;padding:11px 12px;width:100%}
+.entrar .bt{padding:11px;font-size:14px;font-weight:600}
+.erro{background:var(--ruim-sua);color:var(--ruim);border-radius:10px;padding:9px 12px;font-size:13px}
+.json{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;white-space:pre-wrap;word-break:break-all;background:var(--bg);border-radius:10px;padding:10px;margin-top:6px;max-height:260px;overflow:auto}
+details summary{cursor:pointer;color:var(--acc-esc);font-size:12px}
+.prod{display:flex;align-items:center;gap:10px}
+.prod img{width:42px;height:42px;object-fit:contain;border:1px solid var(--linha);border-radius:8px;background:#fff;flex:none}
+.carregando{color:var(--suave);padding:30px;text-align:center}
+@media (max-width:640px){.sug{flex-direction:column}.tab .esconde{display:none}}
+</style>
+</head>
+<body>
+<div id="raiz"><div class="carregando">Carregando...</div></div>
+<script src="/app/loja-dados.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.CONVITE_CONFIG || {};
+  var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+  var raiz = document.getElementById('raiz');
+  var aba = 'resumo', cache = {};
+  var CATS = { lembrancinhas: 'Lembrancinhas', vestidos: 'Vestidos', acessorios: 'Acessórios', noivo: 'Traje do noivo', padrinhos: 'Padrinhos', casa: 'Para sua casa', luamel: 'Lua de mel', lembrancas: 'Lembranças', natal: 'Natal', decoracao: 'Decoração', papelaria: 'Papelaria' };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function data(d, hora) {
+    if (!d) return '';
+    var x = new Date(d); if (isNaN(x)) return esc(d);
+    return x.toLocaleDateString('pt-BR') + (hora ? ' ' + x.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '');
+  }
+
+  /* ---------- entrar ---------- */
+  function telaEntrar(erro) {
+    raiz.innerHTML = '<form class="entrar" id="f-entrar"><img src="/app/icones/logo-coracao.png" alt=""><h2>Painel CheckLove</h2>' +
+      '<p>Entre com a conta de administrador.</p>' + (erro ? '<div class="erro">' + esc(erro) + '</div>' : '') +
+      '<button type="button" class="bt" id="b-google">Continuar com Google</button>' +
+      '<input name="email" type="email" placeholder="E-mail" autocomplete="email" required>' +
+      '<input name="senha" type="password" placeholder="Senha" autocomplete="current-password" required>' +
+      '<button class="bt pri" type="submit">Entrar</button></form>';
+    document.getElementById('b-google').onclick = function () { sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/admin/' } }); };
+    document.getElementById('f-entrar').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var r = await sb.auth.signInWithPassword({ email: this.email.value.trim(), password: this.senha.value });
+      if (r.error) telaEntrar('E-mail ou senha incorretos.'); else iniciar();
+    };
+  }
+
+  async function rpc(nome, args) {
+    var r = await sb.rpc(nome, args || {});
+    if (r.error) throw r.error;
+    return r.data;
+  }
+
+  /* ---------- estrutura ---------- */
+  var ABAS = [['resumo', 'Resumo'], ['sugestoes', 'Sugestões'], ['clientes', 'Clientes'], ['acessos', 'Compras e acessos'], ['carrinho', 'Carrinho'], ['webhook', 'Webhook']];
+  function moldura(conteudo, email) {
+    var novas = cache.resumo ? cache.resumo.sugestoes_novas : 0;
+    raiz.innerHTML = '<header class="topo"><img src="/app/icones/logo-coracao.png" alt=""><b>Check<i>Love</i></b><small>painel</small>' +
+      '<button class="sair" id="b-sair" title="' + esc(email) + '">Sair</button></header>' +
+      '<nav class="abas">' + ABAS.map(function (a) {
+        return '<button data-aba="' + a[0] + '" class="' + (a[0] === aba ? 'on' : '') + '">' + a[1] + (a[0] === 'sugestoes' && novas ? '<span class="n">' + novas + '</span>' : '') + '</button>';
+      }).join('') + '</nav><main id="conteudo">' + conteudo + '</main>';
+    document.getElementById('b-sair').onclick = async function () { await sb.auth.signOut(); location.reload(); };
+    raiz.querySelectorAll('[data-aba]').forEach(function (b) { b.onclick = function () { aba = b.getAttribute('data-aba'); mostrar(); }; });
+  }
+
+  var emailAtual = '';
+  async function mostrar(recarregar) {
+    if (recarregar) cache = {};
+    moldura('<div class="carregando">Carregando...</div>', emailAtual);
+    try {
+      if (!cache.resumo) cache.resumo = await rpc('admin_resumo');
+      var html = await ({ resumo: vResumo, sugestoes: vSugestoes, clientes: vClientes, acessos: vAcessos, carrinho: vCarrinho, webhook: vWebhook })[aba]();
+      moldura(html, emailAtual);
+      if (depois) { depois(); depois = null; }
+    } catch (err) {
+      moldura('<div class="card erro">Não deu para carregar: ' + esc(err.message || err) + '<br>Confira se o arquivo app/admin.sql foi rodado no Supabase.</div>', emailAtual);
+    }
+  }
+  var depois = null;
+
+  /* ---------- abas ---------- */
+  async function vResumo() {
+    var r = cache.resumo, p = r.planos || {};
+    var nomes = { '1': 'Mensal', '3': '3 meses', '6': '6 meses', '12': 'Anual', 'sem prazo': 'Sem prazo (checklist e antigos)' };
+    return '<h1>Visão <i>geral</i></h1><div class="kpis">' +
+      kpi('Contas criadas', r.usuarios, true) + kpi('Novas nos últimos 7 dias', r.usuarios_7d) + kpi('Entraram nos últimos 7 dias', r.ativos_7d) +
+      kpi('Acessos ativos', r.compras_ativas) + kpi('Planos vencidos', r.compras_vencidas) + kpi('Cancelados ou estornados', r.canceladas) +
+      kpi('Sugestões novas', r.sugestoes_novas) + kpi('Avisos da Zuptos (24h)', r.eventos_24h) + '</div>' +
+      '<div class="card"><h2>Acessos aprovados por plano</h2><table class="tab"><tr><th>Plano</th><th>Pessoas</th></tr>' +
+      (Object.keys(p).length ? Object.keys(p).map(function (k) { return '<tr><td>' + esc(nomes[k] || k + ' meses') + '</td><td>' + p[k] + '</td></tr>'; }).join('') : '<tr><td colspan="2" class="vazio">Nenhuma compra ainda.</td></tr>') +
+      '</table></div>';
+  }
+  function kpi(r, v, d) { return '<div class="kpi' + (d ? ' dest' : '') + '"><span>' + r + '</span><b>' + (v == null ? 0 : v) + '</b></div>'; }
+
+  async function vSugestoes() {
+    if (!cache.sug) cache.sug = await rpc('admin_sugestoes');
+    var l = cache.sug;
+    depois = function () {
+      document.querySelectorAll('[data-lida]').forEach(function (b) {
+        b.onclick = async function () { b.disabled = true; await rpc('admin_marcar_sugestao', { p_id: +b.dataset.id, p_lida: b.dataset.lida === '1' }); cache.sug = null; cache.resumo = null; mostrar(); };
+      });
+      document.querySelectorAll('[data-apagar]').forEach(function (b) {
+        b.onclick = async function () { if (!confirm('Apagar esta sugestão?')) return; b.disabled = true; await rpc('admin_apagar_sugestao', { p_id: +b.dataset.apagar }); cache.sug = null; cache.resumo = null; mostrar(); };
+      });
+    };
+    return '<h1>Sugestões de <i>produtos</i></h1><div class="card">' + (l.length ? l.map(function (s) {
+      return '<div class="sug' + (s.lida ? ' lida' : '') + '"><div class="sug-tx"><span class="chip neutro">' + esc(CATS[s.categoria] || s.categoria || 'Lojinha') + '</span>' +
+        (s.lida ? '' : ' <span class="chip aviso">Nova</span>') + '<p style="margin-top:6px">' + esc(s.texto) + '</p>' +
+        '<small>' + esc(s.email || 'sem e-mail') + ' · ' + data(s.criado_em, true) + '</small></div>' +
+        '<div class="sug-bts"><button class="bt" data-id="' + s.id + '" data-lida="' + (s.lida ? '0' : '1') + '">' + (s.lida ? 'Marcar como nova' : 'Marcar como lida') + '</button>' +
+        '<button class="bt" data-apagar="' + s.id + '">Apagar</button></div></div>';
+    }).join('') : '<div class="vazio">Nenhuma sugestão ainda.</div>') + '</div>';
+  }
+
+  function filtroTabela(idBusca, idTab) {
+    var i = document.getElementById(idBusca); if (!i) return;
+    i.oninput = function () { var q = i.value.toLowerCase(); document.querySelectorAll('#' + idTab + ' tbody tr').forEach(function (tr) { tr.hidden = q && tr.textContent.toLowerCase().indexOf(q) < 0; }); };
+  }
+
+  async function vClientes() {
+    if (!cache.usu) cache.usu = await rpc('admin_usuarios');
+    var l = cache.usu;
+    depois = function () { filtroTabela('busca-cli', 'tab-cli'); };
+    return '<h1>Clientes <i>(' + l.length + ')</i></h1><div class="card"><div class="barra-ferr"><input type="search" id="busca-cli" placeholder="Buscar por e-mail ou nome do casal"></div>' +
+      '<div class="rolar"><table class="tab" id="tab-cli"><thead><tr><th>E-mail</th><th>Casal</th><th class="esconde">Casamento</th><th>Compra</th><th class="esconde">Entrou por</th><th class="esconde">Carrinho</th><th>Criada em</th><th>Último acesso</th></tr></thead><tbody>' +
+      l.map(function (u) {
+        return '<tr><td>' + esc(u.email) + '</td><td>' + esc(u.casal || '') + '</td><td class="esconde">' + (u.data_casamento ? esc(u.data_casamento.split('-').reverse().join('/')) : '') + '</td>' +
+          '<td>' + (u.tem_compra ? '<span class="chip ok">Sim</span>' : '<span class="chip ruim">Não</span>') + '</td>' +
+          '<td class="esconde">' + (u.provedor === 'google' ? 'Google' : 'E-mail') + '</td><td class="esconde">' + (u.carrinho || '') + '</td>' +
+          '<td>' + data(u.criado_em) + '</td><td>' + data(u.ultimo_acesso, true) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+
+  async function vAcessos() {
+    if (!cache.comp) cache.comp = await rpc('admin_compras');
+    var l = cache.comp, agora = Date.now();
+    var PLANO = { 1: 'Mensal', 3: '3 meses', 6: '6 meses', 12: 'Anual' };
+    depois = function () {
+      filtroTabela('busca-acs', 'tab-acs');
+      document.getElementById('f-lib').onsubmit = async function (ev) {
+        ev.preventDefault();
+        var em = this.email.value.trim(), m = +this.meses.value;
+        if (!confirm('Liberar o app para ' + em + (m ? ' por ' + m + ' meses' : ' sem prazo') + '?')) return;
+        try { await rpc('admin_liberar', { p_email: em, p_meses: m }); cache.comp = null; cache.resumo = null; mostrar(); }
+        catch (err) { alert('Não deu: ' + (err.message || err)); }
+      };
+    };
+    return '<h1>Compras e <i>acessos</i></h1>' +
+      '<form class="card" id="f-lib"><h2>Liberar ou estender acesso ao app</h2><div class="barra-ferr">' +
+      '<input name="email" type="email" placeholder="E-mail do cliente" required style="flex:1 1 240px">' +
+      '<select name="meses"><option value="1">+1 mês</option><option value="3">+3 meses</option><option value="6">+6 meses</option><option value="12" selected>+12 meses</option><option value="0">Sem prazo</option></select>' +
+      '<button class="bt pri" type="submit">Liberar</button></div></form>' +
+      '<div class="card"><div class="barra-ferr"><input type="search" id="busca-acs" placeholder="Buscar por e-mail, produto ou pedido"></div><div class="rolar"><table class="tab" id="tab-acs"><thead><tr><th>E-mail</th><th>Produto</th><th>Situação</th><th>Plano</th><th>Vence em</th><th class="esconde">Pedido</th><th class="esconde">Atualizado</th></tr></thead><tbody>' +
+      (l.length ? l.map(function (c) {
+        var venc = c.expira_em && new Date(c.expira_em).getTime() <= agora;
+        var sit = c.status !== 'aprovado' ? '<span class="chip ruim">' + esc(c.status) + '</span>' : venc ? '<span class="chip aviso">Vencido</span>' : '<span class="chip ok">Ativo</span>';
+        return '<tr><td>' + esc(c.email) + '</td><td>' + esc(c.produto) + '</td><td>' + sit + '</td><td>' + esc(PLANO[c.plano_meses] || (c.plano_meses ? c.plano_meses + ' meses' : 'Sem prazo')) + '</td>' +
+          '<td>' + data(c.expira_em) + '</td><td class="esconde">' + esc(c.pedido || '') + '</td><td class="esconde">' + data(c.atualizado_em, true) + '</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="vazio">Nenhuma compra ainda.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  async function vCarrinho() {
+    if (!cache.car) cache.car = await rpc('admin_carrinho');
+    var produtos = window.LOJA_PRODUTOS || [];
+    var l = cache.car;
+    return '<h1>Mais guardados no <i>carrinho</i></h1><div class="card"><div class="rolar"><table class="tab"><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Pessoas</th></tr></thead><tbody>' +
+      (l.length ? l.map(function (x) {
+        var p = produtos.filter(function (q) { return q.link === x.link; })[0];
+        return '<tr><td><div class="prod">' + (p && p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(p ? p.nome : x.link) + '</a></div></td>' +
+          '<td>' + esc(p ? (CATS[p.cat] || p.cat) : '') + '</td><td>' + esc(p ? p.preco : '') + '</td><td><b>' + x.pessoas + '</b></td></tr>';
+      }).join('') : '<tr><td colspan="4" class="vazio">Ninguém guardou produtos no carrinho ainda.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  async function vWebhook() {
+    if (!cache.ev) cache.ev = await rpc('admin_eventos');
+    var l = cache.ev;
+    return '<h1>Avisos da <i>Zuptos</i></h1><div class="card"><p style="color:var(--suave);margin-bottom:8px">Os últimos 200 avisos de compra recebidos pelo webhook.</p><div class="rolar"><table class="tab"><thead><tr><th>Recebido</th><th>Resultado</th></tr></thead><tbody>' +
+      (l.length ? l.map(function (ev) {
+        var r = ev.resultado || '', cls = /^aprovado/.test(r) ? 'ok' : /^(estornado|cancelado)/.test(r) ? 'ruim' : 'aviso';
+        return '<tr><td style="white-space:nowrap">' + data(ev.recebido_em, true) + '</td><td><span class="chip ' + cls + '">' + esc(r.split(' ')[0] || '-') + '</span> ' + esc(r.split(' ').slice(1).join(' ')) +
+          '<details><summary>ver dados recebidos</summary><div class="json">' + esc(JSON.stringify(ev.corpo, null, 2)) + '</div></details></td></tr>';
+      }).join('') : '<tr><td colspan="2" class="vazio">Nenhum aviso ainda.</td></tr>') + '</tbody></table></div></div>';
+  }
+
+  /* ---------- início ---------- */
+  async function iniciar() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) { telaEntrar(); return; }
+    emailAtual = s.data.session.user.email || '';
+    var ok = false;
+    try { ok = await rpc('sou_admin'); } catch (err) { ok = false; }
+    if (!ok) {
+      raiz.innerHTML = '<div class="entrar"><img src="/app/icones/logo-coracao.png" alt=""><h2>Sem acesso</h2><p>A conta <b>' + esc(emailAtual) + '</b> não é de administrador.</p><button class="bt" id="b-out">Entrar com outra conta</button></div>';
+      document.getElementById('b-out').onclick = async function () { await sb.auth.signOut(); telaEntrar(); };
+      return;
+    }
+    mostrar(true);
+  }
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN' && !emailAtual) iniciar(); });
+  iniciar();
+})();
+</script>
+</body>
+</html>
