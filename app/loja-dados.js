@@ -132,6 +132,7 @@
     { cat: 'luamel', nome: 'Bolsa de praia com nécessaire de brinde', vendas: 1000, nota: 4.9, img: '/img/loja/prod/bolsa-estrela.webp', preco: 'R$ 36,10', link: 'https://meli.la/1PxB29s' },
     { cat: 'lembrancas', nome: 'Porta-retrato de mesa 10x15 metal dourado', vendas: 1000, nota: 4.6, img: '/img/loja/prod/porta-retrato-dourado.webp', preco: 'R$ 39,99', link: 'https://meli.la/1FhQQHW' },
     { cat: 'lembrancas', nome: 'Porta-retrato A4 21x30 de mesa', vendas: 500, nota: 4.7, img: '/img/loja/prod/porta-retrato-a4.webp', preco: 'R$ 25,55', link: 'https://meli.la/2BnTi6N' },
+    { cat: 'lembrancas', nome: 'Porta-retrato duplo "Amor" para o casal', vendas: 100, nota: 4.6, img: '/img/loja/prod/porta-retrato-amor.webp', preco: 'R$ 31,90', link: 'https://meli.la/24KLVXY' },
     { cat: 'lembrancas', nome: 'Álbum scrapbook e livro de assinaturas', vendas: 5000, nota: 4.9, img: '/img/loja/prod/album-scrapbook.webp', preco: 'R$ 65,49', link: 'https://meli.la/2xu3Qg1' },
     { cat: 'lembrancas', nome: 'Álbum de fotos maleta para 80 fotos', vendas: 100, nota: 4.8, img: '/img/loja/prod/album-maleta.webp', preco: 'R$ 93,65', link: 'https://meli.la/1Z2x2BJ' },
     { cat: 'lembrancas', nome: 'Caixa álbum para 200 fotos "Para durar uma vida inteira"', vendas: 50, nota: 4.7, img: '/img/loja/prod/caixa-album-200.webp?v=2', preco: 'R$ 177,89', link: 'https://meli.la/1SUrZHR' },
