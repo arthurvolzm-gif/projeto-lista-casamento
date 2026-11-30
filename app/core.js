@@ -140,7 +140,7 @@
   PL.AREAS = [
     { nome: 'Início', icone: 'casa', mods: ['inicio', 'tarefas'] },
     { nome: 'Finanças', icone: 'din', mods: ['financeiro', 'fornecedores'] },
-    { nome: 'Cerimônia', icone: 'taca', mods: ['cerimonia', 'convidados', 'padrinhos', 'convites', 'cortejo', 'mesas', 'votos', 'playlist', 'eventos', 'moodboard'] },
+    { nome: 'Cerimônia', icone: 'taca', mods: ['cerimonia', 'convidados', 'padrinhos', 'convites', 'cortejo', 'mesas', 'votos', 'playlist', 'eventos', 'moodboard', 'civil', 'enxoval', 'luamel'] },
     { nome: 'Bônus', icone: 'presente', mods: ['bonus', 'guia', 'enxoval', 'luamel', 'promocoes'] }
   ];
   PL.areaDe = function (id) { return PL.AREAS.find(function (a) { return a.mods.indexOf(id) >= 0; }); };

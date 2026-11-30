@@ -8,7 +8,7 @@
     { nome: 'Convidados', mods: ['convidados', 'padrinhos', 'convites'] },
     { nome: 'O dia', mods: ['cortejo', 'mesas', 'votos'] },
     { nome: 'Clima da festa', mods: ['playlist', 'eventos', 'moodboard'] },
-    { nome: 'Vida a dois', mods: ['civil', 'enxoval', 'luamel'], fora: true }
+    { nome: 'Vida a dois', mods: ['civil', 'enxoval', 'luamel'] }
   ];
   PL.grupoCer = function (id) { return PL.GRUPOS_CER.filter(function (g) { return !g.fora && g.mods.indexOf(id) >= 0; })[0] || null; };
 
