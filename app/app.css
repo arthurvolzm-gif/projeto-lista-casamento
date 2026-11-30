@@ -1343,8 +1343,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 @media (prefers-reduced-motion:reduce){.loja-natal,.loja-natal::after{animation:none!important}}
 /* tela de entrada: logo no quadrado roxo, Google e e-mail */
 .entrada-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px}
-.entrada-logo-ic{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--acc),var(--acc-esc));position:relative;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
-.entrada-logo-ic::after{content:'';position:absolute;inset:7px;background:#fff;-webkit-mask:url(/app/icones/logo-coracao.png) center/contain no-repeat;mask:url(/app/icones/logo-coracao.png) center/contain no-repeat}
+.entrada-logo-ic{flex:none;width:46px;height:46px;object-fit:contain}
 .entrada .entrada-card .entrada-logo b{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--tinta);text-shadow:none}
 .entrada .entrada-card .entrada-logo b i{font-style:normal;color:var(--acc)}
 .entrada-ini{gap:14px}
