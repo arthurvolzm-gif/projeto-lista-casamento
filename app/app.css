@@ -1355,3 +1355,6 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .entrada-email{width:100%;padding:13px 16px;border-radius:14px;border:0;background:linear-gradient(140deg,var(--acc),var(--acc-esc));color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
 .entrada-email:active{transform:scale(.98)}
 .entrada .entrada-links .entrada-voltar{color:var(--suave);font-weight:500;margin-top:4px}
+/* primeira tela de entrada: a foto ocupa o resto e o card fica só do tamanho dos botões, colado embaixo */
+.entrada:has(.entrada-ini)::before{flex:1 1 auto;height:auto;min-height:260px}
+.entrada .entrada-card.entrada-ini{flex:0 0 auto;padding-top:28px;padding-bottom:max(30px,calc(env(safe-area-inset-bottom,0px) + 18px))}
