@@ -134,7 +134,8 @@
     { cat: 'lembrancas', nome: 'Letreiros para o pedido', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Balões para o pedido', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Porta-retratos', img: '', preco: '', link: '' },
-    { cat: 'lembrancas', nome: 'Álbum do casamento', img: '', preco: '', link: '' },
+    { cat: 'lembrancas', nome: 'Álbum scrapbook e livro de assinaturas', vendas: 5000, nota: 4.9, img: '/img/loja/prod/album-scrapbook.webp', preco: 'R$ 65,49', link: 'https://meli.la/2xu3Qg1' },
+    { cat: 'lembrancas', nome: 'Álbum de fotos maleta para 80 fotos', vendas: 100, nota: 4.8, img: '/img/loja/prod/album-maleta.webp', preco: 'R$ 93,65', link: 'https://meli.la/1Z2x2BJ' },
     { cat: 'lembrancas', nome: 'Quadro do casal "Nosso dia" com data e fotos', vendas: 25, nota: 5.0, img: '/img/loja/prod/quadro-nosso-dia.webp', preco: 'R$ 57,30', link: 'https://meli.la/1s3CWij' },
     { cat: 'lembrancas', nome: 'Caixa de memórias', img: '', preco: '', link: '' }
   ];
