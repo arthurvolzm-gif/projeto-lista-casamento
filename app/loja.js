@@ -129,6 +129,8 @@
     { cat: 'luamel', nome: 'Kit organizador de malas', vendas: 10000, nota: 4.8, img: '/img/loja/prod/organizador-malas.webp', preco: 'R$ 29,20', link: 'https://meli.la/1QF6QDJ' },
     { cat: 'luamel', nome: 'Kit nécessaire impermeável 3 peças', vendas: 10000, nota: 4.9, img: '/img/loja/prod/necessaire-washbag.webp', preco: 'R$ 28,49', qtd: '3 nécessaires', link: 'https://meli.la/1aPWkT8' },
     { cat: 'luamel', nome: 'Power bank Basike 20000mAh', vendas: 50000, nota: 4.8, img: '/img/loja/prod/power-bank.webp', preco: 'R$ 139,96', link: 'https://meli.la/1T9J5nu' },
+    { cat: 'luamel', nome: 'Bolsa de praia grande em palha', vendas: 1000, nota: 4.9, img: '/img/loja/prod/bolsa-palha.webp', preco: 'R$ 60,89', link: 'https://meli.la/1dGoxbR' },
+    { cat: 'luamel', nome: 'Bolsa de praia com nécessaire de brinde', vendas: 1000, nota: 4.9, img: '/img/loja/prod/bolsa-estrela.webp', preco: 'R$ 36,10', link: 'https://meli.la/1PxB29s' },
     { cat: 'lembrancas', nome: 'Caixa da aliança para o pedido', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Letreiros para o pedido', img: '', preco: '', link: '' },
     { cat: 'lembrancas', nome: 'Balões para o pedido', img: '', preco: '', link: '' },
