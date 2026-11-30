@@ -17,6 +17,7 @@
     if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
     if (/invalid email|valid email/i.test(m)) return 'Esse e-mail não parece válido.';
     if (/failed to fetch|network/i.test(m)) return 'Sem conexão. Confira a internet e tente de novo.';
+    if (/provider is not enabled|unsupported provider/i.test(m)) return 'O login com Google ainda não está ativado. Entre com e-mail por enquanto.';
     return PL.t('Não deu certo: {m}', { m: m });
   }
 
@@ -30,23 +31,34 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-idioma]'); if (b && window.PL_I18N) window.PL_I18N.mudar(b.getAttribute('data-idioma'));
   });
+  var LOGO = '<div class="entrada-logo"><span class="entrada-logo-ic" aria-hidden="true"></span><b>Check<i>Love</i></b></div>';
+  var G_IC = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  /* primeira tela: entrar com o Google ou abrir o formulário de e-mail */
+  function telaInicio(aviso, erro) {
+    document.body.innerHTML = '<main class="entrada"><div class="entrada-card entrada-ini">' + LOGO +
+      (aviso ? '<div class="aviso ok">' + e(aviso) + '</div>' : '') + (erro ? '<div class="aviso erro" role="alert">' + e(erro) + '</div>' : '') +
+      '<button type="button" class="entrada-google" data-google>' + G_IC + '<span>Continuar com Google</span></button>' +
+      '<button type="button" class="entrada-email" data-modo="entrar">Continuar com e-mail</button>' +
+      idiomasEntrada() + '</div></main>';
+  }
   function tela(modo, aviso, erro) {
+    if (modo === 'inicio') { telaInicio(aviso, erro); return; }
     var t = {
-      entrar: ['', 'Use o e-mail e a senha da sua conta.', 'Entrar'],
+      entrar: ['', '', 'Entrar'],
       criar: ['Criar sua conta', 'Seus dados ficam salvos na conta e aparecem em qualquer aparelho.', 'Criar conta'],
       esqueci: ['Recuperar a senha', 'Enviamos um link para você criar uma senha nova.', 'Enviar link'],
       nova: ['Criar senha nova', 'Escolha a nova senha da sua conta.', 'Salvar senha']
     }[modo];
     document.body.innerHTML = '<main class="entrada"><div class="entrada-card">' +
-      '<div class="marca"><div><b>Check<i>Love</i></b></div></div>' +
-      (t[0] ? '<h1>' + t[0] + '</h1>' : '') + '<p class="nota">' + t[1] + '</p>' +
+      LOGO +
+      (t[0] ? '<h1>' + t[0] + '</h1>' : '') + (t[1] ? '<p class="nota">' + t[1] + '</p>' : '') +
       (aviso ? '<div class="aviso ok">' + e(aviso) + '</div>' : '') + (erro ? '<div class="aviso erro" role="alert">' + e(erro) + '</div>' : '') +
       '<form data-login="' + modo + '" class="entrada-form">' +
       (modo !== 'nova' ? '<label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>' : '') +
       (modo !== 'esqueci' ? '<label class="campo">' + (modo === 'nova' ? 'Nova senha' : 'Senha') + '<input name="senha" type="password" minlength="6" autocomplete="' + (modo === 'entrar' ? 'current-password' : 'new-password') + '" required></label>' : '') +
       '<button class="btn" type="submit">' + t[2] + '</button></form>' +
       '<div class="entrada-links">' +
-      (modo === 'entrar' ? '<button type="button" data-modo="esqueci">Esqueci minha senha</button><span>Ainda não tem conta? <button type="button" data-modo="criar">Criar conta</button></span>' : '') +
+      (modo === 'entrar' ? '<button type="button" data-modo="esqueci">Esqueci minha senha</button><span>Ainda não tem conta? <button type="button" data-modo="criar">Criar conta</button></span><button type="button" class="entrada-voltar" data-modo="inicio">← Outras formas de entrar</button>' : '') +
       (modo === 'criar' ? '<span>Já tem conta? <button type="button" data-modo="entrar">Entrar</button></span>' : '') +
       (modo === 'esqueci' ? '<button type="button" data-modo="entrar">Voltar para entrar</button>' : '') +
       '</div>' + idiomasEntrada() + '</div></main>';
@@ -55,6 +67,15 @@
 
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-modo]'); if (b) tela(b.getAttribute('data-modo'));
+  });
+  /* entrar com o Google: volta para /app já com a sessão (o Supabase lê o retorno sozinho) */
+  document.addEventListener('click', async function (ev) {
+    var b = ev.target.closest('[data-google]'); if (!b || !sb) return;
+    b.disabled = true; b.querySelector('span').textContent = 'Abrindo o Google...';
+    try {
+      var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app' } });
+      if (r.error) throw r.error;
+    } catch (err) { telaInicio('', traduzir(err)); }
   });
   document.addEventListener('submit', async function (ev) {
     var f = ev.target, modo = f.getAttribute('data-login'); if (!modo) return;
@@ -143,7 +164,7 @@
   }
   async function verificarDeNovo(silencioso) {
     var s = await sb.auth.getSession(); var sessao = s.data.session;
-    if (!sessao) { tela('entrar'); return; }
+    if (!sessao) { tela('inicio'); return; }
     var b = document.querySelector('[data-acesso="verificar"]'); if (b && !silencioso) { b.disabled = true; b.textContent = 'Verificando...'; }
     usuario = null; abrindo = false; iniciado = false;
     abrir(sessao);
@@ -166,7 +187,7 @@
   }
 
   async function abrir(sessao, msg) {
-    if (!sessao) { tela('entrar'); return; }
+    if (!sessao) { tela('inicio'); return; }
     if (abrindo || (iniciado && usuario && usuario.id === sessao.user.id)) return;
     abrindo = true;
     usuario = sessao.user;
@@ -308,7 +329,13 @@
       });
       var s = await sb.auth.getSession();
       if (recuperando) { tela('nova'); return; }
-      if (s.data.session) abrir(s.data.session); else tela('entrar');
+      if (s.data.session) abrir(s.data.session);
+      else {
+        /* voltou do Google com erro (ex.: cancelou) */
+        var q = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
+        if (q.get('error')) { history.replaceState(null, '', location.pathname); telaInicio('', q.get('error_description') ? 'Não deu para entrar com o Google. Tente de novo.' : ''); }
+        else tela('inicio');
+      }
     }
   };
 })();

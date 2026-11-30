@@ -1341,3 +1341,18 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-natal-tx span{font-size:13.5px;line-height:1.35;opacity:.92;max-width:260px}
 .loja-natal-tx i{font-style:normal;align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:#7a1420;background:#fff;border-radius:999px;padding:7px 16px}
 @media (prefers-reduced-motion:reduce){.loja-natal,.loja-natal::after{animation:none!important}}
+/* tela de entrada: logo no quadrado roxo, Google e e-mail */
+.entrada-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px}
+.entrada-logo-ic{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--acc),var(--acc-esc));position:relative;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
+.entrada-logo-ic::after{content:'';position:absolute;inset:7px;background:#fff;-webkit-mask:url(/app/icones/logo-coracao.png) center/contain no-repeat;mask:url(/app/icones/logo-coracao.png) center/contain no-repeat}
+.entrada .entrada-card .entrada-logo b{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--tinta);text-shadow:none}
+.entrada .entrada-card .entrada-logo b i{font-style:normal;color:var(--acc)}
+.entrada-ini{gap:14px}
+.entrada-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.entrada-google svg{width:20px;height:20px;flex:none}
+.entrada-google:hover{border-color:var(--acc);box-shadow:0 6px 16px -10px rgba(60,20,120,.5)}
+.entrada-google:active{transform:scale(.98)}
+.entrada-google[disabled]{opacity:.7;cursor:default}
+.entrada-email{width:100%;padding:13px 16px;border-radius:14px;border:0;background:linear-gradient(140deg,var(--acc),var(--acc-esc));color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
+.entrada-email:active{transform:scale(.98)}
+.entrada .entrada-links .entrada-voltar{color:var(--suave);font-weight:500;margin-top:4px}
