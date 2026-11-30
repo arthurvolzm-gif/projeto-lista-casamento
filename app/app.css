@@ -1384,3 +1384,4 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-carro-total b{font-weight:600;color:var(--tinta);text-align:right}
 .loja-carro-total i{display:block;font-style:normal;font-size:20px;font-weight:700;color:var(--acc-esc)}
 .loja-carro-nota{font-size:12px;color:var(--suave);margin:10px 2px 0;text-align:center}
+.loja-promo::after{display:none!important}
