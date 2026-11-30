@@ -1331,7 +1331,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 @media (max-width:900px){.loja-bolas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0}.loja-bolas button{width:25%}}
 @media (min-width:901px){.loja-bolas{grid-template-columns:repeat(8,minmax(0,1fr))}}
 /* Lojinha: banner de Natal */
-.loja-natal{position:relative;display:flex;align-items:flex-end;width:100%;min-height:190px;margin:4px 0 6px;padding:18px;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;background:#3a0d12 center 40%/cover no-repeat;box-shadow:0 16px 30px -18px rgba(120,10,20,.6);animation:lj-sobe .5s ease-out .2s both;transition:transform .2s ease}
+.loja-natal{position:relative;display:flex;align-items:flex-end;width:100%;min-height:190px;margin:4px 0 6px;padding:18px;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;background:#3a0d12 70% 45%/cover no-repeat;box-shadow:0 16px 30px -18px rgba(120,10,20,.6);animation:lj-sobe .5s ease-out .2s both;transition:transform .2s ease}
 .loja-natal::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,4,8,.82) 0%,rgba(40,4,8,.5) 55%,rgba(40,4,8,.05) 100%)}
 .loja-natal::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);pointer-events:none;animation:lj-brilho 4.5s ease-in-out 1.5s infinite}
 .loja-natal:active{transform:scale(.98)}

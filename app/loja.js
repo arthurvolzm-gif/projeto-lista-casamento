@@ -12,7 +12,7 @@
     { id: 'acessorios', nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
     { id: 'decoracao', oculta: true, nome: 'Decoração', icone: 'taca', img: '/img/loja/decoracao.webp' },
-    { id: 'natal', oculta: true, nome: 'Natal', icone: 'presente', img: '/img/loja/natal.webp' },
+    { id: 'natal', oculta: true, nome: 'Natal', icone: 'presente', img: '/img/loja/natal.webp?v=2' },
     { id: 'papelaria', oculta: true, nome: 'Papelaria', icone: 'carta', img: '/img/loja/papelaria.webp' },
     { id: 'padrinhos', nome: 'Padrinhos', icone: 'grupo', img: '/img/loja/padrinhos.webp' },
     { id: 'casa', nome: 'Para sua casa', icone: 'sofa', img: '/img/loja/casa.webp' },
@@ -159,7 +159,7 @@
         return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '"><span class="loja-bola"' + (c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : '') + '>' + (c.img ? '' : PL.ic(c.icone)) + '</span><span class="loja-bola-nome">' + e(c.nome) + '</span></button>';
       }).join('') + '</div>';
       /* banner de Natal: abre a página da categoria natal (fora dos círculos) */
-      html += '<button type="button" class="loja-natal" data-act="lojaCat" data-c="natal" style="background-image:url(\'/img/loja/natal.webp\')">' +
+      html += '<button type="button" class="loja-natal" data-act="lojaCat" data-c="natal" style="background-image:url(\'/img/loja/natal.webp?v=2\')">' +
         '<span class="loja-natal-tx"><small>Especial</small><b>Natal</b><span>Presentes e decoração para o primeiro Natal de vocês</span><i>Ver ofertas</i></span></button>';
       html += '<h2 class="loja-titulo">Recomendados</h2>';
       return html + grade(lista);
