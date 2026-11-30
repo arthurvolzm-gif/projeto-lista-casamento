@@ -15,7 +15,8 @@ const PLANOS: Record<string, number> = {
   "721ed651c9903949": 1,   // Mensal (assinatura: cada cobrança aprovada renova por mais 1 mês)
   "53f1e7f37d3718e7": 3,   // Trimestral
   "ab981fecc2be343c": 6,   // Semestral
-  "a6ef1c2dd9c2b2a6": 12,  // Anual
+  "c6cb1452f86309a4": 12,  // Anual (R$ 9,90/mês)
+  "a6ef1c2dd9c2b2a6": 12,  // Anual (checkout de R$ 14,90/mês)
   "43e409b9b4e4d4a0": 12,  // Anual (checkout anterior)
   "5282de95bfa5e7bd": 12,  // Anual (checkout antigo)
 };
