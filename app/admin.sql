@@ -130,9 +130,22 @@ begin
     expira_em = case when p_meses > 0 then greatest(coalesce(public.compras.expira_em, now()), now()) + make_interval(months => p_meses) else null end;
 end $$;
 
+-- série dos últimos 30 dias para o gráfico do painel: contas novas e vendas aprovadas (avisos da Zuptos) por dia
+create or replace function public.admin_serie() returns table (dia date, contas bigint, vendas bigint)
+language plpgsql stable security definer set search_path = public, auth as $$
+begin
+  if not public.sou_admin() then raise exception 'sem permissão'; end if;
+  return query
+  select d::date,
+    (select count(*) from auth.users u where (u.created_at at time zone 'America/Sao_Paulo')::date = d::date),
+    (select count(*) from public.webhook_eventos w where w.resultado like 'aprovado%' and (w.recebido_em at time zone 'America/Sao_Paulo')::date = d::date)
+  from generate_series((now() at time zone 'America/Sao_Paulo')::date - 29, (now() at time zone 'America/Sao_Paulo')::date, interval '1 day') d
+  order by 1;
+end $$;
+
 do $$ declare f text; begin
   foreach f in array array['admin_resumo()', 'admin_sugestoes()', 'admin_marcar_sugestao(bigint, boolean)', 'admin_apagar_sugestao(bigint)',
-    'admin_compras()', 'admin_usuarios()', 'admin_carrinho()', 'admin_eventos()', 'admin_liberar(text, int)'] loop
+    'admin_compras()', 'admin_usuarios()', 'admin_carrinho()', 'admin_eventos()', 'admin_liberar(text, int)', 'admin_serie()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
