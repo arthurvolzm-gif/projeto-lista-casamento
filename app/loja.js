@@ -10,6 +10,42 @@
 
   /* número de vendas como o Mercado Livre mostra: +10mil, +1000, +500 */
   var ORDEM = {};
+  function semAcento(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  /* busca tolerante a erro de digitação: "xopo" acha "copo", "pulsera" acha "pulseira" */
+  function distancia(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function parecido(w, nome, tokens) {
+    if (nome.indexOf(w) >= 0) return true;
+    if (w.length < 3) return false;
+    var tol = w.length >= 7 ? 2 : 1;
+    return tokens.some(function (t) {
+      if (distancia(w, t) <= tol) return true;
+      /* palavra ainda sendo digitada: compara com o começo do nome */
+      return t.length > w.length && distancia(w, t.slice(0, w.length)) <= tol && w.length >= 4;
+    });
+  }
+  document.addEventListener('input', function (ev) {
+    if (ev.target.id !== 'loja-q') return;
+    var q = semAcento(ev.target.value.trim()), res = document.getElementById('loja-res'), sec = document.getElementById('loja-secoes');
+    if (!res || !sec) return;
+    res.hidden = !q; sec.hidden = !!q;
+    var n = 0, palavras = q.split(/\s+/).filter(Boolean);
+    res.querySelectorAll('.loja-prod').forEach(function (c) {
+      var nome = c.getAttribute('data-nome'), tokens = nome.split(/[^a-z0-9]+/).filter(Boolean);
+      var ok = palavras.every(function (w) { return parecido(w, nome, tokens); });
+      c.hidden = !ok; if (ok) n++;
+    });
+    res.querySelector('.loja-res-vazio').hidden = n > 0;
+    res.querySelector('.loja-titulo').textContent = n ? n + (n === 1 ? ' produto encontrado' : ' produtos encontrados') : 'Resultados';
+  });
   /* carrinho: fica salvo nos dados da conta, pelo link do produto */
   function carrinho() { if (!Array.isArray(PL.s.carrinho)) PL.s.carrinho = []; return PL.s.carrinho; }
   function noCarrinho(link) { return carrinho().indexOf(link) >= 0; }
@@ -57,6 +93,10 @@
       html += '<section class="loja-promo"><div class="loja-promo-tx"><span class="loja-promo-selo">Exclusivo</span><b>Grupo de promoções <i>para casa nova</i></b>' +
         '<small>Ofertas selecionadas de eletrodomésticos, utensílios, cama, mesa, banho e decoração para montar sua casa.</small></div>' +
         (link ? '<a class="loja-promo-bt" href="' + e(link) + '" target="_blank" rel="noopener">Entrar no grupo</a>' : '<button type="button" class="loja-promo-bt" data-act="grupoEmBreve">Entrar no grupo</button>') + '</section>';
+      /* busca por nome: mostra os produtos que combinam no lugar das seções da Lojinha */
+      html += '<label class="loja-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input type="search" id="loja-q" placeholder="Buscar produtos pelo nome" autocomplete="off" aria-label="Buscar produtos pelo nome"></label>' +
+        '<div id="loja-res" hidden><h2 class="loja-titulo">Resultados</h2>' + grade(PRODUTOS.filter(function (p) { return p.link; })) + '<p class="loja-res-vazio" hidden>Nenhum produto com esse nome. Que tal mandar uma sugestão pela categoria?</p></div><div id="loja-secoes">';
       html += '<div class="loja-bolas">' + CATS.filter(function (c) { return !c.oculta; }).map(function (c) {
         return '<button type="button" data-act="lojaCat" data-c="' + c.id + '" class="' + (cat === c.id ? 'on' : '') + '"><span class="loja-bola"' + (c.img ? ' style="background-image:url(\'' + e(c.img) + '\')"' : '') + '>' + (c.img ? '' : PL.ic(c.icone)) + '</span><span class="loja-bola-nome">' + e(c.nome) + '</span></button>';
       }).join('') + '</div>';
@@ -64,10 +104,10 @@
       html += '<button type="button" class="loja-natal" data-act="lojaCat" data-c="natal" style="background-image:url(\'/img/loja/natal.webp?v=2\')">' +
         '<span class="loja-natal-tx"><small>Especial</small><b>Natal</b><span>Presentes e decoração para o primeiro Natal de vocês</span><i>Ver ofertas</i></span></button>';
       html += '<h2 class="loja-titulo">Recomendados</h2>';
-      return html + grade(lista);
+      return html + grade(lista) + '</div>';
       function grade(lista) { return '<div class="loja-grade">' + lista.map(function (p) {
         var dentro = p.link && noCarrinho(p.link);
-        return '<div class="loja-prod" role="link" tabindex="0" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
+        return '<div class="loja-prod" data-nome="' + e(semAcento(p.nome + ' ' + nomeCat(p.cat))) + '" role="link" tabindex="0" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
           (p.link ? '<button type="button" class="loja-add' + (dentro ? ' on' : '') + '" data-act="lojaCarrinho" data-link="' + e(p.link) + '" aria-pressed="' + dentro + '" aria-label="' + (dentro ? 'Tirar do carrinho' : 'Adicionar ao carrinho') + '">' + PL.ic(dentro ? 'certo' : 'carrinho') + '</button>' : '') +
           '<span class="loja-img"' + (p.img ? ' style="background-image:url(\'' + e(p.img) + '\')"' : '') + '>' + (p.img ? '' : PL.ic(icCat(p.cat))) + '</span>' +
           '<span class="loja-info"><small>' + e(nomeCat(p.cat)) + '</small><b>' + e(p.nome) + '</b>' +
