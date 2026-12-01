@@ -134,6 +134,7 @@
     { cat: 'natal', nome: 'Mini Grinch Papai Noel para monitor e estante', vendas: 1000, nota: 4.7, img: '/img/loja/prod/natal-grinch.webp', preco: 'R$ 21,37', link: 'https://meli.la/2JyK54h' },
     { cat: 'natal', nome: 'Estrela de LED para o topo da árvore', vendas: 1000, nota: 4.7, img: '/img/loja/prod/natal-estrela.webp', preco: 'R$ 37,28', link: 'https://meli.la/2r9xdZe' },
     { cat: 'natal', nome: 'Cordão 400 LEDs fio verde 40m', vendas: 1000, nota: 4.8, img: '/img/loja/prod/natal-cordao-400.webp', preco: 'R$ 123,49', link: 'https://meli.la/2pmEZNY' },
+    { cat: 'natal', nome: 'Cordão de LED 10m 100 LEDs branco quente', vendas: 1000, nota: 3.3, img: '/img/loja/prod/natal-cordao-100.webp', preco: 'R$ 36,00', link: 'https://meli.la/1b2MXXU' },
     { cat: 'luamel', nome: 'Mala de bordo rígida ABS preta', vendas: 5000, nota: 4.8, img: '/img/loja/prod/mala-preta.webp?v=2', preco: 'R$ 160,95', link: 'https://meli.la/2td4R9u' },
     { cat: 'luamel', nome: 'Mala de bordo rígida rosa', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mala-rosa.webp?v=2', preco: 'R$ 166,50', link: 'https://meli.la/1PoxHXb' },
     { cat: 'luamel', nome: 'Kit organizador de malas', vendas: 10000, nota: 4.8, img: '/img/loja/prod/organizador-malas.webp', preco: 'R$ 29,20', link: 'https://meli.la/1QF6QDJ' },
