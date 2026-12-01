@@ -8,15 +8,18 @@
   function porTexto(sel, txt) { var l = document.querySelectorAll(sel); for (var i = 0; i < l.length; i++) if (l[i].textContent.trim().indexOf(txt) === 0) return visivel(l[i]); return null; }
   function area(nome) { return celular() ? porTexto('#baixo a', nome) : visivel(document.querySelector('#menu a[data-area="' + nome + '"]')); }
 
-  var PASSOS = [
+  /* soCel: o passo só aparece no celular (no computador o alvo não existe) */
+  var TODOS = [
     { titulo: 'Contagem regressiva', txt: 'Aqui fica quanto falta para o grande dia. Toque no ícone da foto, no canto do cartão, para colocar uma foto de vocês.', alvo: function () { return visivel(document.querySelector('#main .hero')); } },
-    { titulo: 'Finanças', txt: 'Anote os gastos, veja o que já foi pago e quanto ainda sobra do orçamento. Os fornecedores também ficam aqui.', alvo: function () { return area('Finanças'); } },
-    { titulo: 'Cerimônia', txt: 'Convidados, padrinhos, convites, cortejo, mapa de mesas, votos, playlist, chás e eventos e o mural de inspiração.', alvo: function () { return area('Cerimônia'); } },
-    { titulo: 'Tarefas', txt: 'Gere o cronograma com os prazos calculados pela data do casamento e marque o que já foi feito.', alvo: function () { return visivel(document.querySelector('#main .abas a[data-to="tarefas"]')); } },
+    { titulo: 'Tarefas', txt: 'Gere o cronograma com os prazos calculados pela data do casamento e marque o que já foi feito. As próximas tarefas também aparecem aqui no Início.', alvo: function () { return visivel(document.querySelector('#main .abas a[data-to="tarefas"]')); } },
+    { titulo: 'Finanças', txt: 'Veja quanto ainda está disponível do orçamento, anote os gastos e o que já foi pago. Os fornecedores ficam no atalho da mesma tela.', alvo: function () { return area('Finanças'); } },
+    { titulo: 'Cerimônia', txt: 'Tudo da cerimônia em cartões: convidados, padrinhos e convites; cortejo, mapa de mesas e votos; playlist, chás e mural; e, em Vida a dois, o civil, o enxoval e a lua de mel.', alvo: function () { return area('Cerimônia'); } },
+    { titulo: 'Lojinha', soCel: true, txt: 'Na sacola do meio ficam produtos para o casamento e a casa nova. Busque pelo nome, guarde no carrinho e toque em Comprar para ir à loja.', alvo: function () { return visivel(document.querySelector('#baixo .baixo-logo')); } },
     { titulo: 'Avisos', txt: 'O sininho avisa quando uma tarefa ou um pagamento está perto do prazo.', alvo: function () { return visivel(document.querySelector(celular() ? '.sino-topo' : '.sino-lado')); } },
-    { titulo: 'Bônus', txt: 'Seus bônus ficam aqui: o guia do casamento econômico, o enxoval, a lua de mel e o grupo de promoções.', alvo: function () { return visivel(document.querySelector(celular() ? '#topo-bonus' : '#rodape a[data-to="bonus"]')); } },
-    { titulo: 'Perfil', txt: 'Aqui vocês mudam os dados do casamento, a moeda e a cor do planner. Pronto, agora é com vocês!', alvo: function () { return visivel(document.querySelector(celular() ? '#baixo a[data-to="perfil"]' : '#menu a[data-to="perfil"]')); } }
+    { titulo: 'Bônus', txt: 'Seus bônus ficam aqui: o guia do casamento econômico, o grupo de promoções no WhatsApp e os produtos extras.', alvo: function () { return visivel(document.querySelector(celular() ? '#topo-bonus' : '#rodape a[data-to="bonus"]')); } },
+    { titulo: 'Perfil', txt: 'Aqui vocês colocam a foto do casal, mudam os dados do casamento, a moeda e o tema de cores do app. Pronto, agora é com vocês!', alvo: function () { return visivel(document.querySelector(celular() ? '#baixo a[data-to="perfil"]' : '#menu a[data-to="perfil"]')); } }
   ];
+  var PASSOS = TODOS;
   var i = 0, capa, luz, balao, ativo = false;
 
   function fim() {
@@ -66,6 +69,7 @@
     if (PL.rota() !== 'inicio') { PL.ir('inicio'); }
     document.body.classList.remove('menu-aberto');
     ativo = true; i = 0;
+    PASSOS = TODOS.filter(function (p) { return !p.soCel || celular(); });
     document.documentElement.classList.add('tour-on');
     capa = document.createElement('div'); capa.className = 'tour-capa';
     luz = document.createElement('div'); luz.className = 'tour-luz';
