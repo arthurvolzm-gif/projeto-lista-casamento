@@ -1,0 +1,21 @@
+/* páginas de Política de Privacidade e Termos de Serviço */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+:root{--roxo:#9a56f6;--roxo-esc:#6b34c9;--roxo-sua:#f3ecfe;--tinta:#1f1b2e;--texto:#3d3851;--suave:#77718a;--linha:#ebe5f4;--fundo:#faf8fd}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.7;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.lg-topo{background:#fff;border-bottom:1px solid var(--linha);padding:14px 16px}
+.lg-topo a{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;text-decoration:none}
+.lg-topo b{font-size:20px;font-weight:700;color:var(--tinta)}.lg-topo b i{font-style:normal;color:var(--roxo)}
+.lg{max-width:760px;margin:0 auto;padding:34px 16px 60px}
+.lg-pre{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo)}
+.lg h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,42px);font-weight:600;color:var(--tinta);line-height:1.15;margin:4px 0 6px}
+.lg h1 em{color:var(--roxo)}
+.lg-data{font-size:13px;color:var(--suave);margin-bottom:24px}
+.lg h2{font-size:18px;font-weight:700;color:var(--tinta);margin:30px 0 8px}
+.lg h3{font-size:15.5px;font-weight:600;color:var(--tinta);margin:16px 0 4px}
+.lg p{margin:8px 0}
+.lg ul{padding-left:20px;margin:8px 0}
+.lg li{margin:4px 0}
+.lg a{color:var(--roxo-esc);font-weight:600}
+.lg b{color:var(--tinta)}
+.lg-links{margin-top:36px!important;padding-top:18px;border-top:1px solid var(--linha);text-align:center;font-size:14px}

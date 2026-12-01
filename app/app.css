@@ -1406,3 +1406,4 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .loja-res-vazio{text-align:center;color:var(--suave);font-size:14px;padding:24px 10px}
 #loja-res .loja-prod{animation:none!important}
 .loja-busca input{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;height:auto!important;outline:0!important}
+.entrada .entrada-legal{font-size:11.5px;line-height:1.5;color:var(--suave);text-align:center;margin-top:-2px}.entrada .entrada-legal a{color:var(--acc-esc);font-weight:600;text-decoration:none}

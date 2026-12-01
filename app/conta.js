@@ -39,6 +39,7 @@
       (aviso ? '<div class="aviso ok">' + e(aviso) + '</div>' : '') + (erro ? '<div class="aviso erro" role="alert">' + e(erro) + '</div>' : '') +
       '<button type="button" class="entrada-google" data-google>' + G_IC + '<span>Continuar com Google</span></button>' +
       '<button type="button" class="entrada-email" data-modo="entrar">Continuar com e-mail</button>' +
+      '<p class="entrada-legal">Ao continuar, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de Serviço</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>' +
       idiomasEntrada() + '</div></main>';
   }
   function tela(modo, aviso, erro) {
