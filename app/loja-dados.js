@@ -36,7 +36,7 @@
     { cat: 'lembrancinhas', nome: 'Caixinhas para bem-casados', vendas: 1000, nota: 5.0, img: 'https://http2.mlstatic.com/D_Q_NP_2X_858816-MLB69456717264_052023-E.webp', preco: 'R$ 56,90', qtd: '100 caixinhas', link: 'https://meli.la/2vwdsPz' },
     { cat: 'lembrancinhas', nome: 'Leques', vendas: 5000, nota: 4.8, img: 'https://http2.mlstatic.com/D_Q_NP_2X_778177-MLA119363955508_112026-E.webp', preco: 'R$ 53,90', qtd: '12 leques de madeira', link: 'https://meli.la/2VT6NSB' },
     { cat: 'lembrancinhas', nome: 'Caixinhas acrílicas', vendas: 10000, nota: 4.9, img: '/img/loja/prod/caixinhas-acrilicas.webp', preco: 'R$ 69,43', qtd: '100 caixinhas 5x5cm', link: 'https://meli.la/1MDGBGZ' },
-    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
+    { cat: 'lembrancinhas', nome: 'Difusores de ambiente', vendas: 1000, nota: 4.9, img: '/img/loja/prod/difusor.webp', preco: 'R$ 47,69', qtd: '50 mini difusores 40ml', link: 'https://meli.la/1Kb9Jxf' },
     { cat: 'vestidos', nome: 'Vestido longo para o civil com manga de renda', vendas: 500, nota: 4.8, img: '/img/loja/prod/vestido-01.webp?v=2', preco: 'R$ 110,20', link: 'https://meli.la/2nzGCnM' },
     { cat: 'vestidos', nome: 'Vestido de noiva midi ombro a ombro', vendas: 1000, nota: 4.9, img: '/img/loja/prod/vestido-02.webp?v=2', preco: 'R$ 187,18', link: 'https://meli.la/2YuyHUQ' },
     { cat: 'vestidos', nome: 'Vestido de noiva com peito bordado', vendas: 500, nota: 4.7, img: '/img/loja/prod/vestido-03.webp?v=2', preco: 'R$ 269,49', link: 'https://meli.la/2EEFBN4' },
