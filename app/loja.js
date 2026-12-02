@@ -111,7 +111,8 @@
         var dentro = p.link && noCarrinho(p.link);
         return '<div class="loja-prod" data-nome="' + e(semAcento(p.nome + ' ' + nomeCat(p.cat))) + '" role="link" tabindex="0" data-act="lojaAbrir" data-link="' + e(p.link || '') + '">' +
           (p.link ? '<button type="button" class="loja-add' + (dentro ? ' on' : '') + '" data-act="lojaCarrinho" data-link="' + e(p.link) + '" aria-pressed="' + dentro + '" aria-label="' + (dentro ? 'Tirar do carrinho' : 'Adicionar ao carrinho') + '">' + PL.ic(dentro ? 'certo' : 'carrinho') + '</button>' : '') +
-          '<span class="loja-img"' + (p.img ? ' style="background-image:url(\'' + e(p.img) + '\')"' : '') + '>' + (p.img ? '' : PL.ic(icCat(p.cat))) + '</span>' +
+          /* foto como <img> com carregamento preguiçoso: só baixa quando o produto chega perto da tela */
+          '<span class="loja-img">' + (p.img ? '<img src="' + e(p.img) + '" alt="" loading="lazy" decoding="async" width="440" height="440">' : PL.ic(icCat(p.cat))) + '</span>' +
           '<span class="loja-info"><small>' + e(nomeCat(p.cat)) + '</small><b>' + e(p.nome) + '</b>' +
           (p.qtd ? '<span class="loja-qtd">' + e(p.qtd) + '</span>' : '') +
           (p.nota || p.vendas ? '<span class="loja-aval">' + (p.nota ? '<i>★</i> ' + String(p.nota).replace('.', ',') : '') + (p.nota && p.vendas ? ' · ' : '') + (p.vendas ? vendidos(p.vendas) : '') + '</span>' : '') +

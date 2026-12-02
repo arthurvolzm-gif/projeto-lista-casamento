@@ -1416,3 +1416,6 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .menu .sub .sub-grupo.aberto .menu-seta{transform:rotate(180deg)}
 .menu .sub2{display:flex;flex-direction:column;gap:1px;margin:1px 0 4px 10px;padding-left:8px;border-left:1px solid var(--linha);animation:subIn .2s ease-out}
 .menu .sub2 a{font-size:12.5px!important;padding:4px 10px!important}
+/* Lojinha: foto do produto como imagem (carrega só perto da tela) */
+.loja-img{position:relative;overflow:hidden}
+.loja-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
