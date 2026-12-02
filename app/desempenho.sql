@@ -1,0 +1,60 @@
+-- Planner CheckLove: índices para o app continuar rápido com muitos usuários.
+-- Rode no Supabase: SQL Editor → New query → cole tudo → Run. Pode rodar de novo sem problema.
+-- Sem eles, cada login procura a compra e o planner compartilhado lendo a tabela inteira;
+-- com eles, a busca vai direto na linha certa, com 100 ou com 100 mil clientes.
+
+-- compras: o app procura pelo e-mail (sem diferença de maiúsculas) a cada login
+create index if not exists compras_email_lower_idx on public.compras (lower(email));
+
+-- planner: quem tem o planner compartilhado com o meu e-mail
+create index if not exists planner_membros_idx on public.planner using gin (membros);
+create index if not exists planner_dono_email_lower_idx on public.planner (lower(dono_email));
+
+-- avisos da Zuptos: o painel e o gráfico leem os mais recentes
+create index if not exists webhook_eventos_recebido_idx on public.webhook_eventos (recebido_em desc);
+
+-- sugestões da Lojinha: o painel lista as novas primeiro (só se o app/admin.sql já foi rodado)
+do $$ begin
+  if to_regclass('public.sugestoes') is not null then
+    create index if not exists sugestoes_lida_criado_idx on public.sugestoes (lida, criado_em desc);
+  end if;
+end $$;
+
+-- regras de segurança do planner escritas do jeito que usa o índice (membros @> array[...])
+-- e lendo o login uma vez por consulta, não uma vez por linha
+drop policy if exists "planner_ler" on public.planner;
+drop policy if exists "planner_criar" on public.planner;
+drop policy if exists "planner_editar" on public.planner;
+create policy "planner_ler" on public.planner for select
+  using ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))]);
+create policy "planner_criar" on public.planner for insert
+  with check ((select auth.uid()) = user_id);
+create policy "planner_editar" on public.planner for update
+  using ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))])
+  with check ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))]);
+
+-- acesso de quem entra (mesma regra de antes, agora usando o índice)
+create or replace function public.meus_acessos() returns setof text
+language sql stable security definer set search_path = public as $$
+  with minhas as (
+    select c.produto, c.expira_em + case when c.plano_meses = 1 then interval '3 days' else interval '0' end as fim
+    from public.compras c
+    where c.status = 'aprovado' and (
+      lower(c.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+      or lower(c.email) in (
+        select lower(p.dono_email) from public.planner p
+        where p.membros @> array[lower(coalesce(auth.jwt() ->> 'email', ''))] and p.dono_email is not null
+      )
+    )
+  )
+  select distinct produto from minhas where fim is null or fim > now()
+  union all
+  select 'planner_expirou:' || to_char(max(fim) at time zone 'America/Sao_Paulo', 'YYYY-MM-DD')
+  from minhas where produto = 'planner' and fim <= now()
+  having count(*) > 0;
+$$;
+revoke all on function public.meus_acessos() from public, anon;
+grant execute on function public.meus_acessos() to authenticated;
+
+analyze public.compras;
+analyze public.planner;

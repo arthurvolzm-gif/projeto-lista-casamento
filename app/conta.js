@@ -213,7 +213,7 @@
       if (linha && linha.dados && linha.dados.perfil) {
         donoId = linha.user_id; ultimo = linha.atualizado_em;
         PL.conta.dono = linha.user_id === usuario.id; PL.conta.membros = linha.membros || []; PL.conta.donoEmail = linha.dono_email || '';
-        PL.s = PL.normalizar(linha.dados);
+        PL.s = PL.normalizar(linha.dados); enviado = JSON.stringify(PL.s);
       } else {
         /* primeira entrada: aproveita o que já estava salvo neste aparelho antes do login */
         if (!PL.temDados()) {
@@ -235,13 +235,16 @@
     if (msg) PL.toast(msg);
     subirFotosAntigas();
   }
+  var enviado = '';   /* último conteúdo que subiu: se nada mudou, não manda de novo */
   async function enviar() {
     if (!usuario) return;
+    var texto = JSON.stringify(PL.s);
+    if (texto === enviado) return;
     var agora = new Date().toISOString(), r;
     if (donoId === usuario.id) r = await sb.from(TABELA).upsert({ user_id: usuario.id, dados: PL.s, dono_email: (usuario.email || '').toLowerCase(), atualizado_em: agora });
     else r = await sb.from(TABELA).update({ dados: PL.s, atualizado_em: agora }).eq('user_id', donoId);
     if (r.error) throw r.error;
-    ultimo = agora;
+    ultimo = agora; enviado = texto;
   }
   PL.aoSalvar = function () {
     if (!usuario || !ATIVO) return;
@@ -257,13 +260,19 @@
     PL.conta.membros = lista;
   };
   /* quando a pessoa volta para o app, busca o que o outro mudou */
+  /* só faz sentido quando outra pessoa também mexe no planner (compartilhado).
+     Primeiro pergunta só a data da última mudança (resposta minúscula); o planner inteiro só vem se mudou. */
   async function atualizarDeFora() {
     if (!usuario || !iniciado || tNuvem || document.hidden) return;
+    var compartilhado = donoId !== usuario.id || (PL.conta && PL.conta.membros && PL.conta.membros.length);
+    if (!compartilhado) return;
     try {
+      var q = await sb.from(TABELA).select('atualizado_em').eq('user_id', donoId).maybeSingle();
+      if (q.error || !q.data || !q.data.atualizado_em || q.data.atualizado_em === ultimo) return;
+      if (ultimo && new Date(q.data.atualizado_em) <= new Date(ultimo)) return;
       var r = await sb.from(TABELA).select('dados, atualizado_em').eq('user_id', donoId).maybeSingle();
-      if (r.error || !r.data || !r.data.atualizado_em || r.data.atualizado_em === ultimo) return;
-      if (ultimo && new Date(r.data.atualizado_em) <= new Date(ultimo)) return;
-      ultimo = r.data.atualizado_em; PL.s = PL.normalizar(r.data.dados); PL.salvar(true);
+      if (r.error || !r.data) return;
+      ultimo = r.data.atualizado_em; PL.s = PL.normalizar(r.data.dados); enviado = JSON.stringify(PL.s); PL.salvar(true);
       var ativo = document.activeElement; if (ativo && /INPUT|TEXTAREA|SELECT/.test(ativo.tagName)) return;
       PL.render(true); PL.toast('Planner atualizado com as últimas mudanças.');
     } catch (x) {}

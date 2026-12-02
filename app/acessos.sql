@@ -42,7 +42,7 @@ language sql stable security definer set search_path = public as $$
       lower(c.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
       or lower(c.email) in (
         select lower(p.dono_email) from public.planner p
-        where lower(coalesce(auth.jwt() ->> 'email', '')) = any (p.membros) and p.dono_email is not null
+        where p.membros @> array[lower(coalesce(auth.jwt() ->> 'email', ''))] and p.dono_email is not null
       )
     )
   )

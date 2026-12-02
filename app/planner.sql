@@ -21,12 +21,12 @@ drop policy if exists "planner_editar" on public.planner;
 
 -- o dono e os e-mails com quem ele compartilhou leem e editam; só o dono cria
 create policy "planner_ler" on public.planner for select
-  using (auth.uid() = user_id or lower(coalesce(auth.jwt() ->> 'email', '')) = any (membros));
+  using ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))]);
 create policy "planner_criar" on public.planner for insert
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) = user_id);
 create policy "planner_editar" on public.planner for update
-  using (auth.uid() = user_id or lower(coalesce(auth.jwt() ->> 'email', '')) = any (membros))
-  with check (auth.uid() = user_id or lower(coalesce(auth.jwt() ->> 'email', '')) = any (membros));
+  using ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))])
+  with check ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))]);
 
 -- só o dono muda com quem o planner é compartilhado
 create or replace function public.planner_protege() returns trigger language plpgsql as $$
@@ -46,7 +46,7 @@ create or replace function public.pode_planner(dono text) returns boolean
 language sql stable security definer set search_path = public as $$
   select dono = auth.uid()::text or exists (
     select 1 from public.planner p
-    where p.user_id::text = dono and lower(coalesce(auth.jwt() ->> 'email', '')) = any (p.membros)
+    where p.user_id::text = dono and p.membros @> array[lower(coalesce(auth.jwt() ->> 'email', ''))]
   );
 $$;
 
