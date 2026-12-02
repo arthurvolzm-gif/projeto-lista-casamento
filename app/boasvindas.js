@@ -11,7 +11,6 @@
   var PASSOS = [
     { id: 'nomes', titulo: 'Qual o seu nome e o do seu noivo?', sub: 'Os nomes aparecem no topo do planner e na contagem regressiva.' },
     { id: 'data', titulo: 'Quando é o grande dia?', sub: 'Com a data, o planner calcula os prazos de cada tarefa.' },
-    { id: 'local', titulo: 'Onde vai ser?', sub: 'Cidade e local da cerimônia. Pode deixar em branco se ainda não decidiram.' },
     { id: 'orcamento', titulo: 'Quanto vocês querem gastar?', sub: 'Um valor aproximado já ajuda a acompanhar o que sobra.' },
     { id: 'convidados', titulo: 'Quantos convidados, mais ou menos?', sub: 'Só uma ideia. A lista de verdade vocês montam depois.' },
     { id: 'objetivos', titulo: 'O que vocês mais querem resolver com o planner?', sub: 'Escolha quantos quiser.' }
@@ -22,7 +21,7 @@
     if (id === 'nomes') return '<div class="ob-campos"><label class="campo">Nome da noiva<input data-ob="noiva" value="' + e(p.noiva || '') + '" placeholder="Ex.: Ana" autocomplete="off"></label>' +
       '<label class="campo">Nome do noivo<input data-ob="noivo" value="' + e(p.noivo || '') + '" placeholder="Ex.: João" autocomplete="off"></label></div>';
     if (id === 'data') return '<div class="ob-campos"><label class="campo">Data do casamento<input type="date" data-ob="data" value="' + e(p.data || '') + '"></label>' +
-      '<label class="campo">Horário (opcional)<input type="time" data-ob="hora" value="' + e(p.hora || '') + '"></label></div>' +
+      '</div>' +
       '<button type="button" class="ob-chip' + (p.semData ? ' on' : '') + '" data-ob-toggle="semData">Ainda não definimos a data</button>';
     if (id === 'local') return '<div class="ob-campos"><label class="campo">Cidade<input data-ob="cidade" value="' + e(p.cidade || '') + '" placeholder="Ex.: Curitiba" autocomplete="off"></label>' +
       '<label class="campo">Local da cerimônia<input data-ob="local" value="' + e(p.local || '') + '" placeholder="Ex.: Igreja, sítio, salão" autocomplete="off"></label></div>';
