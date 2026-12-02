@@ -198,7 +198,8 @@
       var on = a === area, aberto = menuAberto === a.nome;
       return '<a href="#' + a.mods[0] + '" data-act="area" data-area="' + PL.esc(a.nome) + '" aria-expanded="' + aberto + '" class="' + (on ? 'on' : '') + (aberto ? ' aberto' : '') + '">' + PL.ic(a.icone) + PL.esc(a.nome) + '<span class="menu-seta">' + PL.ic('baixo') + '</span></a>' +
         (aberto ? '<div class="sub">' + a.mods.map(function (mid) { var mm = PL.mods[mid]; return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '">' + PL.esc(mm.menu || mm.titulo) + '</a>'; }).join('') + '</div>' : '');
-    }).join('') + '<a href="#perfil" data-act="ir" data-to="perfil" class="' + (id === 'perfil' ? 'on' : '') + '">' + PL.ic('user') + 'Perfil</a>';
+    }).join('') + '<a href="#loja" data-act="ir" data-to="loja" class="' + (id === 'loja' ? 'on' : '') + '">' + PL.ic('sacola') + 'Lojinha</a>' +
+      '<a href="#perfil" data-act="ir" data-to="perfil" class="' + (id === 'perfil' ? 'on' : '') + '">' + PL.ic('user') + 'Perfil</a>';
     /* no celular: Bônus fica no ícone do topo e Perfil entra no lugar dele na barra de baixo */
     baixo.innerHTML = PL.AREAS.filter(function (a) { return a.mods[0] !== 'bonus'; }).map(function (a, i) {
       /* círculo branco com a logo no meio do rodapé (leva para o Início) */

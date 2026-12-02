@@ -14,7 +14,7 @@
     { titulo: 'Tarefas', txt: 'Gere o cronograma com os prazos calculados pela data do casamento e marque o que já foi feito. As próximas tarefas também aparecem aqui no Início.', alvo: function () { return visivel(document.querySelector('#main .abas a[data-to="tarefas"]')); } },
     { titulo: 'Finanças', txt: 'Veja quanto ainda está disponível do orçamento, anote os gastos e o que já foi pago. Os fornecedores ficam no atalho da mesma tela.', alvo: function () { return area('Finanças'); } },
     { titulo: 'Cerimônia', txt: 'Tudo da cerimônia em cartões: convidados, padrinhos e convites; cortejo, mapa de mesas e votos; playlist, chás e mural; e, em Vida a dois, o civil, o enxoval e a lua de mel.', alvo: function () { return area('Cerimônia'); } },
-    { titulo: 'Lojinha', soCel: true, txt: 'Na sacola do meio ficam produtos para o casamento e a casa nova. Busque pelo nome, guarde no carrinho e toque em Comprar para ir à loja.', alvo: function () { return visivel(document.querySelector('#baixo .baixo-logo')); } },
+    { titulo: 'Lojinha', txt: function () { return (celular() ? 'Na sacola do meio' : 'Aqui') + ' ficam produtos para o casamento e a casa nova. Busque pelo nome, guarde no carrinho e toque em Comprar para ir à loja.'; }, alvo: function () { return visivel(document.querySelector(celular() ? '#baixo .baixo-logo' : '#menu a[data-to="loja"]')); } },
     { titulo: 'Avisos', txt: 'O sininho avisa quando uma tarefa ou um pagamento está perto do prazo.', alvo: function () { return visivel(document.querySelector(celular() ? '.sino-topo' : '.sino-lado')); } },
     { titulo: 'Bônus', txt: 'Seus bônus ficam aqui: o guia do casamento econômico, o grupo de promoções no WhatsApp e os produtos extras.', alvo: function () { return visivel(document.querySelector(celular() ? '#topo-bonus' : '#rodape a[data-to="bonus"]')); } },
     { titulo: 'Perfil', txt: 'Aqui vocês colocam a foto do casal, mudam os dados do casamento, a moeda e o tema de cores do app. Pronto, agora é com vocês!', alvo: function () { return visivel(document.querySelector(celular() ? '#baixo a[data-to="perfil"]' : '#menu a[data-to="perfil"]')); } }
@@ -54,7 +54,7 @@
   }
   function mostrar() {
     var p = PASSOS[i], ult = i === PASSOS.length - 1;
-    balao.innerHTML = '<div class="tour-passo">' + (i + 1) + ' de ' + PASSOS.length + '</div><h3>' + e(p.titulo) + '</h3><p>' + e(p.txt) + '</p>' +
+    balao.innerHTML = '<div class="tour-passo">' + (i + 1) + ' de ' + PASSOS.length + '</div><h3>' + e(p.titulo) + '</h3><p>' + e(typeof p.txt === 'function' ? p.txt() : p.txt) + '</p>' +
       '<div class="tour-botoes"><button type="button" class="tour-pular" data-tour="pular">Pular</button><span></span>' +
       (i ? '<button type="button" class="btn sec peq" data-tour="voltar">Voltar</button>' : '') +
       '<button type="button" class="btn peq" data-tour="seguir">' + (ult ? 'Começar a usar' : 'Próximo') + '</button></div>';
