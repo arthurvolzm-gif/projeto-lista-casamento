@@ -24,7 +24,7 @@
   var PRODUTOS = [
     { cat: 'lembrancinhas', nome: 'Chaveiros', img: '/img/loja/prod/chaveiros.webp', preco: 'R$ 154,90', qtd: '100 chaveiros personalizados', link: 'https://meli.la/12aPyga' },
     { cat: 'lembrancinhas', nome: 'Caixa para 6 doces com visor', vendas: 1, img: '/img/loja/prod/caixa-doces.webp', preco: 'R$ 151,32', qtd: '70 caixas', link: 'https://meli.la/1x1sW2E' },
-    { cat: 'lembrancinhas', nome: 'Saquinhos de organza', img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
+    { cat: 'lembrancinhas', nome: 'Saquinhos de organza', vendas: 10000, nota: 4.9, img: 'https://http2.mlstatic.com/D_Q_NP_2X_692681-MLB118796323113_102026-E--kit-100-saquinho-saco-organza-7x9-branco-lembrancinha-joia.webp', preco: 'R$ 22,90', qtd: '100 saquinhos 7x9cm', link: 'https://meli.la/2JQ6V8r' },
     { cat: 'lembrancinhas', nome: 'Mini difusor aromatizador', vendas: 1000, nota: 4.8, img: '/img/loja/prod/mini-difusor.webp', preco: 'R$ 54,00', qtd: '30 mini difusores', link: 'https://meli.la/1ofBAZK' },
     { cat: 'lembrancinhas', nome: 'Aromatizador "Enfim, casados!"', vendas: 1000, nota: 4.8, img: '/img/loja/prod/aromatizador.webp', preco: 'R$ 85,00', qtd: '50 aromatizadores', link: 'https://meli.la/32YQVij' },
     { cat: 'lembrancinhas', nome: 'Caixinha para lembrança', vendas: 1000, nota: 4.9, img: '/img/loja/prod/caixinha-lembranca.webp', preco: 'R$ 67,49', qtd: '100 caixinhas 7x7x5cm', link: 'https://meli.la/27tnSi7' },
