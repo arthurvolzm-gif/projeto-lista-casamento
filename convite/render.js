@@ -95,7 +95,7 @@
       final: () => sec('final', 'cv-final', `${d.mensagemFinal ? `<p class="cv-txt">${br(d.mensagemFinal)}</p>` : ''}<p class="cv-rot">Com carinho</p><h2 class="cv-nomes">${nomes}</h2>`)
     };
     const corpo = secoes(d).map(id => R[id] ? R[id]() : '').join('\n');
-    return `<div class="cv" style="--fundo:${t.fundo};--texto:${t.texto};--dest:${t.destaque};--suave:${t.suave};--aqa:${t.decor.a};--aqb:${t.decor.b};--script:'${t.script}';--serif:'${t.serif}';--sans:'${t.sans}'">${corpo}${P ? '<div class="cv-add" data-add></div>' : ''}<footer class="cv-rod">Convite digital feito com CheckLove</footer></div>`;
+    return `<div class="cv" style="--fundo:${t.fundo};--texto:${t.texto};--dest:${t.destaque};--suave:${t.suave};--aqa:${t.decor.a};--aqb:${t.decor.b};--script:'${t.script}';--serif:'${t.serif}';--sans:'${t.sans}'">${corpo}${P ? '<div class="cv-add" data-add></div>' : ''}<footer class="cv-rod">Convite digital feito com LoveCheck</footer></div>`;
   }
 
   /* contagem regressiva */

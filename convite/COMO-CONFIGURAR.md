@@ -1,4 +1,4 @@
-# Convite digital CheckLove: como colocar no ar
+# Convite digital LoveCheck: como colocar no ar
 
 ## Endereços
 - **Editor (a noiva cria o convite, com login):** `https://SEU-DOMINIO/convite/editor`

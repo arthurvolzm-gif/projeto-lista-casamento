@@ -1,4 +1,4 @@
-/* Planner CheckLove: estado, armazenamento, rotas, eventos e componentes comuns */
+/* Planner LoveCheck: estado, armazenamento, rotas, eventos e componentes comuns */
 (function () {
   'use strict';
   var D = window.PL_DADOS;
@@ -178,7 +178,7 @@
     var abaOn = main.querySelector('.abas a.on'); if (abaOn) { var ab = abaOn.parentNode; ab.scrollLeft = abaOn.offsetLeft - ab.offsetLeft - (ab.clientWidth - abaOn.offsetWidth) / 2; }
     var abasNav = main.querySelector('.abas'); if (abasNav) { abasNav.addEventListener('scroll', setasAbas, { passive: true }); setasAbas(); }
     pintarMenu(id, area);
-    document.title = PL.t(m.titulo) + ' · Planner CheckLove';
+    document.title = PL.t(m.titulo) + ' · Planner LoveCheck';
     pintarMini();
     if (manterFoco) {
       window.scrollTo(0, y);
@@ -237,7 +237,7 @@
         tc.classList.toggle('cursiva', !!frase);
         /* em 2 linhas: "Faltam X dias" / "para o seu casamento" */
         var cort = frase.indexOf(' para '), l1 = cort > 0 ? frase.slice(0, cort) : frase, l2 = cort > 0 ? frase.slice(cort + 1) : '';
-        tc.innerHTML = frase ? '<span class="topo-faltam duas"><span>' + PL.esc(l1) + '</span>' + (l2 ? '<span>' + PL.esc(l2) + '</span>' : '') + '</span>' : '<b>Check<i>Love</i></b>';
+        tc.innerHTML = frase ? '<span class="topo-faltam duas"><span>' + PL.esc(l1) + '</span>' + (l2 ? '<span>' + PL.esc(l2) + '</span>' : '') + '</span>' : '<b>Love<i>Check</i></b>';
       }
       ajustarFaltam();
     }
@@ -515,9 +515,9 @@
   /* ---------- casca ---------- */
   PL.iniciar = function () {
     document.body.innerHTML =
-      '<div class="topo-movel"><a class="topo-logo" href="#inicio" data-act="ir" data-to="inicio" aria-label="Início"><img src="/app/icones/logo-coracao.png" alt=""></a><a class="marca topo-centro" href="#inicio" data-act="ir" data-to="inicio" id="topo-centro"><b>Check<i>Love</i></b></a>' +
+      '<div class="topo-movel"><a class="topo-logo" href="#inicio" data-act="ir" data-to="inicio" aria-label="Início"><img src="/app/icones/logo-coracao.png" alt=""></a><a class="marca topo-centro" href="#inicio" data-act="ir" data-to="inicio" id="topo-centro"><b>Love<i>Check</i></b></a>' +
       '<a class="ic" id="topo-bonus" href="#bonus" data-act="ir" data-to="bonus" aria-label="Bônus">' + PL.ic('presente') + '</a></div>' +
-      '<div class="app"><aside class="lado" aria-label="Menu"><a class="marca" href="#inicio" data-act="ir" data-to="inicio"><div><b>Check<i>Love</i></b></div></a>' +
+      '<div class="app"><aside class="lado" aria-label="Menu"><a class="marca" href="#inicio" data-act="ir" data-to="inicio"><div><b>Love<i>Check</i></b></div></a>' +
       '<div class="mini-casal" id="mini"></div><nav class="menu" id="menu"></nav>' +
       '<div class="lado-rodape" id="rodape"><a href="#bonus" data-act="ir" data-to="bonus">' + PL.ic('presente') + 'Bônus</a>' + (PL.rodapeLado || '') + '</div></aside>' +
       '<main class="principal"><div class="conteudo" id="main"></div></main></div><nav class="abas-baixo" id="baixo" aria-label="Áreas"></nav><div class="veu" data-act="fechar"></div><div class="toast" id="toast" hidden role="status"></div>';

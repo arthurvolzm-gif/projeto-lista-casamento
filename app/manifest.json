@@ -1,7 +1,7 @@
 {
   "id": "/app",
-  "name": "CheckLove · Planner do casamento",
-  "short_name": "CheckLove",
+  "name": "LoveCheck · Planner do casamento",
+  "short_name": "LoveCheck",
   "description": "Organize o casamento inteiro pelo celular.",
   "lang": "pt-BR",
   "start_url": "/app",

@@ -1,4 +1,4 @@
-/* Planner CheckLove: perguntas sobre o casamento logo depois do primeiro login
+/* Planner LoveCheck: perguntas sobre o casamento logo depois do primeiro login
    e a mensagem de boas-vindas em letra cursiva, que some aos poucos. */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
   function pintar(anima) {
     var s = PASSOS[passo], ult = passo === PASSOS.length - 1;
     el.innerHTML = '<div class="ob-caixa" role="dialog" aria-modal="true" aria-labelledby="ob-t">' +
-      '<div class="ob-topo"><b class="ob-marca">Check<i>Love</i></b><button type="button" class="ob-pular" data-ob-acao="pular">Pular</button></div>' +
+      '<div class="ob-topo"><b class="ob-marca">Love<i>Check</i></b><button type="button" class="ob-pular" data-ob-acao="pular">Pular</button></div>' +
       '<div class="ob-barra"><i style="width:' + Math.round((passo + 1) / PASSOS.length * 100) + '%"></i></div>' +
       '<div class="ob-passo">' + (passo + 1) + ' de ' + PASSOS.length + '</div>' +
       '<h1 id="ob-t">' + e(s.titulo) + '</h1><p class="ob-sub">' + e(s.sub) + '</p>' +

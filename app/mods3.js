@@ -1,4 +1,4 @@
-/* Planner CheckLove: convidados, mesas, cortejo, playlist, casa e viagem, inspiração */
+/* Planner LoveCheck: convidados, mesas, cortejo, playlist, casa e viagem, inspiração */
 (function () {
   'use strict';
   var PL = window.PL, U = PL.ui, D = PL.D, e = PL.esc;

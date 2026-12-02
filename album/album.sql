@@ -1,5 +1,5 @@
 -- =========================================================
--- Álbum dos convidados CheckLove: banco no Supabase.
+-- Álbum dos convidados LoveCheck: banco no Supabase.
 -- Cole tudo no SQL Editor do mesmo projeto do convite e clique em "Run".
 -- =========================================================
 

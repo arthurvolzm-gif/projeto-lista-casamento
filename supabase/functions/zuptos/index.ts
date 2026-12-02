@@ -1,4 +1,4 @@
-// Planner CheckLove: recebe o webhook da Zuptos e libera o acesso de quem comprou.
+// Planner LoveCheck: recebe o webhook da Zuptos e libera o acesso de quem comprou.
 // Publicar no Supabase como Edge Function "zuptos", com "Verify JWT" DESLIGADO.
 // Segredo necessário (Edge Functions → Secrets): ZUPTOS_TOKEN = o token combinado com a Zuptos.
 // SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem por padrão nas Edge Functions.

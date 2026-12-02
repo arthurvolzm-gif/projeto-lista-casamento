@@ -1,4 +1,4 @@
--- Planner CheckLove: compras vindas da Zuptos e liberação de acesso no app.
+-- Planner LoveCheck: compras vindas da Zuptos e liberação de acesso no app.
 -- Rode no Supabase: SQL Editor → New query → cole tudo → Run. Pode rodar de novo sem problema.
 -- (Rode antes o app/planner.sql, se ainda não rodou.)
 

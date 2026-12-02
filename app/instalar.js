@@ -1,4 +1,4 @@
-/* Planner CheckLove: convite para instalar o app na tela inicial do celular.
+/* Planner LoveCheck: convite para instalar o app na tela inicial do celular.
    Android (Chrome e afins): botão que abre a instalação do próprio navegador.
    iPhone: passo a passo do Safari (Compartilhar → Adicionar à Tela de Início).
    Aparece na tela de login e de novo logo depois de entrar no app, enquanto o app não estiver instalado. */
@@ -43,7 +43,7 @@
     if (IOS) return '<ol class="inst-passos">' +
       '<li><span class="inst-n">1</span><span>Toque em <b>Compartilhar</b> <i class="inst-ic">' + IC.compartilhar + '</i> na barra do Safari.</span></li>' +
       '<li><span class="inst-n">2</span><span>Role as opções e toque em <b>Adicionar à Tela de Início</b> <i class="inst-ic">' + IC.adicionar + '</i></span></li>' +
-      '<li><span class="inst-n">3</span><span>Toque em <b>Adicionar</b>. Pronto, o CheckLove fica junto dos seus apps.</span></li></ol>';
+      '<li><span class="inst-n">3</span><span>Toque em <b>Adicionar</b>. Pronto, o LoveCheck fica junto dos seus apps.</span></li></ol>';
     if (promptAndroid) return '<button type="button" class="btn" data-inst="instalar">Instalar o app</button>';
     return '<ol class="inst-passos">' +
       '<li><span class="inst-n">1</span><span>Toque no menu <i class="inst-ic">' + IC.menu + '</i> no canto de cima do navegador.</span></li>' +
@@ -51,7 +51,7 @@
   }
   function pintar(el) {
     el.innerHTML = '<div class="inst-caixa" role="dialog" aria-modal="true" aria-labelledby="inst-t">' +
-      '<div class="inst-topo"><img src="/app/icones/icone-192.png?v=2" alt="" width="56" height="56"><div><b id="inst-t">Instale o CheckLove no seu celular</b>' +
+      '<div class="inst-topo"><img src="/app/icones/icone-192.png?v=2" alt="" width="56" height="56"><div><b id="inst-t">Instale o LoveCheck no seu celular</b>' +
       '<small>Abra o planner direto da tela inicial, como um aplicativo, sem precisar procurar o link.</small></div></div>' +
       passos() +
       '<button type="button" class="inst-depois" data-inst="depois">Agora não</button></div>';

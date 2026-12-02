@@ -1,4 +1,4 @@
--- Planner CheckLove: dados do planner de cada conta, compartilhamento e fotos do mural.
+-- Planner LoveCheck: dados do planner de cada conta, compartilhamento e fotos do mural.
 -- Rode no Supabase: SQL Editor → New query → cole tudo → Run.
 -- Pode rodar de novo sem problema (não apaga dados).
 

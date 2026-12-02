@@ -1,4 +1,4 @@
-/* Conteúdo escrito para o Planner CheckLove: listas iniciais, modelos de mensagem e biblioteca */
+/* Conteúdo escrito para o Planner LoveCheck: listas iniciais, modelos de mensagem e biblioteca */
 (function () {
   var D = window.PL_DADOS;
 

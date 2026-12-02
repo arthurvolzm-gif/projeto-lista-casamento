@@ -1,4 +1,4 @@
--- Planner CheckLove: índices para o app continuar rápido com muitos usuários.
+-- Planner LoveCheck: índices para o app continuar rápido com muitos usuários.
 -- Rode no Supabase: SQL Editor → New query → cole tudo → Run. Pode rodar de novo sem problema.
 -- Sem eles, cada login procura a compra e o planner compartilhado lendo a tabela inteira;
 -- com eles, a busca vai direto na linha certa, com 100 ou com 100 mil clientes.

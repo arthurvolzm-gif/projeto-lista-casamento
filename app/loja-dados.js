@@ -1,4 +1,4 @@
-/* Planner CheckLove: produtos e categorias da Lojinha.
+/* Planner LoveCheck: produtos e categorias da Lojinha.
    Usado pelo app (app/loja.js) e pelo painel do administrador (/admin).
    Para colocar um produto à venda: preencha img (foto), preco (texto, ex.: 'R$ 49,90') e link (endereço da loja).
    Produto sem link mostra "Em breve" ao tocar. */

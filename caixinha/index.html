@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CheckLove: Crie a sua caixinha</title>
+<title>LoveCheck: Crie a sua caixinha</title>
 <meta name="description" content="Escolha o formato (livro ou quadrado), o visual, escreva os nomes e baixe o arquivo pronto para a gráfica fazer as suas caixinhas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ input[type=text]:focus{outline:none;border-color:var(--roxo)}
 </style>
 </head>
 <body>
-<header><b>CheckLove · Caixinhas dos padrinhos</b><span>Escolha o visual, escreva os nomes e mande o arquivo pronto para a gráfica</span></header>
+<header><b>LoveCheck · Caixinhas dos padrinhos</b><span>Escolha o visual, escreva os nomes e mande o arquivo pronto para a gráfica</span></header>
 
 <main class="app">
   <div style="display:grid;gap:16px">
@@ -213,7 +213,7 @@ input[type=text]:focus{outline:none;border-color:var(--roxo)}
     const faca = agrupar(redes.map(r => CX.desenhar(r, opcoes('faca')))), arteL = agrupar(redes.map(r => CX.desenhar(r, opcoes('arte'))));
     const base = redes.map(r => CX.desenhar(r, opcoes('normal')));
     const pecas = base.map((d, i) => `<tr><td>${base.length > 1 ? 'Peça ' + (i + 1) : 'Peça única'}</td><td>${Math.round(d.w - 2)} x ${Math.round(d.h - 2)} mm (planificada)</td></tr>`).join('');
-    const ficha = `<div class="folha"><div class="ficha"><span style="font:500 8pt Montserrat;letter-spacing:.3em;color:#8d6a5f">CHECKLOVE · ARQUIVO PARA A GRÁFICA</span>
+    const ficha = `<div class="folha"><div class="ficha"><span style="font:500 8pt Montserrat;letter-spacing:.3em;color:#8d6a5f">LOVECHECK · ARQUIVO PARA A GRÁFICA</span>
       <h1 style="font:700 26pt 'Playfair Display',serif;color:#5e4038;margin:2mm 0 4mm">${F.n}</h1>
       <div style="display:flex;gap:8mm;align-items:flex-start"><div style="width:62mm;flex:none">${fotoHTML(ESTADO.foto, 234)}<div style="font-size:8pt;color:#8a7d77;text-align:center;margin-top:2mm">Visual escolhido (referência para a gráfica)</div></div>
       <div style="flex:1"><table><tr><td>Formato</td><td>${F.n} · ${F.sub}</td></tr><tr><td>Tamanho pronto</td><td>${F.med}</td></tr><tr><td>Quantidade</td><td>${p.qtd}</td></tr><tr><td>Material</td><td>${p.papel}</td></tr><tr><td>Acabamento</td><td>${p.acab}</td></tr>${pecas}${p.obs ? `<tr><td>Observações</td><td>${esc(p.obs)}</td></tr>` : ''}</table></div></div>
@@ -222,7 +222,7 @@ input[type=text]:focus{outline:none;border-color:var(--roxo)}
       <h4>Para a gráfica</h4>
       <p style="line-height:1.55">As próximas páginas estão em <b>escala 1:1</b> (imprimir em 100%). A arte tem <b>3 mm de sangria</b> além da linha de corte. A faca está numa página separada, sobre a arte, e a arte limpa vem na página seguinte. ${livro ? 'No formato livro, a folha única forma verso, lombada e frente da capa, com 15 mm de dobra para o forro. A plaquinha é uma peça separada, para colar sobre a fita. Estas páginas saem em A3 paisagem. ' : ''}As linhas são vetoriais, então a gráfica pode abrir o arquivo no editor dela.</p>
       <div style="margin-top:6mm;border:1px solid #e3d8cc;border-radius:3mm;padding:4mm;font-size:9.5pt;white-space:pre-wrap;background:#fffdf9">${esc(textoPedido())}</div></div></div>`;
-    const pag = (grp, titulo) => grp.grupos.map((g, gi) => `<div class="folha ${livro ? 'livro' : ''}"><div class="cab"><div><small>${titulo}${grp.grupos.length > 1 ? ` · PARTE ${gi + 1} DE ${grp.grupos.length}` : ''}</small><b>${F.n} <span style="font-size:10pt;font-weight:400;font-style:italic">· ${F.med}</span></b></div>${regua}</div><div class="corpo ${grp.empilha && g.length > 1 ? 'col' : ''}">${g.map(q => q.d.svg(q.g)).join('')}</div><div class="rod">${titulo.includes('FACA') ? 'Rosa: corte · Azul tracejado: vinco · ' : ''}escala 1:1 · sangria 3 mm · CheckLove</div></div>`).join('');
+    const pag = (grp, titulo) => grp.grupos.map((g, gi) => `<div class="folha ${livro ? 'livro' : ''}"><div class="cab"><div><small>${titulo}${grp.grupos.length > 1 ? ` · PARTE ${gi + 1} DE ${grp.grupos.length}` : ''}</small><b>${F.n} <span style="font-size:10pt;font-weight:400;font-style:italic">· ${F.med}</span></b></div>${regua}</div><div class="corpo ${grp.empilha && g.length > 1 ? 'col' : ''}">${g.map(q => q.d.svg(q.g)).join('')}</div><div class="rod">${titulo.includes('FACA') ? 'Rosa: corte · Azul tracejado: vinco · ' : ''}escala 1:1 · sangria 3 mm · LoveCheck</div></div>`).join('');
     $('#folhas').innerHTML = ficha + pag(faca, 'ARTE COM FACA') + pag(arteL, 'ARTE LIMPA (SEM FACA)');
   }
   $('#imprimir').onclick = () => { folhas(); setTimeout(() => window.print(), 250); };

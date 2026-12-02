@@ -1,4 +1,4 @@
-/* Planner CheckLove: área de bônus (cartões que levam a cada bônus) e página de download do guia */
+/* Planner LoveCheck: área de bônus (cartões que levam a cada bônus) e página de download do guia */
 (function () {
   'use strict';
   var PL = window.PL, U = PL.ui, e = PL.esc;

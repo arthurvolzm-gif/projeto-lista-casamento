@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CheckLove: Crie o convite dos padrinhos</title>
+<title>LoveCheck: Crie o convite dos padrinhos</title>
 <meta name="description" content="Escolha o tipo de convite (madrinha, padrinho, casal, daminha, pajem), personalize o texto e a arte e baixe o arquivo pronto para a gráfica.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roxo)}
 </style>
 </head>
 <body>
-<header><b>CheckLove · Convite dos padrinhos</b><span>Escolha o visual, edite o texto e mande o arquivo pronto para a gráfica</span></header>
+<header><b>LoveCheck · Convite dos padrinhos</b><span>Escolha o visual, edite o texto e mande o arquivo pronto para a gráfica</span></header>
 <main class="app">
   <div style="display:grid;gap:16px">
     <section class="card"><h2><i>1</i>Para quem é o convite</h2><div class="opc" id="tipos"></div></section>
@@ -211,13 +211,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roxo)}
     const p = pedido(), [W, H] = p.tam.split('x').map(Number), px = (210 - W) / 2, py = (297 - H) / 2;
     const m = (x, y, w, h) => `<div class="marca" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm"></div>`;
     let marcas = ''; for (const [cx, cy, dx, dy] of [[px, py, -1, -1], [px + W, py, 1, -1], [px, py + H, -1, 1], [px + W, py + H, 1, 1]]) marcas += m(dx < 0 ? cx - 9 : cx + 3, cy - .1, 6, .2) + m(cx - .1, dy < 0 ? cy - 9 : cy + 3, .2, 6);
-    const ficha = `<div class="folha"><div class="ficha"><span style="font:500 8pt Montserrat;letter-spacing:.3em;color:#8d6a5f">CHECKLOVE · ARQUIVO PARA A GRÁFICA</span>
+    const ficha = `<div class="folha"><div class="ficha"><span style="font:500 8pt Montserrat;letter-spacing:.3em;color:#8d6a5f">LOVECHECK · ARQUIVO PARA A GRÁFICA</span>
       <h1 style="font:700 26pt 'Playfair Display',serif;color:#5e4038;margin:2mm 0 5mm">Convite dos padrinhos</h1>
       <div style="display:flex;gap:8mm;align-items:flex-start"><div style="width:62mm;flex:none">${fotoHTML(ESTADO.foto, 234)}<div style="font-size:8pt;color:#8a7d77;text-align:center;margin-top:2mm">Visual escolhido (referência)</div></div>
       <div style="flex:1"><table><tr><td>Convite</td><td>${TIPOS[ESTADO.tipo][0]}</td></tr><tr><td>Tamanho pronto</td><td>${rotTam(p.tam)}</td></tr><tr><td>Quantidade</td><td>${p.qtd}</td></tr><tr><td>Papel</td><td>${p.papel}</td></tr><tr><td>Acabamento</td><td>${p.acab}</td></tr><tr><td>Envelope</td><td>${p.env}</td></tr>${p.obs ? `<tr><td>Observações</td><td>${esc(p.obs)}</td></tr>` : ''}</table></div></div>
       <h4>Para a gráfica</h4><p style="line-height:1.55">A próxima página tem o convite em <b>escala 1:1</b> (100%), com <b>3 mm de sangria</b> e marcas de corte. O texto é vetorial. A foto ao lado é só referência do visual (cores, ornamentos e papel): reproduza o acabamento descrito acima.</p>
       <div style="margin-top:6mm;border:1px solid #e3d8cc;border-radius:3mm;padding:4mm;font-size:9.5pt;white-space:pre-wrap;background:#fffdf9">${esc(textoPedido())}</div></div></div>`;
-    const arte = `<div class="folha"><div class="alvo" style="left:${px}mm;top:${py}mm">${cartaoPDF(W, H)}</div>${marcas}<div class="leg">Convite dos padrinhos · escala 1:1 · sangria 3 mm · marcas de corte · CheckLove</div></div>`;
+    const arte = `<div class="folha"><div class="alvo" style="left:${px}mm;top:${py}mm">${cartaoPDF(W, H)}</div>${marcas}<div class="leg">Convite dos padrinhos · escala 1:1 · sangria 3 mm · marcas de corte · LoveCheck</div></div>`;
     $('#folhas').innerHTML = ficha + arte;
     $('#folhas .alvo .ov').querySelectorAll('div').length;
   }

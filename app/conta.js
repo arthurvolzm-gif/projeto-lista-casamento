@@ -1,4 +1,4 @@
-/* Planner CheckLove: login com e-mail e senha (Supabase) e sincronização dos dados na conta */
+/* Planner LoveCheck: login com e-mail e senha (Supabase) e sincronização dos dados na conta */
 (function () {
   'use strict';
   var PL = window.PL, e = PL.esc;
@@ -31,7 +31,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-idioma]'); if (b && window.PL_I18N) window.PL_I18N.mudar(b.getAttribute('data-idioma'));
   });
-  var LOGO = '<div class="entrada-logo"><img class="entrada-logo-ic" src="/app/icones/logo-coracao.png" alt="" width="46" height="46"><b>Check<i>Love</i></b></div>';
+  var LOGO = '<div class="entrada-logo"><img class="entrada-logo-ic" src="/app/icones/logo-coracao.png" alt="" width="46" height="46"><b>Love<i>Check</i></b></div>';
   var G_IC = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   /* primeira tela: entrar com o Google ou abrir o formulário de e-mail */
   function telaInicio(aviso, erro) {
@@ -134,7 +134,7 @@
   function telaPendente(email, erro) {
     clearTimeout(tAcesso);
     document.body.innerHTML = '<main class="entrada"><div class="entrada-card acesso-pend">' +
-      '<div class="marca"><div><b>Check<i>Love</i></b></div></div>' +
+      '<div class="marca"><div><b>Love<i>Check</i></b></div></div>' +
       '<div class="acesso-ic"><span></span></div>' +
       '<h1>Estamos confirmando sua compra</h1>' +
       '<p class="nota">Ainda não encontramos uma compra aprovada para <b>' + e(email) + '</b>.</p>' +
@@ -143,7 +143,7 @@
       (erro ? '<div class="aviso erro" role="alert">' + e(erro) + '</div>' : '') +
       '<button type="button" class="btn" data-acesso="verificar">Verificar de novo</button>' +
       '<button type="button" class="btn sec" data-acesso="sair">Entrar com outro e-mail</button>' +
-      '<p class="nota acesso-loja">Ainda não comprou? <a href="' + LOJA + '">Conheça o CheckLove</a></p></div></main>';
+      '<p class="nota acesso-loja">Ainda não comprou? <a href="' + LOJA + '">Conheça o LoveCheck</a></p></div></main>';
     /* confere sozinho de tempos em tempos enquanto a pessoa espera */
     tAcesso = setTimeout(function () { verificarDeNovo(true); }, 20000);
   }
@@ -152,7 +152,7 @@
     clearTimeout(tAcesso);
     var data = /^\d{4}-\d{2}-\d{2}$/.test(fim || '') ? fim.split('-').reverse().join('/') : '';
     document.body.innerHTML = '<main class="entrada"><div class="entrada-card acesso-pend acesso-fim">' +
-      '<div class="marca"><div><b>Check<i>Love</i></b></div></div>' +
+      '<div class="marca"><div><b>Love<i>Check</i></b></div></div>' +
       '<div class="acesso-ic fim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>' +
       '<h1>Seu acesso terminou</h1>' +
       '<p class="nota">O plano da conta <b>' + e(email) + '</b> venceu' + (data ? ' em <b>' + data + '</b>' : '') + '.</p>' +

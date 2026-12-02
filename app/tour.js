@@ -1,4 +1,4 @@
-/* Planner CheckLove: mini tutorial que ilumina cada parte do app e explica em uma frase.
+/* Planner LoveCheck: mini tutorial que ilumina cada parte do app e explica em uma frase.
    Abre sozinho depois da mensagem de boas-vindas (uma vez) e pode ser revisto no Perfil. */
 (function () {
   'use strict';

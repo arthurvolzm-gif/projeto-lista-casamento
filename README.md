@@ -1,4 +1,4 @@
-# CheckLove: página de vendas do Checklist Completo do Casamento
+# LoveCheck: página de vendas do Checklist Completo do Casamento
 
 - `index.html`: página de vendas (2 planos + pop-up). Links de checkout (Zuptos) e Pixel ficam em `window.OFERTA`, no começo do arquivo:
   - `PIXEL_ID`: Pixel do Meta (vazio = desligado)

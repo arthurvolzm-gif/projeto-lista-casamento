@@ -1,4 +1,4 @@
-/* Planner CheckLove: início, perfil e planejamento (financeiro, fornecedores, agenda, tarefas, contratos) */
+/* Planner LoveCheck: início, perfil e planejamento (financeiro, fornecedores, agenda, tarefas, contratos) */
 (function () {
   'use strict';
   var PL = window.PL, U = PL.ui, D = PL.D, e = PL.esc;
@@ -144,7 +144,7 @@
   };
   document.addEventListener('keydown', function (ev) { var f = document.querySelector('.folha-tema'); if (f && ev.key === 'Escape') fecharTema(f); });
   PL.acoes.backup = function () {
-    PL.baixar('planner-checklove-' + PL.hoje() + '.json', JSON.stringify(PL.s), 'application/json');
+    PL.baixar('planner-lovecheck-' + PL.hoje() + '.json', JSON.stringify(PL.s), 'application/json');
   };
   PL.acoes.zerar = function () {
     if (!window.confirm(PL.t('Apagar todos os dados do planner neste navegador? Faça um backup antes, se quiser guardar.'))) return;

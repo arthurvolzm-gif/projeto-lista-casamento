@@ -1,4 +1,4 @@
-/* Planner CheckLove: abertura com a logo sendo desenhada. Começa pela ponta de baixo do lado preto,
+/* Planner LoveCheck: abertura com a logo sendo desenhada. Começa pela ponta de baixo do lado preto,
    contorna o coração, passa para o lado roxo e termina no check. Aparece sempre que o app abre. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* Planner CheckLove: tela de entrada da Cerimônia, com as partes agrupadas por assunto.
+/* Planner LoveCheck: tela de entrada da Cerimônia, com as partes agrupadas por assunto.
    Dentro de cada parte aparecem só as abas do mesmo grupo e um "← Cerimônia" para voltar. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* Planner CheckLove: sininho de avisos no topo (tarefas, pagamentos, confirmações e a data).
+/* Planner LoveCheck: sininho de avisos no topo (tarefas, pagamentos, confirmações e a data).
    Os avisos são calculados na hora a partir do planner; o numerinho conta só os que a pessoa ainda não viu. */
 (function () {
   'use strict';

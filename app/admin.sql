@@ -1,4 +1,4 @@
--- Planner CheckLove: sugestões de produtos da Lojinha e o painel do administrador (/admin).
+-- Planner LoveCheck: sugestões de produtos da Lojinha e o painel do administrador (/admin).
 -- Rode no Supabase: SQL Editor → New query → cole tudo → Run. Pode rodar de novo sem problema.
 -- (Rode antes o app/planner.sql e o app/acessos.sql, se ainda não rodou.)
 

@@ -1,4 +1,4 @@
-/* Planner CheckLove: papelaria, convites, padrinhos, votos e civil */
+/* Planner LoveCheck: papelaria, convites, padrinhos, votos e civil */
 (function () {
   'use strict';
   var PL = window.PL, U = PL.ui, D = PL.D, e = PL.esc;

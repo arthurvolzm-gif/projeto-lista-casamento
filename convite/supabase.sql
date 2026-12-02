@@ -1,5 +1,5 @@
 -- =========================================================
--- Convite digital CheckLove: banco no Supabase.
+-- Convite digital LoveCheck: banco no Supabase.
 -- Cole tudo no SQL Editor do projeto e clique em "Run".
 -- =========================================================
 

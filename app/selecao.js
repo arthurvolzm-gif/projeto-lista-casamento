@@ -1,4 +1,4 @@
-/* Planner CheckLove: troca a lista de opções nativa (<select>) por uma no visual do planner.
+/* Planner LoveCheck: troca a lista de opções nativa (<select>) por uma no visual do planner.
    O <select> continua na página, escondido: guarda o valor, entra nos formulários e dispara o
    mesmo evento "change" de antes, então o resto do app não precisa saber dessa troca. */
 (function () {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d14">
 <meta name="robots" content="noindex, nofollow">
-<title>Painel CheckLove</title>
+<title>Painel LoveCheck</title>
 <link rel="icon" href="/app/icones/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,7 +115,7 @@ details summary{cursor:pointer;color:#b9a2ff;font-size:12px;margin-top:4px}
 </head>
 <body>
 <div id="raiz"><div class="carregando">Carregando...</div></div>
-<script src="/app/loja-dados.js?v=28"></script>
+<script src="/app/loja-dados.js?v=29"></script>
 <script>
 (function () {
   'use strict';
@@ -133,7 +133,7 @@ details summary{cursor:pointer;color:#b9a2ff;font-size:12px;margin-top:4px}
 
   /* ---------- entrar ---------- */
   function telaEntrar(erro) {
-    raiz.innerHTML = '<form class="entrar" id="f-entrar"><img src="/app/icones/logo-coracao.png" alt=""><h2>Painel CheckLove</h2>' +
+    raiz.innerHTML = '<form class="entrar" id="f-entrar"><img src="/app/icones/logo-coracao.png" alt=""><h2>Painel LoveCheck</h2>' +
       '<p>Entre com a conta de administrador.</p>' + (erro ? '<div class="erro">' + esc(erro) + '</div>' : '') +
       '<button type="button" class="bt" id="b-google">Continuar com Google</button>' +
       '<input name="email" type="email" placeholder="E-mail" autocomplete="email" required>' +
@@ -168,7 +168,7 @@ details summary{cursor:pointer;color:#b9a2ff;font-size:12px;margin-top:4px}
     acessos: ['Vendas e acessos', 'Compras vindas da Zuptos e prazo de cada plano'], carrinho: ['Carrinho', 'Produtos que mais gente guardou'], webhook: ['Webhook', 'Últimos avisos de compra da Zuptos'] };
   function moldura(conteudo, email) {
     var novas = cache.resumo ? cache.resumo.sugestoes_novas : 0, t = TITULOS[aba];
-    raiz.innerHTML = '<div class="casca"><aside class="lado"><div class="marca"><img src="/app/icones/logo-coracao.png" alt=""><div><b>Check<i>Love</i></b><small>Painel</small></div></div>' +
+    raiz.innerHTML = '<div class="casca"><aside class="lado"><div class="marca"><img src="/app/icones/logo-coracao.png" alt=""><div><b>Love<i>Check</i></b><small>Painel</small></div></div>' +
       '<nav class="nav">' + ABAS.map(function (a) {
         return '<button data-aba="' + a[0] + '" class="' + (a[0] === aba ? 'on' : '') + '">' + ic(a[0]) + '<span>' + a[1] + '</span>' + (a[0] === 'sugestoes' && novas ? '<span class="n">' + novas + '</span>' : '') + '</button>';
       }).join('') + '</nav><div class="lado-pe">' + esc(email) + '<button id="b-sair">Sair</button></div></aside>' +
