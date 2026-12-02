@@ -192,12 +192,28 @@
   document.addEventListener('change', function (ev) { if (ev.target.type === 'checkbox') popK = ev.target.getAttribute('data-k'); }, true);
   /* menu lateral: tocar numa área só abre as abas dela; a navegação acontece na aba escolhida */
   var menuAberto = null, menuArea = null;
+  /* Cerimônia no menu do computador: Visão geral e os 4 grupos, cada um abrindo as suas 3 partes */
+  var menuGrupo = null, menuGrupoDe = null;
+  function subCerimonia(id) {
+    var atual = PL.GRUPOS_CER.filter(function (g) { return g.mods.indexOf(id) >= 0; })[0];
+    if (id !== menuGrupoDe) { menuGrupoDe = id; menuGrupo = atual ? atual.nome : null; }
+    return '<a href="#cerimonia" data-act="ir" data-to="cerimonia" class="' + (id === 'cerimonia' ? 'on' : '') + '">Visão geral</a>' +
+      PL.GRUPOS_CER.map(function (g) {
+        var ab = menuGrupo === g.nome, tem = !!atual && atual === g;
+        return '<button type="button" class="sub-grupo' + (ab ? ' aberto' : '') + (tem ? ' tem' : '') + '" data-act="menuGrupo" data-g="' + PL.esc(g.nome) + '" aria-expanded="' + ab + '">' + PL.esc(g.nome) + '<span class="menu-seta">' + PL.ic('baixo') + '</span></button>' +
+          (ab ? '<div class="sub2">' + g.mods.map(function (mid) { var mm = PL.mods[mid]; return mm ? '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '">' + PL.esc(mm.menu || mm.titulo) + '</a>' : ''; }).join('') + '</div>' : '');
+      }).join('');
+  }
+  PL.acoes.menuGrupo = function (d) {
+    menuGrupo = menuGrupo === d.g ? null : d.g;
+    var id = PL.rota(); pintarMenu(id, PL.areaDe(id));
+  };
   function pintarMenu(id, area) {
     if (area !== menuArea) { menuArea = area; menuAberto = area ? area.nome : null; }
     menu.innerHTML = PL.AREAS.filter(function (a) { return a.mods[0] !== 'bonus'; }).map(function (a) {
       var on = a === area, aberto = menuAberto === a.nome;
       return '<a href="#' + a.mods[0] + '" data-act="area" data-area="' + PL.esc(a.nome) + '" aria-expanded="' + aberto + '" class="' + (on ? 'on' : '') + (aberto ? ' aberto' : '') + '">' + PL.ic(a.icone) + PL.esc(a.nome) + '<span class="menu-seta">' + PL.ic('baixo') + '</span></a>' +
-        (aberto ? '<div class="sub">' + a.mods.map(function (mid) { var mm = PL.mods[mid]; return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '">' + PL.esc(mm.menu || mm.titulo) + '</a>'; }).join('') + '</div>' : '');
+        (aberto ? '<div class="sub">' + (a.mods[0] === 'cerimonia' && PL.GRUPOS_CER ? subCerimonia(id) : a.mods.map(function (mid) { var mm = PL.mods[mid]; return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '">' + PL.esc(mm.menu || mm.titulo) + '</a>'; }).join('')) + '</div>' : '');
     }).join('') + '<a href="#loja" data-act="ir" data-to="loja" class="' + (id === 'loja' ? 'on' : '') + '">' + PL.ic('sacola') + 'Lojinha</a>' +
       '<a href="#perfil" data-act="ir" data-to="perfil" class="' + (id === 'perfil' ? 'on' : '') + '">' + PL.ic('user') + 'Perfil</a>';
     /* no celular: Bônus fica no ícone do topo e Perfil entra no lugar dele na barra de baixo */

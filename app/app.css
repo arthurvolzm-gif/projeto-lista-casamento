@@ -1407,3 +1407,12 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 #loja-res .loja-prod{animation:none!important}
 .loja-busca input{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;height:auto!important;outline:0!important}
 .entrada .entrada-legal{font-size:11.5px;line-height:1.5;color:var(--suave);text-align:center;margin-top:-2px}.entrada .entrada-legal a{color:var(--acc-esc);font-weight:600;text-decoration:none}
+/* menu do computador: grupos da Cerimônia */
+.menu .sub .sub-grupo{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--texto);padding:6px 10px;border-radius:8px;cursor:pointer;text-align:left;margin-top:2px}
+.menu .sub .sub-grupo:hover{background:var(--acc-sua)}
+.menu .sub .sub-grupo.tem{color:var(--acc-esc)}
+.menu .sub .sub-grupo .menu-seta{display:flex;transition:transform .2s}
+.menu .sub .sub-grupo .menu-seta svg{width:14px;height:14px}
+.menu .sub .sub-grupo.aberto .menu-seta{transform:rotate(180deg)}
+.menu .sub2{display:flex;flex-direction:column;gap:1px;margin:1px 0 4px 10px;padding-left:8px;border-left:1px solid var(--linha);animation:subIn .2s ease-out}
+.menu .sub2 a{font-size:12.5px!important;padding:4px 10px!important}
