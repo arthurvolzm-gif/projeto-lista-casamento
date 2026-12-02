@@ -1419,3 +1419,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 /* Lojinha: foto do produto como imagem (carrega só perto da tela) */
 .loja-img{position:relative;overflow:hidden}
 .loja-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+/* tela "Estamos confirmando sua compra": atalho para o suporte quando a compra foi com outro e-mail */
+.entrada .acesso-zap{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:12px;border:1.5px solid #25d366;color:#128c4a;font-weight:600;font-size:14px;text-decoration:none;background:#fff}
+.entrada .acesso-zap svg{width:19px;height:19px;flex:none}
+.entrada .acesso-zap:active{transform:scale(.98)}

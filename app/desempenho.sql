@@ -34,15 +34,27 @@ create policy "planner_editar" on public.planner for update
   with check ((select auth.uid()) = user_id or membros @> array[(select lower(coalesce(auth.jwt() ->> 'email', '')))]);
 
 -- acesso de quem entra (mesma regra de antes, agora usando o índice)
+-- e-mail "normalizado": minúsculo, sem espaços e, no Gmail, sem os pontos e sem o +apelido
+-- (ana.silva@gmail.com, anasilva@gmail.com e AnaSilva+casamento@gmail.com são a mesma caixa de entrada)
+create or replace function public.email_norm(e text) returns text
+language sql immutable as $$
+  select case
+    when split_part(lower(trim(coalesce(e, ''))), '@', 2) in ('gmail.com', 'googlemail.com')
+      then replace(split_part(split_part(lower(trim(e)), '@', 1), '+', 1), '.', '') || '@gmail.com'
+    else lower(trim(coalesce(e, '')))
+  end;
+$$;
+
 create or replace function public.meus_acessos() returns setof text
 language sql stable security definer set search_path = public as $$
-  with minhas as (
+  with eu as (select public.email_norm(auth.jwt() ->> 'email') as em),
+  minhas as (
     select c.produto, c.expira_em + case when c.plano_meses = 1 then interval '3 days' else interval '0' end as fim
-    from public.compras c
+    from public.compras c, eu
     where c.status = 'aprovado' and (
-      lower(c.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
-      or lower(c.email) in (
-        select lower(p.dono_email) from public.planner p
+      public.email_norm(c.email) = eu.em
+      or public.email_norm(c.email) in (
+        select public.email_norm(p.dono_email) from public.planner p
         where p.membros @> array[lower(coalesce(auth.jwt() ->> 'email', ''))] and p.dono_email is not null
       )
     )
@@ -55,6 +67,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.meus_acessos() from public, anon;
 grant execute on function public.meus_acessos() to authenticated;
+
+-- busca da compra pelo e-mail normalizado (Gmail com ou sem pontos)
+create index if not exists compras_email_norm_idx on public.compras (public.email_norm(email));
 
 analyze public.compras;
 analyze public.planner;

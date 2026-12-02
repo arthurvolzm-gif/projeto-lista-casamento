@@ -131,6 +131,13 @@
     try { localStorage.setItem(cache, JSON.stringify(lista)); } catch (x) {}
     return { lista: lista };
   }
+  /* "Comprei com outro e-mail": abre o WhatsApp do suporte com a mensagem pronta e o e-mail com que a pessoa entrou */
+  var ZAP_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 1.6 1.9 3.3 3.6 3.9l1.1-1 1.8.8c-.2 1.1-1 1.7-2 1.7C10.8 14.9 8 12 8 9.4c0-1 .7-1.8 1.7-2l.8 1.8z"/></svg>';
+  function zapOutroEmail(email) {
+    var n = (PL.SUPORTE && PL.SUPORTE.whatsapp) || '5541987975115';
+    var txt = 'Olá! Comprei o LoveCheck com outro e-mail e não consigo entrar.\n\nE-mail com que entrei no app: ' + email + '\nE-mail que usei na compra: ';
+    return 'https://wa.me/' + String(n).replace(/\D/g, '') + '?text=' + encodeURIComponent(txt);
+  }
   function telaPendente(email, erro) {
     clearTimeout(tAcesso);
     document.body.innerHTML = '<main class="entrada"><div class="entrada-card acesso-pend">' +
@@ -143,6 +150,7 @@
       (erro ? '<div class="aviso erro" role="alert">' + e(erro) + '</div>' : '') +
       '<button type="button" class="btn" data-acesso="verificar">Verificar de novo</button>' +
       '<button type="button" class="btn sec" data-acesso="sair">Entrar com outro e-mail</button>' +
+      '<a class="acesso-zap" href="' + zapOutroEmail(email) + '" target="_blank" rel="noopener">' + ZAP_IC + 'Comprei com outro e-mail</a>' +
       '<p class="nota acesso-loja">Ainda não comprou? <a href="' + LOJA + '">Conheça o LoveCheck</a></p></div></main>';
     /* confere sozinho de tempos em tempos enquanto a pessoa espera */
     tAcesso = setTimeout(function () { verificarDeNovo(true); }, 20000);
