@@ -75,6 +75,8 @@
         var sorte = ORDEM[cat];
         lista = lista.map(function (p, i) { return { p: p, k: sorte[i] === undefined ? Math.random() : sorte[i] }; }).sort(function (x, y) { return x.k - y.k; }).map(function (x) { return x.p; });
       }
+      /* categorias com maisVendidos: true vêm do mais vendido para o menos (empate: maior nota) */
+      if (cObj && cObj.maisVendidos) lista = lista.slice().sort(function (x, y) { return (y.vendas || 0) - (x.vendas || 0) || (y.nota || 0) - (x.nota || 0); });
       /* produtos com topo: true ficam sempre em primeiro na própria categoria */
       if (cat !== 'todos') lista = lista.filter(function (p) { return p.topo; }).concat(lista.filter(function (p) { return !p.topo; }));
       var nomeCat = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; };

@@ -6,7 +6,7 @@
   'use strict';
   /* img: foto redonda de cada categoria (ex.: '/img/loja/vestidos.webp') */
   var CATS = [
-    { id: 'lembrancinhas', nome: 'Lembrancinhas', icone: 'presente', img: '/img/loja/lembrancinhas.webp' },
+    { id: 'lembrancinhas', maisVendidos: true, nome: 'Lembrancinhas', icone: 'presente', img: '/img/loja/lembrancinhas.webp' },
     { id: 'vestidos', nome: 'Vestidos', icone: 'user', img: '/img/loja/vestidos.webp' },
     { id: 'acessorios', aleatorio: true, nome: 'Acessórios', icone: 'gota', img: '/img/loja/acessorios.webp' },
     { id: 'noivo', nome: 'Traje do noivo', icone: 'duo', img: '/img/loja/noivo.webp' },
