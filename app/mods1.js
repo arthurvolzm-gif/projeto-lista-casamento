@@ -190,19 +190,19 @@
       var filtro = PL.temp.finFiltro || 'tudo';
       var html = U.cab('Planejamento', 'Controle <i>financeiro</i>');
       /* destaque: disponível, orçamento e gráfico */
-      var base = Math.max(orc, t.prev) || 1, C = 2 * Math.PI * 52, off = 0;
+      var base = Math.max(orc, t.prev) || 1, C = 2 * Math.PI * 55, off = 0;
       var partes = [[t.pago, 'var(--ok)'], [t.falta, 'var(--azul)']];
       /* contorno roxo fino só por fora do conjunto (sem linha entre o verde e o azul) */
       var tot = Math.min(C, (t.pago + t.falta) / base * C);
       var arcos = '' +
-        partes.map(function (x) { var l = Math.min(x[0] / base * C, C - off); var a = l > 0 ? '<circle cx="70" cy="70" r="52" fill="none" stroke="' + x[1] + '" stroke-width="13" stroke-linecap="butt" stroke-dasharray="' + l.toFixed(2) + ' ' + (C - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : ''; off += l; return a; }).join('');
+        partes.map(function (x) { var l = Math.min(x[0] / base * C, C - off); var a = l > 0 ? '<circle cx="70" cy="70" r="55" fill="none" stroke="' + x[1] + '" stroke-width="26" stroke-linecap="butt" stroke-dasharray="' + l.toFixed(2) + ' ' + (C - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : ''; off += l; return a; }).join('');
       /* roxo só na ponta do azul (a pagar) */
-      if (t.falta > 0 && tot > 0) arcos += '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--acc)" stroke-width="13" stroke-linecap="butt" stroke-dasharray="2 ' + (C - 2).toFixed(2) + '" stroke-dashoffset="' + (-(Math.min(tot, C) - 2)).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
+      if (t.falta > 0 && tot > 0) arcos += '<circle cx="70" cy="70" r="55" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="butt" stroke-dasharray="2 ' + (C - 2).toFixed(2) + '" stroke-dashoffset="' + (-(Math.min(tot, C) - 2)).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
       html += '<section class="fin-hero">' +
         '<div class="fin-topo"><div class="fin-orc"><span>' + (acima ? 'Acima do orçamento' : 'Disponível') + '</span><b class="' + (acima ? 'erro' : '') + '">' + PL.brl(Math.abs(disp)) + '</b>' +
           '<small>' + (orc ? 'de ' + PL.brl(orc) + ' de orçamento' : 'Defina o orçamento') + '</small></div>' +
           '<button type="button" class="fin-lapis" data-act="editarOrc" aria-label="Editar o orçamento">' + PL.ic('lapis') + '</button></div>' +
-        '<div class="fin-rosca"><svg viewBox="0 0 140 140" role="img" aria-label="Pago e a pagar"><circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="14"/>' + arcos + '</svg>' +
+        '<div class="fin-rosca"><svg viewBox="0 0 140 140" role="img" aria-label="Pago e a pagar"><circle cx="70" cy="70" r="55" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="27"/>' + arcos + '</svg>' +
           '<div class="fin-rosca-c"><b>' + PL.pct(t.pago, t.prev) + '%</b><span>pago</span></div></div>' +
         '<div class="fin-trio"><div><i style="background:var(--acc)"></i><span>Previsto</span><b>' + PL.brl(t.prev) + '</b></div>' +
           '<div><i style="background:var(--ok)"></i><span>Pago</span><b>' + PL.brl(t.pago) + '</b></div>' +
