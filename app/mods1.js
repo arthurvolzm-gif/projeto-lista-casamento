@@ -193,7 +193,7 @@
       var base = Math.max(orc, t.prev) || 1, C = 2 * Math.PI * 55, off = 0;
       /* rosca em fatias separadas por um respiro branco: pago (escuro), a pagar (listrado) e o que sobra do orçamento (claro) */
       var sobra = Math.max(0, base - t.pago - t.falta);
-      var partes = [[t.pago, 'var(--fin-pago)'], [t.falta, 'url(#fin-hach)'], [sobra, 'var(--fin-livre)']].filter(function (x) { return x[0] > 0; });
+      var partes = [[t.pago, 'var(--fin-pago)'], [t.falta, 'var(--fin-falta)'], [sobra, 'var(--fin-livre)']].filter(function (x) { return x[0] > 0; });
       var GAP = partes.length > 1 ? 2.2 : 0;
       var arcos = '<defs><pattern id="fin-hach" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><rect width="4.5" height="4.5" fill="var(--fin-falta)"/><rect width="1.3" height="4.5" fill="var(--fin-pago)" opacity=".55"/></pattern></defs>' +
         partes.map(function (x) {
@@ -209,7 +209,7 @@
           '<div class="fin-rosca-c"><b>' + PL.pct(t.pago, t.prev) + '%</b><span>pago</span></div></div>' +
         '<div class="fin-trio"><div><i style="background:var(--acc)"></i><span>Previsto</span><b>' + PL.brl(t.prev) + '</b></div>' +
           '<div><i style="background:var(--fin-pago)"></i><span>Pago</span><b>' + PL.brl(t.pago) + '</b></div>' +
-          '<div><i class="fin-i-hach"></i><span>A pagar</span><b>' + PL.brl(t.falta) + '</b></div></div>' +
+          '<div><i style="background:var(--fin-falta)"></i><span>A pagar</span><b>' + PL.brl(t.falta) + '</b></div></div>' +
         '</section>';
       /* atalhos */
       html += '<div class="fin-atalhos">' +
