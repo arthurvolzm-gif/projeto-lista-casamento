@@ -126,6 +126,8 @@
     { cat: 'casa', nome: 'Caixa de rosas artificiais para decoração', vendas: 20000, nota: 4.7, img: '/img/loja/prod/rosas-artificiais.webp', preco: 'a partir de R$ 11,59', link: 'https://s.shopee.com.br/4LLQrrPD4k' },
     { cat: 'casa', nome: 'Kit 10 ramos de eucalipto artificial', vendas: 4000, nota: 4.7, img: '/img/loja/prod/eucalipto-artificial.webp', preco: 'R$ 10,71', qtd: '10 ramos', link: 'https://s.shopee.com.br/2LaMUc4nci' },
     { cat: 'casa', nome: 'Vaso coluna Ibiza 59cm com prato', vendas: 2000, nota: 4.9, img: '/img/loja/prod/vaso-coluna-ibiza.webp', preco: 'R$ 68,50', link: 'https://s.shopee.com.br/2Vtmgv4AHl' },
+    { cat: 'casa', nome: 'Tulipas artificiais de toque real', vendas: 5000, nota: 4.9, img: '/img/loja/prod/tulipas-artificiais.webp', preco: 'R$ 22,90', qtd: '5 tulipas', link: 'https://s.shopee.com.br/3VmJt3sCaI' },
+    { cat: 'casa', nome: 'Vaso rosa com laço 17cm', vendas: 84, nota: 4.7, img: '/img/loja/prod/vaso-coquette-laco.webp', preco: 'R$ 39,99', link: 'https://s.shopee.com.br/6L6VGPif46' },
     { cat: 'natal', nome: 'Pisca-pisca de Natal 100 LEDs 9,5m', vendas: 1000, nota: 4.9, img: '/img/loja/prod/pisca-pisca.webp', preco: 'R$ 21,28', link: 'https://meli.la/234a7Gb' },
     { cat: 'natal', nome: 'Árvore de Natal pinheiro luxo 180cm', vendas: 1000, nota: 4.3, img: '/img/loja/prod/arvore-natal-180.webp', preco: 'R$ 119,51', link: 'https://meli.la/1zsqxdP' },
     { cat: 'natal', nome: 'Conjunto 4 capas de almofada de Natal 45x45', vendas: 1000, img: '/img/loja/prod/capas-almofada-natal.webp', preco: 'R$ 56,90', qtd: '4 capas', link: 'https://meli.la/2AXo5we' },
