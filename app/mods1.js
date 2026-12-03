@@ -191,22 +191,25 @@
       var html = U.cab('Planejamento', 'Controle <i>financeiro</i>');
       /* destaque: disponível, orçamento e gráfico */
       var base = Math.max(orc, t.prev) || 1, C = 2 * Math.PI * 55, off = 0;
-      var partes = [[t.pago, 'var(--ok)'], [t.falta, 'var(--azul)']];
-      /* contorno roxo fino só por fora do conjunto (sem linha entre o verde e o azul) */
-      var tot = Math.min(C, (t.pago + t.falta) / base * C);
-      var arcos = '' +
-        partes.map(function (x) { var l = Math.min(x[0] / base * C, C - off); var a = l > 0 ? '<circle cx="70" cy="70" r="55" fill="none" stroke="' + x[1] + '" stroke-width="26" stroke-linecap="butt" stroke-dasharray="' + l.toFixed(2) + ' ' + (C - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : ''; off += l; return a; }).join('');
-      /* roxo só na ponta do azul (a pagar) */
-      if (t.falta > 0 && tot > 0) arcos += '<circle cx="70" cy="70" r="55" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="butt" stroke-dasharray="2 ' + (C - 2).toFixed(2) + '" stroke-dashoffset="' + (-(Math.min(tot, C) - 2)).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
+      /* rosca em fatias separadas por um respiro branco: pago (escuro), a pagar (listrado) e o que sobra do orçamento (claro) */
+      var sobra = Math.max(0, base - t.pago - t.falta);
+      var partes = [[t.pago, 'var(--fin-pago)'], [t.falta, 'url(#fin-hach)'], [sobra, 'var(--fin-livre)']].filter(function (x) { return x[0] > 0; });
+      var GAP = partes.length > 1 ? 2.2 : 0;
+      var arcos = '<defs><pattern id="fin-hach" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><rect width="4.5" height="4.5" fill="var(--fin-falta)"/><rect width="1.3" height="4.5" fill="var(--fin-pago)" opacity=".55"/></pattern></defs>' +
+        partes.map(function (x) {
+          var l = Math.min(x[0] / base * C, C - off), vis = Math.max(0, l - GAP);
+          var a = vis > 0 ? '<circle cx="70" cy="70" r="55" fill="none" stroke="' + x[1] + '" stroke-width="26" stroke-linecap="butt" stroke-dasharray="' + vis.toFixed(2) + ' ' + (C - vis).toFixed(2) + '" stroke-dashoffset="' + (-(off + GAP / 2)).toFixed(2) + '" transform="rotate(-90 70 70)"/>' : '';
+          off += l; return a;
+        }).join('');
       html += '<section class="fin-hero">' +
         '<div class="fin-topo"><div class="fin-orc"><span>' + (acima ? 'Acima do orçamento' : 'Disponível') + '</span><b class="' + (acima ? 'erro' : '') + '">' + PL.brl(Math.abs(disp)) + '</b>' +
           '<small>' + (orc ? 'de ' + PL.brl(orc) + ' de orçamento' : 'Defina o orçamento') + '</small></div>' +
           '<button type="button" class="fin-lapis" data-act="editarOrc" aria-label="Editar o orçamento">' + PL.ic('lapis') + '</button></div>' +
-        '<div class="fin-rosca"><svg viewBox="0 0 140 140" role="img" aria-label="Pago e a pagar"><circle cx="70" cy="70" r="55" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="27"/>' + arcos + '</svg>' +
+        '<div class="fin-rosca"><svg viewBox="0 0 140 140" role="img" aria-label="Pago, a pagar e o que sobra do orçamento">' + arcos + '</svg>' +
           '<div class="fin-rosca-c"><b>' + PL.pct(t.pago, t.prev) + '%</b><span>pago</span></div></div>' +
         '<div class="fin-trio"><div><i style="background:var(--acc)"></i><span>Previsto</span><b>' + PL.brl(t.prev) + '</b></div>' +
-          '<div><i style="background:var(--ok)"></i><span>Pago</span><b>' + PL.brl(t.pago) + '</b></div>' +
-          '<div><i style="background:var(--azul)"></i><span>A pagar</span><b>' + PL.brl(t.falta) + '</b></div></div>' +
+          '<div><i style="background:var(--fin-pago)"></i><span>Pago</span><b>' + PL.brl(t.pago) + '</b></div>' +
+          '<div><i class="fin-i-hach"></i><span>A pagar</span><b>' + PL.brl(t.falta) + '</b></div></div>' +
         '</section>';
       /* atalhos */
       html += '<div class="fin-atalhos">' +

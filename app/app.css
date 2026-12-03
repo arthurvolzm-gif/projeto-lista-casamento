@@ -1423,3 +1423,6 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .entrada .acesso-zap{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:12px;border:1.5px solid #25d366;color:#128c4a;font-weight:600;font-size:14px;text-decoration:none;background:#fff}
 .entrada .acesso-zap svg{width:19px;height:19px;flex:none}
 .entrada .acesso-zap:active{transform:scale(.98)}
+/* rosca das Finanças: fatias com respiro, em tons da cor do tema */
+.fin-hero{--fin-pago:color-mix(in srgb,var(--acc-esc) 62%,#0b1442);--fin-falta:var(--acc);--fin-livre:color-mix(in srgb,var(--acc) 42%,#fff)}
+.fin-trio .fin-i-hach{background:repeating-linear-gradient(45deg,var(--fin-falta) 0 3px,color-mix(in srgb,var(--fin-pago) 55%,var(--fin-falta)) 3px 4.3px)}
