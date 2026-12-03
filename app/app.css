@@ -1424,5 +1424,5 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .entrada .acesso-zap svg{width:19px;height:19px;flex:none}
 .entrada .acesso-zap:active{transform:scale(.98)}
 /* rosca das Finanças: fatias com respiro, em tons da cor do tema */
-.fin-hero{--fin-pago:#5625f8;--fin-falta:#22408f;--fin-livre:#aa9fe7}
+.fin-hero{--fin-pago:#5625f8;--fin-falta:#22408f;--fin-livre:#cdc6f6}
 .fin-trio .fin-i-hach{background:repeating-linear-gradient(45deg,var(--fin-falta) 0 3px,color-mix(in srgb,var(--fin-pago) 55%,var(--fin-falta)) 3px 4.3px)}
