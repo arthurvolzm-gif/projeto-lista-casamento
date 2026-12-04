@@ -269,6 +269,13 @@ header{position:sticky;top:0;z-index:40}
 .emo{position:absolute;z-index:1;width:clamp(54px,11vw,104px);pointer-events:none;will-change:transform}
 .emo img{width:100%;animation:flutua var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 14px 18px rgba(60,20,110,.18))}
 .c1 .emo{opacity:0}
+/* foto do casal atrás da frase: bordas se dissolvem no fundo e um véu claro no centro deixa o texto legível */
+.c1-foto{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 30% at 50% 47%,rgba(250,247,255,.78),rgba(250,247,255,0) 75%),url(/img/pagina/fundo-casal.webp) center 70%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+@media (min-width:760px){.c1-foto{background:radial-gradient(ellipse 46% 26% at 50% 40%,rgba(250,247,255,.9),rgba(250,247,255,.55) 60%,rgba(250,247,255,0) 100%),url(/img/pagina/fundo-casal.webp) center 100%/cover no-repeat}}
+.sem-anim .c1-foto{display:none}
 /* computador: emojis mais perto da frase e um pouco maiores, frase maior */
 @media (min-width:1001px){.c1 .emo{left:var(--pl)!important;top:var(--pt)!important;width:clamp(80px,8vw,124px)}.c1-frase p{font-size:clamp(38px,4vw,54px);max-width:680px}}
 /* no celular e no tablet as taças e o saco de dinheiro vão para o alto e o pé da tela, longe da frase */
@@ -402,6 +409,7 @@ section[style*="padding-top:0"]{padding-bottom:34px}
     <a class="c1-cta" href="#planos">Quero meu app agora</a>
   </div>
   <div class="fone" id="fone1"><img src="/img/pagina/fone-inicio.webp?v=6" alt="Tela inicial do app com a contagem regressiva, o orçamento e as tarefas" width="560" height="1146" fetchpriority="high"><div class="kpi-voa" data-k="0" style="left:8.39%;top:32.55%"><img src="/img/pagina/kpi0.webp?v=4" alt="Orçamento usado: 97%" width="226" height="158"></div><div class="kpi-voa" data-k="1" style="left:51.25%;top:32.55%"><img src="/img/pagina/kpi1.webp?v=4" alt="Já pago: R$ 19.600,00" width="226" height="158"></div><div class="kpi-voa" data-k="2" style="left:8.39%;top:47.38%"><img src="/img/pagina/kpi2.webp?v=4" alt="Tarefas: 15 de 72" width="226" height="128"></div><div class="kpi-voa" data-k="3" style="left:51.25%;top:47.38%"><img src="/img/pagina/kpi3.webp?v=4" alt="Convidados: 6 de 10 confirmados" width="226" height="128"></div></div>
+  <div class="c1-foto" id="foto1" aria-hidden="true"></div>
   <div class="c1-frase" id="frase1"><p><span>Orçamento, convidados, tarefas e cerimônia.</span>Tudo do casamento <em>em um lugar só.</em></p></div>
 </section>
 
@@ -664,10 +672,12 @@ window.addEventListener('DOMContentLoaded', function () {
     var dx = +e.dataset.dx * (cel ? .6 : 1), dy = +e.dataset.dy * (cel ? .6 : 1);
     tl1.fromTo(e, { opacity: 0, x: dx * 1.6, y: dy * 1.6, scale: .5, rotation: (i % 2 ? 1 : -1) * 20 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, ease: 'power2.out', duration: .35 }, .55 + i * .02);
   });
+  tl1.fromTo('#foto1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, ease: 'none', duration: .35 }, .55);
   tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: BL('blur(14px)') }, { opacity: 1, scale: 1, filter: BL('blur(0px)'), ease: 'none', duration: .3 }, .55);
 
   /* a frase fica parada e nítida por um trecho do scroll, para dar tempo de ler */
   /* ligação 1 → 2: a frase cresce e se desfaz enquanto o título da cena 2 entra saindo do desfoque */
+  tl1.to('#foto1', { opacity: 0, ease: 'none', duration: .25 }, 1.4);
   tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: BL('blur(12px)'), ease: 'none', duration: .25 }, 1.4);
   tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
   gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: BL('blur(10px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none', stagger: .08,
