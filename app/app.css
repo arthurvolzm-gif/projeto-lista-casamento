@@ -1426,3 +1426,9 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 /* rosca das Finanças: fatias com respiro, em tons da cor do tema */
 .fin-hero{--fin-pago:#7323cd;--fin-falta:#5625f8;--fin-livre:#cdc6f6}
 .fin-trio .fin-i-hach{background:repeating-linear-gradient(45deg,var(--fin-falta) 0 3px,color-mix(in srgb,var(--fin-pago) 55%,var(--fin-falta)) 3px 4.3px)}
+/* rodapé do celular só com os ícones (sem os nomes embaixo) */
+@media (max-width:900px){
+  .abas-baixo a:not(.baixo-logo)>span{display:none}
+  .abas-baixo a:not(.baixo-logo){justify-content:center;min-height:46px}
+  .abas-baixo a:not(.baixo-logo) svg{width:26px;height:26px}
+}
