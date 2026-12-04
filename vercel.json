@@ -62,11 +62,6 @@
       "source": "/p%C3%A1gina",
       "destination": "/",
       "permanent": false
-    },
-    {
-      "source": "/parceria",
-      "destination": "https://wa.me/5541987975115?text=Ol%C3%A1%21%20Vim%20pelo%20link%20de%20parcerias%20do%20LoveCheck%20e%20tenho%20interesse%20em%20ser%20parceiro%28a%29%20do%20app.",
-      "permanent": false
     }
   ]
 }
