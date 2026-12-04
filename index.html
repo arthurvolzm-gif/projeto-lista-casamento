@@ -35,7 +35,7 @@ function px(ev, dados){ try{ if(window.fbq) fbq('track', ev, dados||{}); }catch(
   --verde:#22a35a; --verde-sua:#e3f6ea; --amarelo:#ffd23f; --escuro:#1c1c28;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{font-family:'Poppins',system-ui,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px}
@@ -269,15 +269,6 @@ header{position:sticky;top:0;z-index:40}
 .emo{position:absolute;z-index:1;width:clamp(54px,11vw,104px);pointer-events:none;will-change:transform}
 .emo img{width:100%;animation:flutua var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 14px 18px rgba(60,20,110,.18))}
 .c1 .emo{opacity:0}
-/* foto do casal atrás da frase: bordas se dissolvem no fundo e um véu claro no centro deixa o texto legível */
-.c1-foto{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
-  background:radial-gradient(ellipse 62% 30% at 50% 47%,rgba(250,247,255,.78),rgba(250,247,255,0) 75%),url(/img/pagina/fundo-casal.webp) center 70%/cover no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
-@media (min-width:760px){.c1-foto{left:50%;right:auto;width:min(90vh,100vw);margin-left:calc(min(90vh,100vw) / -2);
-  background:radial-gradient(ellipse 70% 22% at 50% 40%,rgba(250,247,255,.85),rgba(250,247,255,.4) 60%,rgba(250,247,255,0) 100%),url(/img/pagina/fundo-casal.webp) center 100%/cover no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%)}}
-.sem-anim .c1-foto{display:none}
 /* computador: emojis mais perto da frase e um pouco maiores, frase maior */
 @media (min-width:1001px){.c1 .emo{left:var(--pl)!important;top:var(--pt)!important;width:clamp(80px,8vw,124px)}.c1-frase p{font-size:clamp(38px,4vw,54px);max-width:680px}}
 /* no celular e no tablet as taças e o saco de dinheiro vão para o alto e o pé da tela, longe da frase */
@@ -404,14 +395,13 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 <header><div class="wrap"><span class="logo">LoveCheck</span><a class="mini" href="#planos">Quero o meu</a></div></header>
 
 <section class="cena c1" id="cena1">
-  <div class="emo" style="left:8%;top:12%;--pl:24%;--pt:20%" data-dx="-60" data-dy="-30"><img src="/img/emoji/ring.webp?v=2" alt="" width="180" height="180" style="--t:6s;--dl:0s"></div><div class="emo" style="left:76%;top:10%;--pl:70%;--pt:18%" data-dx="60" data-dy="-40"><img src="/img/emoji/bouquet.webp?v=2" alt="" width="180" height="180" style="--t:7s;--dl:0.6s"></div><div class="emo" style="left:72%;top:33%;--pl:79%;--pt:46%" data-dx="80" data-dy="0"><img src="/img/emoji/love_letter.webp?v=2" alt="" width="180" height="180" style="--t:5.5s;--dl:1s"></div><div class="emo" style="left:12%;top:33%;--pl:14%;--pt:46%" data-dx="-80" data-dy="0"><img src="/img/emoji/clinking_glasses.webp?v=2" alt="" width="180" height="180" style="--t:7.5s;--dl:0.8s"></div>
+  <div class="emo" style="left:8%;top:34%;--pl:17%;--pt:24%" data-dx="-60" data-dy="-30"><img src="/img/emoji/ring.webp" alt="" width="180" height="180" style="--t:6s;--dl:0s"></div><div class="emo" style="left:80%;top:30%;--pl:74%;--pt:22%" data-dx="60" data-dy="-40"><img src="/img/emoji/bouquet.webp" alt="" width="180" height="180" style="--t:7s;--dl:0.6s"></div><div class="emo" style="left:14%;top:70%;--pl:20%;--pt:64%" data-dx="-70" data-dy="40"><img src="/img/emoji/birthday_cake.webp" alt="" width="180" height="180" style="--t:6.5s;--dl:0.3s"></div><div class="emo" style="left:78%;top:66%;--pl:71%;--pt:62%" data-dx="70" data-dy="30"><img src="/img/emoji/love_letter.webp" alt="" width="180" height="180" style="--t:5.5s;--dl:1s"></div><div class="emo m-esconde" style="left:11%;top:50%;--pl:11%;--pt:46%" data-dx="-90" data-dy="0"><img src="/img/emoji/clinking_glasses.webp" alt="" width="180" height="180" style="--t:7.5s;--dl:0.8s"></div><div class="emo m-esconde" style="left:83%;top:47%;--pl:81%;--pt:44%" data-dx="90" data-dy="10"><img src="/img/emoji/money_bag.webp" alt="" width="180" height="180" style="--t:6s;--dl:1.2s"></div><div class="emo" style="left:4%;top:86%;--pl:35%;--pt:78%" data-dx="-50" data-dy="60"><img src="/img/emoji/spiral_calendar.webp" alt="" width="180" height="180" style="--t:6.8s;--dl:0.4s"></div><div class="emo" style="left:88%;top:86%;--pl:57%;--pt:80%" data-dx="50" data-dy="60"><img src="/img/emoji/sparkling_heart.webp" alt="" width="180" height="180" style="--t:5.8s;--dl:0.2s"></div>
   <div class="c1-txt">
     <h1>Organize seu casamento inteiro <em>pelo celular</em></h1>
     <p class="lead">Tarefas com prazo, orçamento, convidados e cerimônia em um aplicativo só.</p>
     <a class="c1-cta" href="#planos">Quero meu app agora</a>
   </div>
   <div class="fone" id="fone1"><img src="/img/pagina/fone-inicio.webp?v=6" alt="Tela inicial do app com a contagem regressiva, o orçamento e as tarefas" width="560" height="1146" fetchpriority="high"><div class="kpi-voa" data-k="0" style="left:8.39%;top:32.55%"><img src="/img/pagina/kpi0.webp?v=4" alt="Orçamento usado: 97%" width="226" height="158"></div><div class="kpi-voa" data-k="1" style="left:51.25%;top:32.55%"><img src="/img/pagina/kpi1.webp?v=4" alt="Já pago: R$ 19.600,00" width="226" height="158"></div><div class="kpi-voa" data-k="2" style="left:8.39%;top:47.38%"><img src="/img/pagina/kpi2.webp?v=4" alt="Tarefas: 15 de 72" width="226" height="128"></div><div class="kpi-voa" data-k="3" style="left:51.25%;top:47.38%"><img src="/img/pagina/kpi3.webp?v=4" alt="Convidados: 6 de 10 confirmados" width="226" height="128"></div></div>
-  <div class="c1-foto" id="foto1" aria-hidden="true"></div>
   <div class="c1-frase" id="frase1"><p>Tudo do casamento <em>em um lugar só.</em></p></div>
 </section>
 
@@ -636,22 +626,32 @@ window.addEventListener('DOMContentLoaded', function () {
   gsap.registerPlugin(ScrollTrigger);
   /* o layout (celular ou computador) é decidido pela largura e refeito se a janela mudar */
   /* rolagem suave (Lenis) ligada ao GSAP: o movimento fica contínuo entre as cenas */
-  if (window.Lenis) {
+  /* rolagem suave só com mouse: no celular a rolagem nativa do dedo é mais fluida e não briga com as cenas presas */
+  var toque = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (window.Lenis && !toque) {
     var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) { var alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); lenis.scrollTo(alvo, { offset: -70, duration: 1.6 }); });
     });
+  } else {
+    /* sem Lenis (toque): os links internos rolam suave pelo navegador */
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      if (a.getAttribute('href').length < 2) return;
+      a.addEventListener('click', function (e) { var alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); scrollTo({ top: alvo.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); });
+    });
   }
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   gsap.matchMedia().add({ cel: '(max-width: 759px)', pc: '(min-width: 760px)' }, function (ctx) {
   var cel = ctx.conditions.cel;
+  /* no celular a animação acompanha o dedo quase na hora (menos atraso = menos sensação de travada) */
+  var SC = cel ? 0.35 : 1;
   /* no celular, sem desfoque nas transições (pesado para o celular redesenhar a cada rolagem) */
   var BL = function (v) { return cel ? 'none' : v; };
   /* cena 1: os objetos se afastam, o app gira e some, e a frase aparece */
-  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: 'top top', end: cel ? '+=85%' : '+=130%', scrub: 1, pin: true, invalidateOnRefresh: true } });
+  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: 'top top', end: cel ? '+=85%' : '+=130%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
   tl1.to('.c1-txt', { y: -50, opacity: 0, filter: BL('blur(8px)'), ease: 'none', duration: .45 }, 0)
      .to('#fone1', { rotateX: 16, rotateY: -14, scale: .82, y: -30, ease: 'none', duration: .55 }, 0)
      .to('#fone1', { opacity: 0, y: -90, scale: .7, filter: BL('blur(6px)'), ease: 'none', duration: .35 }, .5);
@@ -674,24 +674,22 @@ window.addEventListener('DOMContentLoaded', function () {
     var dx = +e.dataset.dx * (cel ? .6 : 1), dy = +e.dataset.dy * (cel ? .6 : 1);
     tl1.fromTo(e, { opacity: 0, x: dx * 1.6, y: dy * 1.6, scale: .5, rotation: (i % 2 ? 1 : -1) * 20 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, ease: 'power2.out', duration: .35 }, .55 + i * .02);
   });
-  tl1.fromTo('#foto1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, ease: 'none', duration: .35 }, .55);
   tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: BL('blur(14px)') }, { opacity: 1, scale: 1, filter: BL('blur(0px)'), ease: 'none', duration: .3 }, .55);
 
   /* a frase fica parada e nítida por um trecho do scroll, para dar tempo de ler */
   /* ligação 1 → 2: a frase cresce e se desfaz enquanto o título da cena 2 entra saindo do desfoque */
-  tl1.to('#foto1', { opacity: 0, ease: 'none', duration: .25 }, 1.4);
   tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: BL('blur(12px)'), ease: 'none', duration: .25 }, 1.4);
   tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
   gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: BL('blur(10px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none', stagger: .08,
-    scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: 1 } });
+    scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: SC } });
   gsap.fromTo('.pilha-area', { opacity: 0, y: 70, scale: .85 }, { opacity: 1, y: 0, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: 1 } });
+    scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: SC } });
 
   /* cena 2: o app se abre em camadas, com o nome de cada parte */
   var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length, COLS = 3;
   /* inclinação da pilha em valores explícitos (ler a do CSS deixava um giro de lado sobrando) */
   gsap.set('.pilha-in', { rotationX: 56, rotationY: 0, rotationZ: -34, scale: 1 });
-  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=170%' : '+=260%', scrub: 1, pin: true, invalidateOnRefresh: true,
+  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=170%' : '+=260%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: function (st) { var k = Math.floor(st.progress * 3.1 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
   tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
   cams.forEach(function (c) { var i = +c.dataset.i; tl2.to(c, { z: (i - (NC - 1) / 2) * gap * 2, y: '-50%', ease: 'none', duration: .7 }, .25); });
@@ -762,20 +760,20 @@ window.addEventListener('DOMContentLoaded', function () {
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
-  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=130%' : '+=190%', pin: true, scrub: true,
+  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=130%' : '+=190%', pin: true, anticipatePin: 1, scrub: true,
     onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
     onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
   barra(0);
   gsap.fromTo('#fone3', { y: 120, opacity: 0, scale: .55, rotateY: 22 }, { y: 0, opacity: 1, scale: 1, rotateY: 0, ease: 'none',
-    scrollTrigger: { trigger: '#cena3', start: 'top 100%', end: 'top 25%', scrub: 1 } });
+    scrollTrigger: { trigger: '#cena3', start: 'top 100%', end: 'top 25%', scrub: SC } });
   gsap.fromTo('.passos3', { opacity: 0, x: cel ? 0 : -40, y: cel ? 30 : 0 }, { opacity: 1, x: 0, y: 0, ease: 'none',
-    scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: 1 } });
+    scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: SC } });
   /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
-    scrollTrigger: { trigger: '#depoimentos', start: 'top 95%', end: 'top 35%', scrub: 1 } });
+    scrollTrigger: { trigger: '#depoimentos', start: 'top 95%', end: 'top 35%', scrub: SC } });
   gsap.utils.toArray('.depos h2, .depos-lista img, .bonus-app .bonus-pill, .bonus-app h2, .bonus-app .sub, .bn-item, #planos h2, #planos .sub, .plano').forEach(function (el, i) {
     gsap.fromTo(el, { opacity: 0, y: 60, filter: BL('blur(6px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: 1 } });
+      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: SC } });
   });
   passo(0); barra(0);
   });
