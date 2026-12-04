@@ -760,7 +760,7 @@ window.addEventListener('DOMContentLoaded', function () {
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
-  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=130%' : '+=190%', pin: true, anticipatePin: 1, scrub: true,
+  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=240%' : '+=340%', pin: true, anticipatePin: 1, scrub: true,
     onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
     onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
   barra(0);
