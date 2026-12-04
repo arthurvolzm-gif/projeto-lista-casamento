@@ -620,11 +620,13 @@ window.addEventListener('DOMContentLoaded', function () {
 
   gsap.matchMedia().add({ cel: '(max-width: 759px)', pc: '(min-width: 760px)' }, function (ctx) {
   var cel = ctx.conditions.cel;
+  /* no celular, sem desfoque nas transições (pesado para o celular redesenhar a cada rolagem) */
+  var BL = function (v) { return cel ? 'none' : v; };
   /* cena 1: os objetos se afastam, o app gira e some, e a frase aparece */
-  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: 'top top', end: cel ? '+=115%' : '+=130%', scrub: 1, pin: true, invalidateOnRefresh: true } });
-  tl1.to('.c1-txt', { y: -50, opacity: 0, filter: 'blur(8px)', ease: 'none', duration: .45 }, 0)
+  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: 'top top', end: cel ? '+=85%' : '+=130%', scrub: 1, pin: true, invalidateOnRefresh: true } });
+  tl1.to('.c1-txt', { y: -50, opacity: 0, filter: BL('blur(8px)'), ease: 'none', duration: .45 }, 0)
      .to('#fone1', { rotateX: 16, rotateY: -14, scale: .82, y: -30, ease: 'none', duration: .55 }, 0)
-     .to('#fone1', { opacity: 0, y: -90, scale: .7, filter: 'blur(6px)', ease: 'none', duration: .35 }, .5);
+     .to('#fone1', { opacity: 0, y: -90, scale: .7, filter: BL('blur(6px)'), ease: 'none', duration: .35 }, .5);
   /* os 4 cards saem de dentro do celular e ficam flutuando em volta dele */
   var voa = gsap.utils.toArray('.kpi-voa');
   gsap.set(voa, { opacity: 0, scale: .55 });
@@ -644,13 +646,13 @@ window.addEventListener('DOMContentLoaded', function () {
     var dx = +e.dataset.dx * (cel ? .6 : 1), dy = +e.dataset.dy * (cel ? .6 : 1);
     tl1.fromTo(e, { opacity: 0, x: dx * 1.6, y: dy * 1.6, scale: .5, rotation: (i % 2 ? 1 : -1) * 20 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, ease: 'power2.out', duration: .35 }, .55 + i * .02);
   });
-  tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', ease: 'none', duration: .3 }, .55);
+  tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: BL('blur(14px)') }, { opacity: 1, scale: 1, filter: BL('blur(0px)'), ease: 'none', duration: .3 }, .55);
 
   /* a frase fica parada e nítida por um trecho do scroll, para dar tempo de ler */
   /* ligação 1 → 2: a frase cresce e se desfaz enquanto o título da cena 2 entra saindo do desfoque */
-  tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: 'blur(12px)', ease: 'none', duration: .25 }, 1.4);
+  tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: BL('blur(12px)'), ease: 'none', duration: .25 }, 1.4);
   tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
-  gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none', stagger: .08,
+  gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: BL('blur(10px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none', stagger: .08,
     scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: 1 } });
   gsap.fromTo('.pilha-area', { opacity: 0, y: 70, scale: .85 }, { opacity: 1, y: 0, scale: 1, ease: 'none',
     scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: 1 } });
@@ -659,7 +661,7 @@ window.addEventListener('DOMContentLoaded', function () {
   var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length, COLS = 3;
   /* inclinação da pilha em valores explícitos (ler a do CSS deixava um giro de lado sobrando) */
   gsap.set('.pilha-in', { rotationX: 56, rotationY: 0, rotationZ: -34, scale: 1 });
-  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: '+=260%', scrub: 1, pin: true, invalidateOnRefresh: true,
+  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=170%' : '+=260%', scrub: 1, pin: true, invalidateOnRefresh: true,
     onUpdate: function (st) { var k = Math.floor(st.progress * 3.1 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
   tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
   cams.forEach(function (c) { var i = +c.dataset.i; tl2.to(c, { z: (i - (NC - 1) / 2) * gap * 2, y: '-50%', ease: 'none', duration: .7 }, .25); });
@@ -730,7 +732,7 @@ window.addEventListener('DOMContentLoaded', function () {
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
-  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: '+=190%', pin: true, scrub: true,
+  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=130%' : '+=190%', pin: true, scrub: true,
     onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
     onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
   barra(0);
@@ -742,7 +744,7 @@ window.addEventListener('DOMContentLoaded', function () {
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
     scrollTrigger: { trigger: '#depoimentos', start: 'top 95%', end: 'top 35%', scrub: 1 } });
   gsap.utils.toArray('.depos h2, .depos-lista img, .bonus-app .bonus-pill, .bonus-app h2, .bonus-app .sub, .bn-item, #planos h2, #planos .sub, .plano').forEach(function (el, i) {
-    gsap.fromTo(el, { opacity: 0, y: 60, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none',
+    gsap.fromTo(el, { opacity: 0, y: 60, filter: BL('blur(6px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none',
       scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: 1 } });
   });
   passo(0); barra(0);
