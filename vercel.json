@@ -50,17 +50,17 @@
   "redirects": [
     {
       "source": "/planner",
-      "destination": "/pagina",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/página",
-      "destination": "/pagina",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/p%C3%A1gina",
-      "destination": "/pagina",
+      "destination": "/",
       "permanent": false
     }
   ]

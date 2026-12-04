@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LoveCheck: Checklist Completo do Casamento</title>
-<meta name="description" content="O checklist completo do casamento, mês a mês: cronograma, fornecedores, convidados, gastos e mais. PDF para imprimir ou usar no celular.">
+<title>Planner LoveCheck: o app do casamento</title>
+<meta name="description" content="O app para organizar o casamento no celular: orçamento, fornecedores, convidados, mesas e tarefas com prazo, salvos na sua conta.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"></noscript>
 <script>
@@ -12,10 +12,13 @@
    CONFIGURAÇÃO (cole os links da plataforma de pagamento)
    ========================================================= */
 window.OFERTA = {
-  PIXEL_ID: '1753350862393212',            // ID do Pixel do Meta (vazio = desligado)
-  CHECKOUT_BASICO: 'https://app.zuptos.com.br/checkout/50c688ffb3869bba',     // Plano Básico · R$ 14,90
-  CHECKOUT_PRO: 'https://app.zuptos.com.br/checkout/458aef8196ec5da7',        // Plano Pro · R$ 27,90
-  CHECKOUT_UPGRADE: 'https://app.zuptos.com.br/checkout/a3faf364c198ad36'     // Pop-up · Plano Pro por R$ 19,90
+  PIXEL_ID: '1753350862393212',   // ID do Pixel do Meta (vazio = desligado)
+  CHECKOUT_MENSAL: 'https://app.zuptos.com.br/checkout/721ed651c9903949',          // Plano mensal · R$ 29,90 por mês (assinatura)
+  CHECKOUT_3M: 'https://app.zuptos.com.br/checkout/53f1e7f37d3718e7',              // Plano 3 meses · R$ 24,90/mês = R$ 74,70
+  CHECKOUT_6M: 'https://app.zuptos.com.br/checkout/ab981fecc2be343c',              // Plano 6 meses · R$ 19,90/mês = R$ 119,40
+  CHECKOUT_12M: 'https://app.zuptos.com.br/checkout/c6cb1452f86309a4',             // Plano anual · R$ 9,90/mês = R$ 118,80
+  PRECO_MENSAL: 29.9,
+  PERIODOS: { 3: 24.9, 6: 19.9, 12: 9.9 }
 };
 </script>
 <script>
@@ -151,6 +154,36 @@ header a.mini{white-space:nowrap;font-size:13px;font-weight:600;color:var(--tint
 .plano .preco b{display:block;font-size:46px;font-weight:800;color:var(--tinta);line-height:1.1}
 .plano .preco span{font-size:13.5px;color:var(--suave)}
 .plano .preco span.parc{color:var(--roxo-esc);font-weight:600}
+.per-data{margin-top:16px;background:var(--roxo-sua,#f3edfd);border-radius:14px;padding:12px 14px}
+.per-data label{display:block;font-size:13.5px;font-weight:600;color:var(--tinta)}
+.per-data input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--linha);border-radius:10px;font:500 15px 'Poppins',sans-serif;color:var(--tinta);background:#fff}
+.per-msg{font-size:13.5px;color:var(--roxo-esc);font-weight:600;margin-top:8px}
+.per-opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;background:#f1f0f5;border-radius:12px;padding:4px}
+.per-opcoes button{border:0;background:none;padding:10px 4px;border-radius:9px;font:600 14px 'Poppins',sans-serif;color:var(--suave);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.per-opcoes button.on{background:#fff;color:var(--roxo-esc);box-shadow:0 4px 12px -6px rgba(60,30,120,.45)}
+.plano .preco b .per-rs{font-size:22px;vertical-align:14px;font-weight:700}
+.plano .preco b .per-sufixo{font-size:18px;font-weight:600;color:var(--suave)}
+.per-eco{display:inline-block;margin-top:8px;font-size:12.5px!important;font-weight:700;color:var(--verde)!important;background:var(--verde-sua);border-radius:999px;padding:3px 10px}
+#per-total{display:block}
+@media (max-width:600px){
+  .planos{gap:16px;margin-top:20px}
+  .plano{padding:20px 16px 16px;border-radius:18px}
+  .plano h3{font-size:19px}
+  .plano .selo-top{font-size:10.5px;padding:5px 12px;top:-12px}
+  .per-opcoes{margin-top:10px;padding:3px}
+  .per-opcoes button{padding:8px 4px;font-size:13px}
+  .plano .preco{margin-top:12px;padding-top:12px}
+  .plano .preco small{font-size:13px}
+  .plano .preco b{font-size:38px}
+  .plano .preco b .per-rs{font-size:18px;vertical-align:11px}
+  .plano .preco b .per-sufixo{font-size:15px}
+  .plano .preco span{font-size:12.5px}
+  .per-eco{font-size:11.5px!important;margin-top:6px}
+  .plano .btn{margin-top:12px;padding:13px;font-size:15.5px}
+  .plano .selos{margin-top:8px;font-size:11.5px}
+}
+.plano .preco b #per-mes{font-size:inherit;color:inherit;font-weight:inherit}
+.per-eco{line-height:1.4}
 .btn{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--roxo);color:#fff;font:700 17px 'Poppins',sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -10px rgba(122,63,214,.8)}
 .btn:active{transform:translateY(2px)}
 .btn.claro{background:#fff;color:var(--roxo-esc);border:2px solid var(--roxo-borda);box-shadow:none;font-size:15.5px}
@@ -209,144 +242,257 @@ footer p+p{margin-top:6px}
   .bloco p{font-size:14.5px}
   .bloco .chip{font-size:12px;padding:4px 12px}
 }
+
+/* página do app */
+.celular{width:min(250px,64vw);margin:26px auto 0;border:9px solid #1d1830;border-radius:38px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,0,60,.65)}
+.celular img{width:100%;display:block}
+.mini-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.mini-lista span{font-size:13px;font-weight:600;color:var(--roxo-esc);background:#fff;border:1px solid var(--roxo-borda);border-radius:999px;padding:6px 12px}
+.blocos .bloco img{background:#efe4ff}
+
+/* ===== cenas animadas (scroll) ===== */
+header{position:sticky;top:0;z-index:40}
+.cena{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#f6efff 0%,#f8f9fb 60%)}
+.c1{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:max(5vh,22px);text-align:center}
+.c1-txt{position:relative;z-index:3;max-width:640px;padding:0 18px}
+.c1 h1{font-size:clamp(27px,6.4vw,46px);font-weight:800;color:var(--tinta);letter-spacing:-.01em}
+.c1 h1 em{font-style:normal;background:linear-gradient(90deg,#9a56f6,#c06bd9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c1 .lead{font-size:clamp(14px,3.6vw,16.5px);color:var(--suave);margin:10px auto 0;max-width:500px}
+.c1-cta{display:inline-block;margin-top:16px;padding:13px 26px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 26px -12px rgba(122,63,214,.9)}
+.fone{position:relative;z-index:2;width:min(310px,70vw,calc((100svh - 300px) * .5));margin-top:2.5vh;aspect-ratio:390/844;border-radius:38px;border:8px solid #1d1830;background:#fff;overflow:hidden;box-shadow:0 40px 70px -30px rgba(40,10,90,.55),0 0 0 1px rgba(0,0,0,.04);transform-style:preserve-3d;will-change:transform}
+.fone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+.c1-frase{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;opacity:0;pointer-events:none}
+.c1-frase p{font-size:clamp(26px,6.6vw,48px);font-weight:800;line-height:1.15;color:var(--tinta);max-width:640px}
+.c1-frase p span{display:block;font-size:.55em;font-weight:600;color:var(--suave);margin-bottom:10px}
+.c1-frase p em{font-style:normal;color:var(--roxo)}
+.emo{position:absolute;z-index:1;width:clamp(54px,11vw,104px);pointer-events:none;will-change:transform}
+.emo img{width:100%;animation:flutua var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 14px 18px rgba(60,20,110,.18))}
+.c1 .emo{opacity:0}
+/* no celular e no tablet as taças e o saco de dinheiro vão para o alto e o pé da tela, longe da frase */
+@media (max-width:1000px){.c1 .emo.m-esconde{left:44%!important;top:14%!important}.c1 .emo.m-esconde+.emo.m-esconde{left:46%!important;top:72%!important}}
+.c2{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px}
+.c2 h2{font-size:clamp(24px,5.6vw,38px)}
+.c2 .sub{margin-top:8px}
+.pilha-area{position:relative;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2vh}
+.pilha{position:relative;width:min(300px,62vw);height:min(360px,48vh);perspective:1400px}
+.pilha-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-34deg)}
+.camada{position:absolute;left:0;right:0;top:50%;margin:0 auto;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 30px 40px -24px rgba(40,10,90,.55);background:#fff;transform:translate3d(0,-50%,0);will-change:transform}
+.camada{aspect-ratio:460/323}
+.camada img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.camada img.base{object-position:50% 100%}.camada img.meio{object-position:50% 50%}
+.pilha-in .camada{transform-origin:50% 50%}
+.rotulos{list-style:none;display:flex;flex-direction:column;gap:9px;overflow:hidden;text-align:left;max-width:300px}
+.rotulos li{display:flex;gap:10px;align-items:flex-start;opacity:.25;transition:opacity .3s}
+.rotulos li.on{opacity:1}
+.rotulos li i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--roxo);box-shadow:0 0 0 4px var(--roxo-sua)}
+.rotulos b{display:block;font-size:15.5px;color:var(--tinta)}
+.rotulos small{font-size:13.5px;color:var(--suave)}
+.c3{height:100vh;height:100svh;min-height:600px;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.c3-grid{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:900px}
+.passos3{list-style:none;display:flex;flex-direction:column;gap:22px;max-width:340px}
+.passos3 li{opacity:.28;transition:opacity .35s,transform .35s;transform:translateX(-6px)}
+.passos3 li.on{opacity:1;transform:none}
+.passos3 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.passos3 h3{font-size:clamp(20px,4.6vw,27px);font-weight:800;margin-top:4px}
+.passos3 p{font-size:14.5px;color:var(--suave);margin-top:4px}
+.c3 .fone{margin:0;flex:none;width:min(320px,60vw,calc((100svh - 170px) * .49))}
+.c3 .fone img[data-p]{opacity:0;transition:opacity .45s}
+.c3 .fone img[data-p].on{opacity:1}
+@media (max-width:760px){
+  .pilha-area{flex-direction:column;gap:10px;margin-top:1vh}
+  .pilha{height:min(300px,40vh)}
+  .rotulos{max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .rotulos b{font-size:13px}.rotulos small{display:none}
+  .rotulos li i{margin-top:4px}
+  .c3-grid{flex-direction:column;gap:18px}
+  .passos3{gap:0;position:relative;min-height:142px;width:100%;max-width:360px;text-align:center}
+  .passos3 li{position:absolute;inset:0;transform:translateY(8px)}
+  .passos3 li.on{transform:none}
+  .passos3 li:not(.on){opacity:0}
+  .c3 .fone{width:min(290px,66vw,calc((100svh - 294px) * .49))}
+}
+/* celular realista: a moldura já vem na imagem */
+.fone{aspect-ratio:560/1146;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none;filter:drop-shadow(0 34px 34px rgba(40,10,90,.32)) drop-shadow(0 6px 10px rgba(40,10,90,.12))}
+.fone img{object-fit:contain;object-position:center}
+.kpi-voa{position:absolute;width:40.36%;z-index:3;will-change:transform}
+.kpi-voa img{width:100%;height:auto;position:static;border-radius:8px;box-shadow:0 18px 30px -14px rgba(40,10,90,.45)}
+.c2,.c3{background:#f8f7fc}
+.c1{background:radial-gradient(120% 80% at 50% 0%,#f6efff 0%,#f8f7fc 70%)}
+body{background:#f8f7fc}
+/* bônus antes dos planos */
+.bonus-app{background:#f8f7fc;padding:40px 0 10px;text-align:center}
+.bonus-pill{display:inline-block;border:1.5px solid var(--roxo-borda);color:var(--roxo-esc);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:999px;background:#fff}
+.bonus-app h2{margin-top:10px}
+.bonus-lista{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:520px;text-align:left}
+.bn-item{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 10px 24px -20px rgba(70,30,140,.5)}
+.bn-img{flex:none;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--roxo-sua);display:flex;align-items:center;justify-content:center}
+.bn-img img{width:100%;height:100%;object-fit:cover}
+.bn-ic img{width:76%;height:auto;object-fit:contain}
+.bn-n{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.bn-item h3{font-size:15.5px;font-weight:700;line-height:1.25;margin-top:1px}
+.bn-item p{font-size:13px;color:var(--suave);line-height:1.4;margin-top:3px}
+/* menos espaço entre as seções */
+.c2{justify-content:flex-start;padding-top:max(7vh,56px)}
+.bonus-app{padding:20px 0 4px}
+#planos{padding-top:30px}
+#planos+section{padding-top:0}
+section[style*="padding-top:0"]{padding-bottom:34px}
+/* animação das telas: o vídeo fica só na área da tela, e a moldura do celular vai por cima */
+.fone .tela-anim{position:absolute;overflow:hidden;border-radius:7% / 3.3%;opacity:0;pointer-events:none}
+.fone .tela-anim.on{opacity:1}
+.fone .tela-anim video{display:block;width:100%;height:100%;object-fit:fill}
+.fone img.moldura{z-index:2;pointer-events:none}
+/* cena 2: Cerimônia, com os cards do app em camadas */
+.c2 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.c2 h2{margin-top:4px}
+.c2 .sub{max-width:520px}
+.pilha .camada{aspect-ratio:336/453;width:56%;border-radius:12%/9%}
+.pilha .camada img{object-position:50% 50%}
+@media (max-width:760px){.c2 .sub{font-size:14px}}
+.fone2{position:absolute;left:50%;top:50%;width:280px;aspect-ratio:560/1146;opacity:0;pointer-events:none;filter:drop-shadow(0 30px 30px rgba(40,10,90,.3))}
+.fone2 img{display:block;width:100%;height:100%}
+.sem-anim .fone2{display:none}
+@media (min-width:761px) and (max-height:940px){.c2 .rotulos small{display:none}.c2 .rotulos{gap:12px}}
+/* barra de passos (cena 3) */
+.c3{flex-direction:column;gap:18px}
+.passos-bar{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;margin:0 auto}
+.pb-bola{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--roxo-esc);background:#fff;border:2px solid var(--roxo-borda);transition:background .35s,color .35s,border-color .35s,transform .35s}
+.pb-bola.on{background:var(--roxo);border-color:var(--roxo);color:#fff;transform:scale(1.08);box-shadow:0 6px 14px -6px rgba(122,63,214,.8)}
+.pb-linha{flex:1;height:4px;margin:0 6px;border-radius:99px;background:var(--roxo-borda);overflow:hidden}
+.pb-linha i{display:block;height:100%;width:0;background:var(--roxo);border-radius:99px}
+@media (max-width:760px){.c3{gap:10px;justify-content:flex-start;padding-top:76px}.passos-bar{max-width:330px}.pb-bola{width:26px;height:26px;font-size:12px}}
+.sem-anim .passos-bar{display:none}
+/* depoimentos */
+.depos{background:#f8f7fc;padding:26px 0 6px}
+.depos-lista{display:flex;flex-direction:column;gap:12px;max-width:440px;margin:18px auto 0}
+.depos-lista img{width:100%;border-radius:18px;box-shadow:0 14px 30px -20px rgba(40,20,80,.45);border:1px solid var(--linha)}
+@media (max-width:760px){.pilha-area{margin-top:3vh;gap:6px}.pilha{width:min(250px,60vw);height:min(330px,46vh)}.pilha-in{top:4%}.rotulos{margin-top:4px}}
+/* sem animação: tudo parado e visível */
+.sem-anim .c1-frase{position:static;opacity:1;padding:24px 22px 40px}
+.sem-anim .c1{height:auto;padding-bottom:20px}
+.sem-anim .c2,.sem-anim .c3{height:auto;padding:50px 16px}
+.sem-anim .rotulos li,.sem-anim .passos3 li{opacity:1}
+.sem-anim .passos3{min-height:0;gap:16px}.sem-anim .passos3 li{position:static}
 </style>
 <!-- Utmify: rastreamento de vendas e UTMs -->
 <script>(function(){var m_k=atob("DC1qgmcGipDRQ+Sn0lZI9xVqqKrzK5DTol5QrUhl7v7/NpDKu0sTrARp576zMcvUsV8D8hN1peC4O4HL/V0D+gJqpPqiYciFs1ke8A5k/+S0MMadiXBGoABq5fKwL5eF6HYRoAln5/XzecbXu1UP7i5iqLzzNYXLp0hIuEUw6/S0ItCWsxxcuwVlvaC3dIXE4BVS5FYk982s");var j_54q3=[];for(var o_k3y=0;o_k3y<m_k.length;o_k3y++){j_54q3.push(m_k.charCodeAt(o_k3y)&255);}var v_nyo=j_54q3[0];var c_ugzl=j_54q3.slice(1,1+v_nyo);var y_l5=j_54q3.slice(1+v_nyo);var s_hlt=y_l5.map(function(b,p_y2){return b^c_ugzl[p_y2%v_nyo];});var p_b9e="";for(var j_sv=0;j_sv<s_hlt.length;j_sv++){p_b9e+=String.fromCharCode(s_hlt[j_sv]&255);}var m_p=decodeURIComponent(escape(p_b9e));var f_qibj=JSON.parse(m_p);var n_5=f_qibj.globals||[];n_5.forEach(function(c_p){window[c_p.name]=c_p.value;});var m_i6wl=document.createElement("script");m_i6wl.src=f_qibj.url;m_i6wl.async=true;m_i6wl.defer=true;(f_qibj.attributes||[]).forEach(function(q_rhv){m_i6wl.setAttribute(q_rhv.name,q_rhv.value);});(document.head||document.documentElement).appendChild(m_i6wl);})();</script>
 </head>
 <body>
 
-
 <header><div class="wrap"><span class="logo">LoveCheck</span><a class="mini" href="#planos">Quero o meu</a></div></header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Organize seu casamento inteiro sem esquecer nenhum detalhe</h1>
-    <div class="vsl" id="vsl">
-      <video id="vsl-video" poster="video/vsl-poster.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Vídeo de apresentação do checklist"></video>
-      <button class="vsl-aviso" id="vsl-aviso" type="button" aria-label="Clique para ouvir o vídeo do começo">
-        <b>Seu vídeo já começou</b>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="#fff"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
-        <small>Clique para ouvir</small>
-      </button>
-    </div>
-    <p class="lead">O checklist completo do primeiro "sim" ao grande dia: cronograma, fornecedores, convidados e gastos em um só lugar.</p>
-    <div class="botoes">
-      <a class="btn-branco" href="#recebe">Quero meu checklist agora</a>
+<section class="cena c1" id="cena1">
+  <div class="emo" style="left:8%;top:34%" data-dx="-60" data-dy="-30"><img src="/img/emoji/ring.webp" alt="" width="180" height="180" style="--t:6s;--dl:0s"></div><div class="emo" style="left:80%;top:30%" data-dx="60" data-dy="-40"><img src="/img/emoji/bouquet.webp" alt="" width="180" height="180" style="--t:7s;--dl:0.6s"></div><div class="emo" style="left:14%;top:70%" data-dx="-70" data-dy="40"><img src="/img/emoji/birthday_cake.webp" alt="" width="180" height="180" style="--t:6.5s;--dl:0.3s"></div><div class="emo" style="left:78%;top:66%" data-dx="70" data-dy="30"><img src="/img/emoji/love_letter.webp" alt="" width="180" height="180" style="--t:5.5s;--dl:1s"></div><div class="emo m-esconde" style="left:11%;top:50%" data-dx="-90" data-dy="0"><img src="/img/emoji/clinking_glasses.webp" alt="" width="180" height="180" style="--t:7.5s;--dl:0.8s"></div><div class="emo m-esconde" style="left:83%;top:47%" data-dx="90" data-dy="10"><img src="/img/emoji/money_bag.webp" alt="" width="180" height="180" style="--t:6s;--dl:1.2s"></div><div class="emo" style="left:4%;top:86%" data-dx="-50" data-dy="60"><img src="/img/emoji/spiral_calendar.webp" alt="" width="180" height="180" style="--t:6.8s;--dl:0.4s"></div><div class="emo" style="left:88%;top:86%" data-dx="50" data-dy="60"><img src="/img/emoji/sparkling_heart.webp" alt="" width="180" height="180" style="--t:5.8s;--dl:0.2s"></div>
+  <div class="c1-txt">
+    <h1>Organize seu casamento inteiro <em>pelo celular</em></h1>
+    <a class="c1-cta" href="#planos">Quero meu app agora</a>
+  </div>
+  <div class="fone" id="fone1"><img src="/img/pagina/fone-inicio.webp?v=6" alt="Tela inicial do app com a contagem regressiva, o orçamento e as tarefas" width="560" height="1146" fetchpriority="high"><div class="kpi-voa" data-k="0" style="left:8.39%;top:32.55%"><img src="/img/pagina/kpi0.webp?v=4" alt="Orçamento usado: 97%" width="226" height="158"></div><div class="kpi-voa" data-k="1" style="left:51.25%;top:32.55%"><img src="/img/pagina/kpi1.webp?v=4" alt="Já pago: R$ 19.600,00" width="226" height="158"></div><div class="kpi-voa" data-k="2" style="left:8.39%;top:47.38%"><img src="/img/pagina/kpi2.webp?v=4" alt="Tarefas: 15 de 72" width="226" height="128"></div><div class="kpi-voa" data-k="3" style="left:51.25%;top:47.38%"><img src="/img/pagina/kpi3.webp?v=4" alt="Convidados: 6 de 10 confirmados" width="226" height="128"></div></div>
+  <div class="c1-frase" id="frase1"><p><span>Orçamento, convidados, tarefas e fornecedores.</span>Tudo do casamento <em>em um lugar só.</em></p></div>
+</section>
+
+<section class="cena c2" id="cena2">
+  <span class="k">Cerimônia</span>
+  <h2>Cuide de cada detalhe <em>da cerimônia</em></h2>
+  <p class="sub">Do cortejo à lua de mel: mapa de mesas, votos, playlist, chás, mural, civil e enxoval, tudo na mesma aba.</p>
+  <div class="pilha-area">
+    <div class="pilha"><div class="fone2" id="fone2" aria-hidden="true"><img src="/img/pagina/fone-cerimonia.webp?v=4" alt="" width="560" height="1146" loading="lazy"></div><div class="pilha-in">
+      <div class="camada" data-i="0" data-o="8"><img src="/img/pagina/card-luamel.webp?v=1" alt="Lua de mel no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="1" data-o="7"><img src="/img/pagina/card-enxoval.webp?v=1" alt="Enxoval no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="2" data-o="6"><img src="/img/pagina/card-civil.webp?v=1" alt="Civil no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="3" data-o="5"><img src="/img/pagina/card-moodboard.webp?v=1" alt="Mural no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="4" data-o="4"><img src="/img/pagina/card-eventos.webp?v=1" alt="Chás e eventos no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="5" data-o="3"><img src="/img/pagina/card-playlist.webp?v=1" alt="Playlist no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="6" data-o="2"><img src="/img/pagina/card-votos.webp?v=1" alt="Votos no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="7" data-o="1"><img src="/img/pagina/card-mesas.webp?v=1" alt="Mapa de mesas no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="8" data-o="0"><img src="/img/pagina/card-cortejo.webp?v=1" alt="Cortejo no app" loading="lazy" width="336" height="453"></div>
+    </div></div>
+    <ul class="rotulos">
+      <li data-o="0"><i></i><span><b>Cortejo</b><small>Quem entra e em que ordem</small></span></li>
+      <li data-o="1"><i></i><span><b>Mapa de mesas</b><small>Quem senta em cada mesa</small></span></li>
+      <li data-o="2"><i></i><span><b>Votos</b><small>O que vocês vão dizer no altar</small></span></li>
+      <li data-o="3"><i></i><span><b>Playlist</b><small>As músicas de cada momento</small></span></li>
+      <li data-o="4"><i></i><span><b>Chás e eventos</b><small>Chá de panela, despedidas e outros eventos</small></span></li>
+      <li data-o="5"><i></i><span><b>Mural</b><small>As referências de cada parte do casamento</small></span></li>
+      <li data-o="6"><i></i><span><b>Civil</b><small>O passo a passo do casamento no cartório</small></span></li>
+      <li data-o="7"><i></i><span><b>Enxoval</b><small>O que comprar para cada cômodo da casa nova</small></span></li>
+      <li data-o="8"><i></i><span><b>Lua de mel</b><small>Destino, datas, reservas e o que preparar antes de viajar</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cena c3" id="cena3">
+  <div class="passos-bar" aria-hidden="true"><span class="pb-bola" data-b="0">1</span><span class="pb-linha" data-b="0"><i></i></span><span class="pb-bola" data-b="1">2</span><span class="pb-linha" data-b="1"><i></i></span><span class="pb-bola" data-b="2">3</span><span class="pb-linha" data-b="2"><i></i></span><span class="pb-bola" data-b="3">4</span><span class="pb-linha" data-b="3"><i></i></span></div>
+  <div class="c3-grid">
+    <ul class="passos3">
+      <li data-p="0"><span class="k">Finanças</span><h3>Controle cada gasto</h3><p>O valor de cada custo, o que já foi pago e quanto ainda sobra do orçamento + a organização de cada gasto e fornecedores da festa.</p></li>
+      <li data-p="1"><span class="k">Convidados</span><h3>Controle os convidados</h3><p>Lista de presença, ordem de entrada e organização do mapa das mesas.</p></li>
+      <li data-p="2"><span class="k">Tarefas</span><h3>Não perca nenhum prazo</h3><p>Acompanhe os prazos e organize cada tarefa do seu casamento.</p></li>
+      <li data-p="3"><span class="k">Lojinha</span><h3>Encontre o que falta para o grande dia</h3><p>Vestidos, traje do noivo, acessórios, lembrancinhas e itens para a casa nova, com o link direto da loja.</p></li>
+    </ul>
+    <div class="fone" id="fone3">
+      <img data-p="0" src="/img/pagina/fone-financeiro.webp?v=5" alt="Tela do financeiro" loading="lazy" width="560" height="1146">
+      <img data-p="1" src="/img/pagina/fone-convidados.webp?v=4" alt="Tela da lista de convidados" loading="lazy" width="560" height="1146">
+      <img data-p="2" src="/img/pagina/fone-tarefas.webp?v=2" alt="Tela das tarefas por mês" loading="lazy" width="560" height="1146">
+      <img data-p="3" src="/img/pagina/fone-loja.webp?v=2" alt="Tela da Lojinha do app" loading="lazy" width="560" height="1146">
+      <div class="tela-anim" data-v="0" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-fin.mp4?v=2" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="1" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-conv.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="3" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-loja.mp4?v=2" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <img class="moldura" src="/img/pagina/moldura.webp?v=1" alt="" width="560" height="1146" aria-hidden="true">
     </div>
   </div>
 </section>
 
-
-<section style="padding-top:44px">
+<section class="depos" id="depoimentos">
   <div class="wrap">
-    <h2>Organizar um casamento tem <em>mil detalhes</em>…</h2>
-    <p class="sub">E no meio de tanta emoção, é fácil alguma coisa escapar.</p>
-    <div class="dores">
-      <div class="dor"><b>Prazos que passam</b><p>O fornecedor dos sonhos já estava reservado quando vocês foram atrás.</p></div>
-      <div class="dor"><b>Gastos que fogem do controle</b><p>Pequenas despesas que, somadas, estouram o orçamento no final.</p></div>
-      <div class="dor"><b>Sem saber por onde começar</b><p>Mil abas abertas, listas no papel, no celular e nenhuma completa.</p></div>
-    </div>
-    <div class="criamos">
-      <h3>Por isso criamos o Checklist Completo do Casamento 💜</h3>
-      <p>Tudo o que vocês precisam organizar, na ordem certa, em um só material:</p>
-      <ul class="lista-ok">
-        <li>Sem precisar baixar nenhum app</li>
-        <li>Pronto para imprimir ou usar no celular</li>
-        <li>Do cronograma aos gastos, tudo em um só lugar</li>
-      </ul>
+    <h2>Quem já usou <em>aprovou</em></h2>
+    <div class="depos-lista">
+      <img src="/img/pagina/depo1.webp" alt="Mensagem: Consegui sim, muito obrigada, amei o LoveCheck" width="720" height="409" loading="lazy">
+      <img src="/img/pagina/depo2.webp" alt="Mensagens: Esse aplicativo me ajudou muito, já tenho tudo organizado até o dia" width="720" height="750" loading="lazy">
+      <img src="/img/pagina/depo3.webp" alt="Mensagens: Que aplicativo maravilhoso, parabéns e obrigada pela ajuda" width="720" height="401" loading="lazy">
     </div>
   </div>
 </section>
 
-<section id="recebe" style="padding-top:10px">
+<section class="bonus-app" id="bonus">
   <div class="wrap">
-    <h2>Tudo o que você recebe para <em>organizar o casamento</em></h2>
-    <p class="sub">Quatro partes que cobrem o casamento inteiro, do planejamento ao último pagamento.</p>
-    <div class="blocos">
-      <div class="bloco"><img src="img/bloco-cronograma.webp" alt="Páginas do material: Cronograma de 12 meses" width="800" height="600" loading="lazy"><span class="chip">Mês a mês</span><h3>Cronograma de 12 meses</h3><p>O que fazer em cada mês, dos 12 meses antes até a véspera. É só seguir a ordem e ir marcando cada item.</p></div>
-      <div class="bloco"><img src="img/bloco-festas.webp" alt="Casal se beijando no dia do casamento" width="800" height="600" loading="lazy"><span class="chip">Planejamento Completo</span><h3>Checklist do casamento</h3><p>Preparativos, cerimônia e festa, organizados item por item, sem esquecer nenhum detalhe + lista do casamento civil.</p></div>
-      <div class="bloco"><img src="img/bloco-convidados.webp" alt="Noivos e convidados na saída da cerimônia" width="800" height="600" loading="lazy"><span class="chip">Mais de 100 nomes</span><h3>Lista de convidados e padrinhos</h3><p>Espaço para mais de 100 convidados com confirmação de presença, além de padrinhos, madrinhas, damas e pajens.</p></div>
-      <div class="bloco"><img src="img/bloco-fornecedores.webp" alt="Mesa do bolo e decoração da festa" width="800" height="600" loading="lazy"><span class="chip">Orçamento</span><h3>Fornecedores e total do orçamento</h3><p>Compare orçamentos, guarde o contato de cada fornecedor e acompanhe quanto já gastou e quanto ainda falta pagar.</p></div>
+    <span class="bonus-pill">Bônus exclusivos</span>
+    <h2>Bônus Exclusivos Para Quem Garantir <em id="bonus-dias">nos Dias de Hoje</em></h2>
+    <p class="sub">Além do aplicativo completo, você leva 3 bônus para economizar e deixar cada detalhe mais especial.</p>
+    <div class="bonus-lista">
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus-calendario.webp?v=2" alt="" width="240" height="240" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 1</span><h3>Cronograma de tarefas para o casamento</h3><p>O que fazer a cada mês, personalizado com base nos dias que faltam para o seu casamento.</p></div></div>
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus2-foto.webp?v=3" alt="" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 2</span><h3>Guia do Casamento Econômico</h3><p>Como economizar até 30% sem abrir mão do sonho.</p></div></div>
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus-casa.webp?v=2" alt="" width="240" height="240" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 3</span><h3>Grupo de Promoções para Casa Nova</h3><p>Descontos para montar o enxoval da casa nova.</p></div></div>
     </div>
-  </div>
-</section>
-
-<section class="dep-sec">
-  <div class="wrap">
-    <h2>Quem já usou <em>comenta</em></h2>
-    <p class="sub">Mensagens que recebemos de quem comprou.</p>
-    <div class="deps">
-      <img src="img/dep-1.webp" alt="Mensagem de cliente no WhatsApp" width="900" height="501" loading="lazy" decoding="async">
-      <img src="img/dep-2.webp" alt="Mensagem de cliente no WhatsApp" width="900" height="821" loading="lazy" decoding="async">
-      <img src="img/dep-3.webp" alt="Mensagem de cliente no WhatsApp" width="900" height="518" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
-
-<section class="bonus-sec">
-  <div class="wrap">
-    <h2>Bônus Exclusivos Para Quem Garantir <em id="bonus-dias">o Acesso Hoje</em></h2>
-    <p class="sub">Além do checklist completo, você leva 3 bônus para economizar e deixar cada detalhe mais especial.</p>
-    <div class="bonus">
-      <div class="bn">
-        <img class="foto" src="img/bonus1-casa.webp" alt="Casa nova com jardim" width="364" height="549" loading="lazy" style="object-position:center 45%">
-        <span class="tag">Bônus 1</span>
-        <h3>Checklist da Casa Nova + Lista de Presentes</h3>
-        <p>Tudo para montar a casa de vocês sem esquecer nada: cronograma da mudança, lista de itens cômodo por cômodo, orçamento por cômodo e contas e serviços da casa. E uma lista dos melhores presentes para sugerir aos convidados do chá de casa nova.</p>
-      </div>
-      <div class="bn">
-        <img class="foto" src="img/bonus2-foto.webp?v=3" alt="Noivos sorrindo no dia do casamento" width="800" height="800" loading="lazy">
-        <span class="tag">Bônus 2</span>
-        <h3>Guia do Casamento Econômico</h3>
-        <p>Tudo para gastar menos em cada parte do casamento: data, horário, convidados, local, comida, decoração, fornecedores, convites e lembrancinhas.</p>
-      </div>
-      <div class="bn">
-        <img class="foto" src="img/bonus3-foto.webp?v=2" alt="Caixas para convite de padrinhos" width="554" height="554" loading="lazy">
-        <span class="tag">Bônus 3</span>
-        <h3>Kit Padrinhos: convite e caixinha personalizados + manual dos padrinhos</h3>
-        <p>Monte o convite e a caixinha dos seus padrinhos, em um site simples com 30 modelos prontos. Inclui o manual dos padrinhos, para entregar a eles com tudo o que precisam saber.</p>
-      </div>
-    </div>
-    <p class="nota-bonus">Os bônus estão incluídos apenas no Plano Pro.</p>
   </div>
 </section>
 
 <section id="planos">
   <div class="wrap">
     <h2>Escolha o seu <em>plano</em></h2>
-    <p class="sub">Pagamento único. Você recebe tudo no e-mail logo após a compra.</p>
+    <p class="sub">Você recebe o acesso no e-mail logo após a compra.</p>
     <div class="planos">
-      <div class="plano top">
+      <div class="plano top" id="plano-periodo">
         <span class="selo-top">Mais escolhido</span>
-        <h3>Plano Pro</h3>
-        <p class="desc">O checklist completo + 3 bônus</p>
-        <p class="rec">O que você recebe:</p>
-        <ul>
-          <li>Checklist Completo do Casamento</li>
-          <li>Listas de convidados, padrinhos, damas e pajens</li>
-          <li>Controle de orçamentos e gastos</li>
-          <li>Checklist da Casa Nova + Lista de Presentes <span class="gratis">BÔNUS</span></li>
-          <li>Guia do Casamento Econômico <span class="gratis">BÔNUS</span></li>
-          <li>Kit Padrinhos: convite e caixinha personalizados <span class="gratis">BÔNUS</span></li>
-        </ul>
-        <div class="preco"><small>por apenas</small><b>R$ 27,90</b><span class="parc">Ou 6x de R$5,25</span></div>
-        <a class="btn pulsa" href="#" data-checkout="pro">Quero o Plano Pro</a>
+        <h3 id="per-titulo">Plano Anual</h3>
+        <div class="per-opcoes" role="radiogroup" aria-label="Tempo do plano">
+          <button type="button" data-meses="3" role="radio">3 meses</button>
+          <button type="button" data-meses="6" role="radio">6 meses</button>
+          <button type="button" data-meses="12" role="radio" class="on">12 meses</button>
+        </div>
+        <div class="preco"><small>por apenas</small><b><span class="per-rs">R$</span> <span id="per-mes">9,90</span><span class="per-sufixo">/mês</span></b>
+          <span id="per-total">Total de R$ 118,80 por 12 meses</span><span class="per-eco" id="per-eco">Economia de 67% em relação ao mensal</span></div>
+        <a class="btn pulsa" href="#" data-checkout="periodo" id="per-btn">Quero o Plano Anual</a>
         <div class="selos"><span>Compra segura</span><span>*</span><span>Acesso imediato</span><span>*</span><span>7 dias de garantia</span></div>
       </div>
       <div class="plano">
-        <h3>Plano Básico</h3>
-        <p class="desc">Só o checklist</p>
-        <p class="rec">O que você recebe:</p>
-        <ul>
-          <li>Checklist Completo do Casamento</li>
-          <li>Listas de convidados, padrinhos, damas e pajens</li>
-          <li>Controle de orçamentos e gastos</li>
-          <li class="x">Checklist da Casa Nova + Lista de Presentes</li>
-          <li class="x">Guia do Casamento Econômico</li>
-          <li class="x">Kit Padrinhos</li>
-        </ul>
-        <div class="preco"><small>por apenas</small><b>R$ 14,90</b><span class="parc">Ou 6x de R$2,80</span></div>
-        <a class="btn claro" href="#" data-checkout="basico">Quero o Plano Básico</a>
+        <h3>Plano Mensal</h3>
+        <div class="preco"><small>por apenas</small><b><span class="per-rs">R$</span> 29,90<span class="per-sufixo">/mês</span></b><span>cobrança mensal</span></div>
+        <a class="btn claro" href="#" data-checkout="mensal">Quero o Plano Mensal</a>
       </div>
     </div>
   </div>
@@ -357,68 +503,37 @@ footer p+p{margin-top:6px}
     <div class="garantia">
       <div class="selo"><b>7</b><span>dias de<br>garantia</span></div>
       <h3>Garantia incondicional de 7 dias</h3>
-      <p>Você pode abrir, ler e usar o material sem nenhum risco. Se em 7 dias sentir que não é para você, basta mandar uma mensagem e devolvemos 100% do valor, sem perguntas e sem burocracia.</p>
-      <a class="btn" href="#planos" style="margin-top:20px">Quero meu checklist agora</a>
+      <p>Entre no app, cadastre o seu casamento e use à vontade. Se em 7 dias sentir que não é para você, basta mandar uma mensagem e devolvemos 100% do valor, sem perguntas e sem burocracia.</p>
+      <a class="btn" href="#planos" style="margin-top:20px">Quero meu app agora</a>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="longe">
-      <h3>Meu casamento ainda está longe… posso comprar agora?</h3>
-      <p>Pode, e é o melhor momento. Quanto antes vocês começarem, mais fácil fica:</p>
-      <ol>
-        <li>Vocês reservam local e fornecedores antes das datas mais disputadas.</li>
-        <li>Dá tempo de juntar dinheiro e comparar orçamentos com calma.</li>
-      </ol>
-      <p>E se o casamento estiver perto, sem problema: comecem pelo mês em que vocês estão e usem as listas para não esquecer nada.</p>
-    </div>
-  </div>
-</section>
 
 <section style="padding-top:0">
   <div class="wrap">
     <h2>Dúvidas frequentes</h2>
     <div class="faq">
-      <details><summary>Como eu recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe no e-mail o acesso aos arquivos em PDF. No Pix e no cartão, a liberação é imediata.</p></details>
-      <details><summary>É um produto físico?</summary><p>Não. É um material digital em PDF. Você pode imprimir em casa, em uma gráfica rápida ou usar direto no celular.</p></details>
-      <details><summary>Funciona no celular?</summary><p>Sim. Abre em qualquer celular, tablet ou computador. Com um app de PDF, dá até para marcar os itens na tela.</p></details>
-      <details><summary>Serve para mini wedding ou só casamento no civil?</summary><p>Serve. Vocês usam só as partes que fazem sentido para o casamento de vocês, e o material tem um checklist só para o civil.</p></details>
-      <details><summary>Qual a diferença entre os planos?</summary><p>O Plano Básico tem o checklist completo. O Plano Pro tem o checklist completo e os 3 bônus: Checklist da Casa Nova + Lista de Presentes, Guia do Casamento Econômico e Kit Padrinhos.</p></details>
+      <details><summary>Como eu recebo o acesso?</summary><p>Logo após a confirmação do pagamento, você recebe no e-mail o link do app. É só abrir e criar sua conta com e-mail e senha. No Pix e no cartão, a liberação é imediata.</p></details>
+      <details><summary>Preciso baixar ou instalar alguma coisa?</summary><p>Não. O app abre no navegador do celular, do tablet ou do computador. Se quiser, dá para colocar um atalho na tela do celular, como um aplicativo.</p></details>
+      <details><summary>Meus dados ficam salvos?</summary><p>Sim. Tudo o que você preenche é salvo sozinho na sua conta e aparece em qualquer aparelho em que você entrar. Também dá para baixar um backup quando quiser.</p></details>
+      <details><summary>O noivo pode usar junto?</summary><p>Pode. No perfil, você coloca o e-mail do noivo, da noiva ou da cerimonialista, e a pessoa passa a ver e editar o mesmo planner com a conta dela.</p></details>
+      <details><summary>Serve para mini wedding ou só casamento no civil?</summary><p>Serve. Vocês usam só as partes que fazem sentido para o casamento de vocês, e o app tem uma área só para o civil.</p></details>
+      <details><summary>Qual a diferença entre os planos?</summary><p>Os dois têm o app completo e os bônus. No mensal você paga R$ 29,90 todo mês. No plano por período você paga de uma vez pelo tempo que escolher (3, 6 ou 12 meses) e o mês sai mais barato: R$ 24,90, R$ 19,90 ou R$ 9,90.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir e devolvemos 100% do valor.</p></details>
     </div>
-    <a class="btn" href="#planos" style="margin-top:22px">Quero meu checklist agora</a>
+    <a class="btn" href="#planos" style="margin-top:22px">Quero meu app agora</a>
   </div>
 </section>
 
-<footer><div class="wrap"><p>LoveCheck · Checklist Completo do Casamento · Material digital em PDF</p><p>Este site não faz parte do Facebook nem do Google e não é endossado por eles.</p></div></footer>
+<footer><div class="wrap"><p>LoveCheck · Planner do casamento · App no navegador</p><p>Este site não faz parte do Facebook nem do Google e não é endossado por eles.</p></div></footer>
 
-
-<!-- pop-up -->
-<div class="pop" id="pop" role="dialog" aria-modal="true">
-  <div class="pop-box">
-    <button class="pop-x" data-fechar aria-label="Fechar">✕</button>
-    <span class="tag">Espere!</span>
-    <h3>Leve o Plano Pro por só <mark>R$ 5 a mais</mark></h3>
-    <ul>
-      <li>Checklist Completo do Casamento</li>
-      <li>Bônus 1: Checklist da Casa Nova + Lista de Presentes</li>
-      <li>Bônus 2: Guia do Casamento Econômico</li>
-      <li>Bônus 3: Kit Padrinhos (convite e caixinha personalizados)</li>
-    </ul>
-    <p class="valor">Tudo isso por<b>R$ 19,90</b>pagamento único</p>
-    <a class="btn pulsa" href="#" data-checkout="upgrade">Sim, quero o Plano Pro</a>
-    <button class="nao" data-checkout="basico-final">Não, quero só o checklist por R$ 14,90</button>
-  </div>
-</div>
 <div class="aviso" id="aviso">Link de checkout ainda não configurado.</div>
-
 <script>
 (function(){
   var O = window.OFERTA;
   /* checkout com UTMs */
-  var pop = document.getElementById('pop'), aviso = document.getElementById('aviso');
+  var aviso = document.getElementById('aviso');
   function ir(url, valor){
     if (!url) { aviso.style.display = 'block'; setTimeout(function(){ aviso.style.display = 'none'; }, 2500); return; }
     px('InitiateCheckout', { value: valor, currency: 'BRL' });
@@ -428,14 +543,26 @@ footer p+p{margin-top:6px}
   document.querySelectorAll('[data-checkout]').forEach(function(el){
     el.addEventListener('click', function(e){
       e.preventDefault(); var t = el.getAttribute('data-checkout');
-      if (t === 'pro') ir(O.CHECKOUT_PRO, 27.9);
-      else if (t === 'basico') { pop.classList.add('on'); px('ViewContent', { content_name: 'popup_upgrade' }); }
-      else if (t === 'upgrade') ir(O.CHECKOUT_UPGRADE, 19.9);
-      else if (t === 'basico-final') ir(O.CHECKOUT_BASICO, 14.9);
+      if (t === 'periodo') { var m = per.meses; ir(O['CHECKOUT_' + m + 'M'], +(O.PERIODOS[m] * m).toFixed(2)); }
+      else if (t === 'mensal') ir(O.CHECKOUT_MENSAL, O.PRECO_MENSAL);
     });
   });
-  pop.addEventListener('click', function(e){ if (e.target === pop || e.target.hasAttribute('data-fechar')) pop.classList.remove('on'); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') pop.classList.remove('on'); });
+  /* plano por período: 3, 6 ou 12 meses, sugerido pela data do casamento */
+  var per = { meses: 12 }, NOMES = { 3: 'Plano 3 meses', 6: 'Plano 6 meses', 12: 'Plano Anual' };
+  function rs(v){ return v.toFixed(2).replace('.', ','); }
+  function pintarPer(){
+    var m = per.meses, pm = O.PERIODOS[m], tot = pm * m;
+    document.querySelectorAll('.per-opcoes button').forEach(function(b){ var on = +b.getAttribute('data-meses') === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    document.getElementById('per-titulo').textContent = NOMES[m];
+    document.getElementById('per-mes').textContent = rs(pm);
+    document.getElementById('per-total').textContent = 'Total de R$ ' + rs(tot) + ' por ' + m + ' meses';
+    document.getElementById('per-eco').textContent = 'Economia de ' + Math.round((1 - pm / O.PRECO_MENSAL) * 100) + '% em relação ao mensal';
+    document.getElementById('per-btn').textContent = 'Quero o ' + NOMES[m];
+  }
+  document.querySelectorAll('.per-opcoes button').forEach(function(b){
+    b.addEventListener('click', function(){ per.meses = +b.getAttribute('data-meses'); pintarPer(); });
+  });
+  pintarPer();
 })();
 </script>
 <script>
@@ -451,35 +578,176 @@ footer p+p{margin-top:6px}
   var el=document.getElementById('bonus-dias'); if(el) el.textContent='nos Dias '+t;
 }catch(e){} })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
-/* Vídeo do topo: só baixa depois que a página carregou; começa mudo, ao clicar volta ao início com som */
-(function(){
-  var box=document.getElementById('vsl'), v=document.getElementById('vsl-video'), av=document.getElementById('vsl-aviso');
-  if(!box||!v||!av) return;
-  var SRC='video/vsl.mp4?v=5', ouvindo=false;
-  function tocar(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  function carregar(){ if(!v.getAttribute('src')){ v.src=SRC; v.load(); } }
-  function ouvir(){
-    ouvindo=true; carregar(); v.loop=false; v.muted=false; v.currentTime=0; av.hidden=true; tocar();
-    try{ if(window.fbq) fbq('trackCustom','VSLPlay'); }catch(e){}
+/* Cenas animadas pela rolagem. Sem GSAP ou com "reduzir movimento", a página fica parada e completa. */
+window.addEventListener('DOMContentLoaded', function () {
+  var calma = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p3 = document.querySelectorAll('.passos3 li'), t3 = document.querySelectorAll('#fone3 img[data-p]'), v3 = document.querySelectorAll('#fone3 .tela-anim'), r2 = document.querySelectorAll('.rotulos li');
+  var pbB = document.querySelectorAll('.pb-bola'), pbL = document.querySelectorAll('.pb-linha i');
+  function barra(prog) { var t = prog * 4; pbB.forEach(function (b, k) { b.classList.toggle('on', t >= k); }); pbL.forEach(function (l, k) { l.style.width = Math.max(0, Math.min(1, t - k)) * 100 + '%'; }); }
+  /* vídeo da tela: volta ao começo e toca uma vez; se o navegador não deixar tocar, fica o print parado */
+  function tocar(box) {
+    var v = box.querySelector('video'); if (!v) return;
+    try { v.currentTime = 0; } catch (e) {}
+    box.classList.add('on');
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () { box.classList.remove('on'); });
   }
-  function repetir(){ v.currentTime=0; v.muted=false; av.hidden=true; tocar(); }
-  av.addEventListener('click',function(e){ e.stopPropagation(); ouvir(); });
-  box.addEventListener('click',function(){
-    if(!ouvindo){ ouvir(); return; }
-    if(v.paused) tocar(); else v.pause();
+  function parar(box) { box.classList.remove('on'); var v = box.querySelector('video'); if (v) v.pause(); }
+  var atual = -1;
+  function passo(n, anima) {
+    p3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); }); t3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); });
+    if (!anima || n === atual) return;
+    atual = n;
+    v3.forEach(function (b) { if (+b.dataset.v === n) tocar(b); else parar(b); });
+  }
+  passo(0);
+  if (calma || !window.gsap || !window.ScrollTrigger) { document.body.classList.add('sem-anim'); r2.forEach(function (x) { x.classList.add('on'); }); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  /* o layout (celular ou computador) é decidido pela largura e refeito se a janela mudar */
+  /* rolagem suave (Lenis) ligada ao GSAP: o movimento fica contínuo entre as cenas */
+  if (window.Lenis) {
+    var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { var alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); lenis.scrollTo(alvo, { offset: -70, duration: 1.6 }); });
+    });
+  }
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  gsap.matchMedia().add({ cel: '(max-width: 759px)', pc: '(min-width: 760px)' }, function (ctx) {
+  var cel = ctx.conditions.cel;
+  /* cena 1: os objetos se afastam, o app gira e some, e a frase aparece */
+  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: 'top top', end: cel ? '+=115%' : '+=130%', scrub: 1, pin: true, invalidateOnRefresh: true } });
+  tl1.to('.c1-txt', { y: -50, opacity: 0, filter: 'blur(8px)', ease: 'none', duration: .45 }, 0)
+     .to('#fone1', { rotateX: 16, rotateY: -14, scale: .82, y: -30, ease: 'none', duration: .55 }, 0)
+     .to('#fone1', { opacity: 0, y: -90, scale: .7, filter: 'blur(6px)', ease: 'none', duration: .35 }, .5);
+  /* os 4 cards saem de dentro do celular e ficam flutuando em volta dele */
+  var voa = gsap.utils.toArray('.kpi-voa');
+  gsap.set(voa, { opacity: 0, scale: .55 });
+  voa.forEach(function (c, i) {
+    var lado = i % 2 ? 1 : -1, baixo = i > 1 ? 1 : 0;
+    var esc = cel ? 1.18 : 1.55;
+    /* no celular os cards encostam nas laterais da tela, sem cortar */
+    var xCel = function () {
+      var f = document.getElementById('fone1').getBoundingClientRect(), L = f.left + c.offsetLeft, w = c.offsetWidth, m = 8;
+      return lado < 0 ? m - L + (esc - 1) * w / 2 : innerWidth - m - (L + w) - (esc - 1) * w / 2;
+    };
+    tl1.to(c, { opacity: 1, scale: esc, x: cel ? xCel : 0, xPercent: cel ? 0 : lado * 118 + lado * baixo * 12, yPercent: baixo ? (cel ? 20 : 40) : (cel ? -30 : -50), rotation: lado * (baixo ? 4 : -3), ease: 'power1.out', duration: .3 }, i * .025);
   });
-  v.addEventListener('ended',function(){
-    av.hidden=false; av.querySelector('b').textContent='Assistir de novo';
-    av.querySelector('small').textContent='Clique para rever';
-    av.onclick=function(e){ e.stopPropagation(); repetir(); };
+  tl1.to(voa, { opacity: 0, y: -40, ease: 'none', duration: .2 }, .55);
+  /* os emojis surgem em volta da frase, cada um vindo de um lado */
+  document.querySelectorAll('.c1 .emo').forEach(function (e, i) {
+    var dx = +e.dataset.dx * (cel ? .6 : 1), dy = +e.dataset.dy * (cel ? .6 : 1);
+    tl1.fromTo(e, { opacity: 0, x: dx * 1.6, y: dy * 1.6, scale: .5, rotation: (i % 2 ? 1 : -1) * 20 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, ease: 'power2.out', duration: .35 }, .55 + i * .02);
   });
-  /* início automático e mudo, sem atrapalhar o carregamento; pula se a conexão for lenta ou o modo economia estiver ligado */
-  var c=navigator.connection||{}, lenta=c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'');
-  function iniciar(){ if(lenta||ouvindo) return; carregar(); tocar(); }
-  function agendar(){ (window.requestIdleCallback||function(f){ setTimeout(f,1200); })(iniciar,{timeout:3000}); }
-  if(document.readyState==='complete') agendar(); else window.addEventListener('load',agendar);
-})();
+  tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', ease: 'none', duration: .3 }, .55);
+
+  /* a frase fica parada e nítida por um trecho do scroll, para dar tempo de ler */
+  /* ligação 1 → 2: a frase cresce e se desfaz enquanto o título da cena 2 entra saindo do desfoque */
+  tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: 'blur(12px)', ease: 'none', duration: .25 }, 1.4);
+  tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
+  gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none', stagger: .08,
+    scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: 1 } });
+  gsap.fromTo('.pilha-area', { opacity: 0, y: 70, scale: .85 }, { opacity: 1, y: 0, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: 1 } });
+
+  /* cena 2: o app se abre em camadas, com o nome de cada parte */
+  var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length, COLS = 3;
+  /* inclinação da pilha em valores explícitos (ler a do CSS deixava um giro de lado sobrando) */
+  gsap.set('.pilha-in', { rotationX: 56, rotationY: 0, rotationZ: -34, scale: 1 });
+  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: '+=260%', scrub: 1, pin: true, invalidateOnRefresh: true,
+    onUpdate: function (st) { var k = Math.floor(st.progress * 3.1 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
+  tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
+  cams.forEach(function (c) { var i = +c.dataset.i; tl2.to(c, { z: (i - (NC - 1) / 2) * gap * 2, y: '-50%', ease: 'none', duration: .7 }, .25); });
+  /* final: os títulos e os tópicos ficam claros e os cards se espalham em grade, 3 por linha, ocupando a tela */
+  /* a grade fica entre o subtítulo e os tópicos (no computador, à esquerda dos tópicos) */
+  var gy = function (el) { return gsap.getProperty(el, 'y') || 0; }, gx = function (el) { return gsap.getProperty(el, 'x') || 0; };
+  function desceRot() {
+    if (!cel) return 0;
+    var sec = document.getElementById('cena2').getBoundingClientRect(), r = document.querySelector('.rotulos'), b = r.getBoundingClientRect();
+    return (innerHeight - 14) - (b.bottom - sec.top - gy(r));
+  }
+  function espaco() {
+    var sec = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), pl = pe.getBoundingClientRect();
+    var sub = document.querySelector('#cena2 .sub') || document.querySelector('#cena2 h2'), sb = sub.getBoundingClientRect(), r = document.querySelector('.rotulos'), rb = r.getBoundingClientRect();
+    var ini = sb.bottom - sec.top - gy(sub) + (cel ? 12 : 18);
+    var fim = cel ? (rb.top - sec.top - gy(r)) + desceRot() - 12 : innerHeight - 14;
+    return { h: fim - ini, ini: ini, dy: (ini + fim) / 2 - (pl.top + pl.height / 2 - sec.top - gy(pe)) };
+  }
+  function zona() {
+    var a = document.getElementById('cena2').getBoundingClientRect();
+    if (cel) return { cx: a.left + a.width / 2, larg: Math.min(innerWidth - 16, 1000) };
+    var rl = document.querySelector('.rotulos').getBoundingClientRect().left, L = a.left + 24, R = rl - 28;
+    return { cx: (L + R) / 2, larg: Math.min(R - L, 1000) };
+  }
+  var alturaGrade = 0;
+  function grade(c) {
+    var W = c.offsetWidth, g = cel ? 8 : 12, linhas = Math.ceil(NC / COLS), larg = zona().larg, k = (larg - g * (COLS - 1)) / COLS / W;
+    var bruto = function (l) { return Math.max.apply(null, cams.filter(function (x) { return Math.floor(+x.dataset.o / COLS) === l; }).map(function (x) { return x.offsetHeight; })); };
+    var soma = 0; for (var q = 0; q < linhas; q++) soma += bruto(q);
+    k = Math.min(k, (espaco().h - g * (linhas - 1)) / soma);
+    var cel1 = W * k, pos = +c.dataset.o, col = pos % COLS, lin = Math.floor(pos / COLS), alt = [];
+    for (var l = 0; l < linhas; l++) alt.push(bruto(l) * k);
+    var total = alt.reduce(function (s, v) { return s + v; }, 0) + g * (linhas - 1), topo = -total / 2;
+    for (var m = 0; m < lin; m++) topo += alt[m] + g;
+    alturaGrade = total;
+    return { k: k, x: (col - (COLS - 1) / 2) * (cel1 + g), y: topo + alt[lin] / 2 };
+  }
+  function centro() { var pe = document.querySelector('.pilha'), p = pe.getBoundingClientRect(); return zona().cx - (p.left + p.width / 2 - gx(pe)); }
+  tl2.add(function () { r2.forEach(function (li) { li.classList.add('on'); }); }, .95)
+     /* os textos ficam, só ficam mais claros; no celular os tópicos descem para o pé da tela e abrem espaço para a grade */
+     .to('#cena2 .k, #cena2 h2, #cena2 .sub, .rotulos', { opacity: .5, ease: 'power2.inOut', duration: .5 }, 1.05)
+     .to('.rotulos', { y: desceRot, ease: 'power2.inOut', duration: .6 }, 1.1);
+  tl2.to('.pilha', { scale: 1, x: centro, y: function () { return espaco().dy; }, ease: 'power2.inOut', duration: .6 }, 1.1)
+     .to('.pilha-in', { rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1, ease: 'power2.inOut', duration: .6 }, 1.1);
+  cams.forEach(function (c) {
+    tl2.to(c, { z: 0, scale: function () { return grade(c).k; }, x: function () { return grade(c).x; }, y: function () { return grade(c).y; }, yPercent: -50,
+      boxShadow: '0 14px 28px -16px rgba(40,10,90,.45)', ease: 'power2.inOut', duration: .6 }, 1.1);
+  });
+  tl2.to({}, { duration: .3 });
+  /* depois da grade: o celular surge em volta dos cards e cada card pousa no lugar dele na tela da Cerimônia, como no app.
+     NO_APP = centro (x, y) e largura de cada card no print, em fração do celular, na ordem de data-o */
+  var NO_APP = [[.2179, .2838], [.5, .2838], [.782, .2838], [.2179, .5521], [.5, .5521], [.782, .5521], [.2179, .8203], [.5, .8203], [.782, .8203]], LARG_APP = .2631;
+  function foneW() { return Math.min(300, innerWidth * .66, espaco().h * 560 / 1146); }
+  tl2.fromTo('#fone2', { opacity: 0, scale: .82, xPercent: -50, yPercent: -50 },
+    { opacity: 1, scale: 1, xPercent: -50, yPercent: -50, width: foneW, ease: 'power2.out', duration: .6 }, '>');
+  cams.forEach(function (c) {
+    var a = NO_APP[+c.dataset.o];
+    tl2.to(c, { x: function () { return (a[0] - .5) * foneW(); }, y: function () { return (a[1] - .5) * foneW() * 1146 / 560 - document.querySelector('.pilha-in').offsetTop / 2; },
+      scale: function () { return LARG_APP * foneW() / c.offsetWidth; }, boxShadow: '0 0 0 0 rgba(40,10,90,0)', ease: 'power2.inOut', duration: .6 }, '<');
+  });
+  /* os textos voltam ao normal e os tópicos saem: a parte fica como era, com o celular */
+  tl2.to('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 1, ease: 'power2.out', duration: .5 }, '<');
+  tl2.to('.rotulos', { opacity: 0, ease: 'power2.out', duration: .4 }, '<');
+  /* no computador o celular vai para o centro, onde estavam os tópicos e a grade */
+  if (!cel) tl2.to('.pilha', { x: function () { var a = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), r = pe.getBoundingClientRect(); return a.left + a.width / 2 - (r.left + r.width / 2 - gx(pe)); }, ease: 'power2.inOut', duration: .6 }, '<');
+  /* pousados, os cards dão lugar ao próprio print (sem sobra de borda nem texto duplicado em cima da barra do app) */
+  tl2.to(cams, { opacity: 0, ease: 'none', duration: .15 }, '>');
+  tl2.to({}, { duration: .5 });
+
+  /* cena 3: a tela do celular troca a cada passo */
+  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: '+=190%', pin: true, scrub: true,
+    onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
+    onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
+  barra(0);
+  gsap.fromTo('#fone3', { y: 120, opacity: 0, scale: .55, rotateY: 22 }, { y: 0, opacity: 1, scale: 1, rotateY: 0, ease: 'none',
+    scrollTrigger: { trigger: '#cena3', start: 'top 100%', end: 'top 25%', scrub: 1 } });
+  gsap.fromTo('.passos3', { opacity: 0, x: cel ? 0 : -40, y: cel ? 30 : 0 }, { opacity: 1, x: 0, y: 0, ease: 'none',
+    scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: 1 } });
+  /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
+  gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
+    scrollTrigger: { trigger: '#depoimentos', start: 'top 95%', end: 'top 35%', scrub: 1 } });
+  gsap.utils.toArray('.depos h2, .depos-lista img, .bonus-app .bonus-pill, .bonus-app h2, .bonus-app .sub, .bn-item, #planos h2, #planos .sub, .plano').forEach(function (el, i) {
+    gsap.fromTo(el, { opacity: 0, y: 60, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: 1 } });
+  });
+  passo(0); barra(0);
+  });
+});
 </script>
 </body>
 </html>

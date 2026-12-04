@@ -117,7 +117,7 @@
   /* ---------- acesso: só entra quem comprou (compras vindas do webhook da Zuptos) ---------- */
   var LOJA = 'https://meuchecklove.vercel.app/', tAcesso = null;
   /* renovação quando o plano vence: plano mensal (e a página com todos os planos) */
-  var CHECKOUT_MENSAL = 'https://app.zuptos.com.br/checkout/721ed651c9903949', PLANOS = 'https://meuchecklove.vercel.app/pagina/#planos';
+  var CHECKOUT_MENSAL = 'https://app.zuptos.com.br/checkout/721ed651c9903949', PLANOS = 'https://meuchecklove.vercel.app/#planos';
   async function buscarAcessos() {
     var cache = 'checklove_acesso_' + usuario.id;
     var r = await sb.rpc('meus_acessos');
