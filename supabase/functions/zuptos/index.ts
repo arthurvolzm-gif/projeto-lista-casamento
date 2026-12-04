@@ -14,7 +14,8 @@ const PLANNER = ["458aef8196ec5da7", "50c688ffb3869bba", "a3faf364c198ad36"];
 const PLANOS: Record<string, number> = {
   "721ed651c9903949": 1,   // Mensal (assinatura: cada cobrança aprovada renova por mais 1 mês)
   "53f1e7f37d3718e7": 3,   // Trimestral
-  "ab981fecc2be343c": 6,   // Semestral
+  "0ff144ad423c02a5": 6,   // Semestral (R$ 14,90/mês)
+  "ab981fecc2be343c": 6,   // Semestral (checkout de R$ 19,90/mês)
   "c6cb1452f86309a4": 12,  // Anual (R$ 9,90/mês)
   "a6ef1c2dd9c2b2a6": 12,  // Anual (checkout de R$ 14,90/mês)
   "43e409b9b4e4d4a0": 12,  // Anual (checkout anterior)
