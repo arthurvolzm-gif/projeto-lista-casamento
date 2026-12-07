@@ -1432,3 +1432,8 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
   .abas-baixo a:not(.baixo-logo){justify-content:center;min-height:46px}
   .abas-baixo a:not(.baixo-logo) svg{width:26px;height:26px}
 }
+/* Cerimônia: linha de bônus */
+.cer-card.cer-bonus[data-to="tarefas"]{background-color:#efe9fb;background-position:center 40%}
+.cer-card.cer-bonus[data-to="guia"]{background-position:center 30%}
+.cer-card.cer-bonus[data-to="promocoes"]{background-position:center 45%}
+@media (max-width:600px){.cer-card.cer-bonus[data-to="tarefas"] .cer-txt b{font-size:22px!important}}

@@ -63,6 +63,17 @@
             '<span class="cer-txt"><b>' + e(m.menu || m.titulo) + '</b></span></button>';
         }).join('') + '</div>';
       });
+      /* linha de bônus: mesmas imagens do site (a da casa nova é a foto da casa) */
+      var BONUS = [
+        ['tarefas', 'Cronograma', '/img/bonus-calendario.webp?v=2'],
+        ['guia', 'Guia econômico', '/img/bonus2-foto.webp?v=3'],
+        ['promocoes', 'Casa nova', '/img/cerimonia/casa-nova.webp']
+      ];
+      html += '<h2 class="cer-grupo">Bônus</h2><div class="cer-cards">' + BONUS.map(function (b) {
+        if (!PL.mods[b[0]]) return '';
+        return '<button type="button" class="cer-card tem-foto cer-bonus" data-act="ir" data-to="' + b[0] + '" style="--cer-foto:url(\'' + b[2] + '\')">' +
+          '<span class="cer-txt"><b>' + e(b[1]) + '</b></span></button>';
+      }).join('') + '</div>';
       return html;
     }
   });
