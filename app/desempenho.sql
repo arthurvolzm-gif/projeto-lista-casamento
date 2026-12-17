@@ -49,7 +49,7 @@ create or replace function public.meus_acessos() returns setof text
 language sql stable security definer set search_path = public as $$
   with eu as (select public.email_norm(auth.jwt() ->> 'email') as em),
   minhas as (
-    select c.produto, c.expira_em + case when c.plano_meses = 1 then interval '3 days' else interval '0' end as fim
+    select c.produto, c.plano_meses as meses, c.expira_em + case when c.plano_meses = 1 then interval '3 days' else interval '0' end as fim
     from public.compras c, eu
     where c.status = 'aprovado' and (
       public.email_norm(c.email) = eu.em
@@ -63,6 +63,11 @@ language sql stable security definer set search_path = public as $$
   union all
   select 'planner_expirou:' || to_char(max(fim) at time zone 'America/Sao_Paulo', 'YYYY-MM-DD')
   from minhas where produto = 'planner' and fim <= now()
+  having count(*) > 0
+  union all
+  -- validade do plano em uso, para a lateral do app: 'planner_ate:AAAA-MM-DD:meses'
+  select 'planner_ate:' || to_char(max(fim) at time zone 'America/Sao_Paulo', 'YYYY-MM-DD') || ':' || coalesce(max(meses), 0)
+  from minhas where produto = 'planner' and fim > now()
   having count(*) > 0;
 $$;
 revoke all on function public.meus_acessos() from public, anon;

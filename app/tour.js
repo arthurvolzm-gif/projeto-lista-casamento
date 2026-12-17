@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var PL = window.PL, e = PL.esc;
-  function celular() { return window.innerWidth <= 900; }
+  function celular() { return window.innerWidth <= 767; }
   function visivel(el) { if (!el) return null; var r = el.getBoundingClientRect(); return r.width && r.height ? el : null; }
   function porTexto(sel, txt) { var l = document.querySelectorAll(sel); for (var i = 0; i < l.length; i++) if (l[i].textContent.trim().indexOf(txt) === 0) return visivel(l[i]); return null; }
   function area(nome) { return celular() ? porTexto('#baixo a', nome) : visivel(document.querySelector('#menu a[data-area="' + nome + '"]')); }
@@ -16,7 +16,7 @@
     { titulo: 'Cerimônia', txt: 'Tudo da cerimônia em cartões: convidados, padrinhos e convites; cortejo, mapa de mesas e votos; playlist, chás e mural; e, em Vida a dois, o civil, o enxoval e a lua de mel.', alvo: function () { return area('Cerimônia'); } },
     { titulo: 'Lojinha', txt: function () { return (celular() ? 'Na sacola do meio' : 'Aqui') + ' ficam produtos para o casamento e a casa nova. Busque pelo nome, guarde no carrinho e toque em Comprar para ir à loja.'; }, alvo: function () { return visivel(document.querySelector(celular() ? '#baixo .baixo-logo' : '#menu a[data-to="loja"]')); } },
     { titulo: 'Avisos', txt: 'O sininho avisa quando uma tarefa ou um pagamento está perto do prazo.', alvo: function () { return visivel(document.querySelector(celular() ? '.sino-topo' : '.sino-lado')); } },
-    { titulo: 'Bônus', txt: 'Seus bônus ficam aqui: o guia do casamento econômico, o grupo de promoções no WhatsApp e os produtos extras.', alvo: function () { return visivel(document.querySelector(celular() ? '#topo-bonus' : '#rodape a[data-to="bonus"]')); } },
+    { titulo: 'Bônus', txt: 'Seus bônus ficam aqui: o guia do casamento econômico, o grupo de promoções no WhatsApp e os produtos extras.', alvo: function () { return visivel(document.querySelector(celular() ? '#topo-bonus' : '#menu a[data-to="bonus"]')); } },
     { titulo: 'Perfil', txt: 'Aqui vocês colocam a foto do casal, mudam os dados do casamento, a moeda e o tema de cores do app. Pronto, agora é com vocês!', alvo: function () { return visivel(document.querySelector(celular() ? '#baixo a[data-to="perfil"]' : '#menu a[data-to="perfil"]')); } }
   ];
   var PASSOS = TODOS;

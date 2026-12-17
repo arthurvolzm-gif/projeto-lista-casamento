@@ -208,14 +208,29 @@
     menuGrupo = menuGrupo === d.g ? null : d.g;
     var id = PL.rota(); pintarMenu(id, PL.areaDe(id));
   };
+  /* menu lateral (computador e tablet): seções com títulos e itens com emoji, como uma lista corrida */
+  var EMOJI = { inicio: '🏠', tarefas: '✅', perfil: '👰', financeiro: '💰', fornecedores: '🤝', cerimonia: '💒',
+    convidados: '👥', padrinhos: '🤵', convites: '💌', cortejo: '💐', mesas: '🍽️', votos: '💍', playlist: '🎵', eventos: '🎉', moodboard: '📸',
+    civil: '📜', enxoval: '🏡', luamel: '✈️', loja: '🛍️', bonus: '🎁' };
+  var menuUltimo = null;
+  function menuLateral(id) {
+    var area = { financeiro: 'Finanças', cerimonia: 'Cerimônia' };
+    function item(mid, nome) {
+      var mm = PL.mods[mid]; if (!mm) return '';
+      return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '"' + (area[mid] ? ' data-area="' + area[mid] + '"' : '') + ' class="' + (mid === id ? 'on' : '') + '"' + (mid === id ? ' aria-current="page"' : '') + '>' +
+        '<span class="menu-emo" aria-hidden="true">' + (EMOJI[mid] || '•') + '</span><span>' + PL.esc(nome || mm.menu || mm.titulo) + '</span></a>';
+    }
+    function secao(titulo, itens) { return '<h4>' + PL.esc(titulo) + '</h4>' + itens.join(''); }
+    var html = secao('Principal', [item('inicio', 'Início'), item('tarefas', 'Tarefas'), item('perfil', 'Meu perfil')]) +
+      secao('Planejamento', [item('financeiro', 'Financeiro'), item('fornecedores', 'Fornecedores'), item('cerimonia', 'Cerimônia')]);
+    (PL.GRUPOS_CER || []).forEach(function (g) { html += secao(g.nome, g.mods.map(function (mid) { return item(mid); })); });
+    return html + secao('Extras', [item('loja', 'Lojinha'), item('bonus', 'Bônus')]);
+  }
   function pintarMenu(id, area) {
     if (area !== menuArea) { menuArea = area; menuAberto = area ? area.nome : null; }
-    menu.innerHTML = PL.AREAS.filter(function (a) { return a.mods[0] !== 'bonus'; }).map(function (a) {
-      var on = a === area, aberto = menuAberto === a.nome;
-      return '<a href="#' + a.mods[0] + '" data-act="area" data-area="' + PL.esc(a.nome) + '" aria-expanded="' + aberto + '" class="' + (on ? 'on' : '') + (aberto ? ' aberto' : '') + '">' + PL.ic(a.icone) + PL.esc(a.nome) + '<span class="menu-seta">' + PL.ic('baixo') + '</span></a>' +
-        (aberto ? '<div class="sub">' + (a.mods[0] === 'cerimonia' && PL.GRUPOS_CER ? subCerimonia(id) : a.mods.map(function (mid) { var mm = PL.mods[mid]; return '<a href="#' + mid + '" data-act="ir" data-to="' + mid + '" class="' + (mid === id ? 'on' : '') + '">' + PL.esc(mm.menu || mm.titulo) + '</a>'; }).join('')) + '</div>' : '');
-    }).join('') + '<a href="#loja" data-act="ir" data-to="loja" class="' + (id === 'loja' ? 'on' : '') + '">' + PL.ic('sacola') + 'Lojinha</a>' +
-      '<a href="#perfil" data-act="ir" data-to="perfil" class="' + (id === 'perfil' ? 'on' : '') + '">' + PL.ic('user') + 'Perfil</a>';
+    menu.innerHTML = menuLateral(id);
+    /* mantém o item aberto visível dentro da lista que rola */
+    if (id !== menuUltimo) { menuUltimo = id; var on = menu.querySelector('a.on'); if (on) { var mt = menu.getBoundingClientRect(), ot = on.getBoundingClientRect(); if (ot.top < mt.top || ot.bottom > mt.bottom) menu.scrollTop += ot.top - mt.top - mt.height / 2 + ot.height / 2; } }
     /* no celular: Bônus fica no ícone do topo e Perfil entra no lugar dele na barra de baixo */
     baixo.innerHTML = PL.AREAS.filter(function (a) { return a.mods[0] !== 'bonus'; }).map(function (a, i) {
       /* círculo branco com a logo no meio do rodapé (leva para o Início) */
@@ -242,6 +257,27 @@
       ajustarFaltam();
     }
     miniCasal.innerHTML = '<b>' + PL.esc(PL.casal()) + '</b><span>' + PL.esc(p.data ? (d > 1 ? PL.t('Faltam {n} dias', { n: d }) : d === 1 ? PL.t('Falta 1 dia') : d === 0 ? PL.t('É hoje!') : PL.dataBR(p.data)) : PL.t('Defina a data no perfil')) + '</span>';
+    pintarLadoPe();
+  }
+  /* pé da lateral: casal, data do casamento, validade do acesso, moeda, cor e sair */
+  function pintarLadoPe() {
+    var pe = document.getElementById('lado-pe'); if (!pe) return;
+    var p = PL.s.perfil, v = PL.validade, val = '';
+    if (v && v.ate) {
+      var fim = new Date(v.ate + 'T23:59:59'), resta = Math.max(0, Math.ceil((fim - new Date()) / 86400000));
+      var total = v.meses ? v.meses * 30.4 : 0, pct = total ? Math.max(4, Math.min(100, Math.round(resta / total * 100))) : 100;
+      val = '<div class="lado-val"><i style="width:' + pct + '%"></i></div><small class="lado-val-tx">' + (resta === 1 ? 'Acesso válido por 1 dia' : 'Acesso válido por ' + resta + ' dias') + '</small>';
+    } else if (PL.acessos && PL.acessos.livre) val = '<small class="lado-val-tx">Acesso liberado</small>';
+    var moedas = PL.MOEDAS || [['BRL', 'Real (R$)']], m = PL.moeda();
+    var band = (PL.BANDEIRAS || {})[m] || '💱';
+    var tema = ((window.PL_DADOS && PL_DADOS.temas) || []).filter(function (x) { return x.id === (p.tema || 'roxo'); })[0];
+    var html = '<div class="lado-casal"><b><span aria-hidden="true">💍</span>' + PL.esc(PL.casal()) + '</b>' + (p.data ? '<span>' + PL.esc(PL.dataLonga(p.data)) + '</span>' : '<span>Defina a data no perfil</span>') + val + '</div>' +
+      '<div class="lado-ctrl lado-moeda"><span aria-hidden="true">' + band + '</span><select' + U.attrs('perfil', '', 'moeda') + ' aria-label="Moeda">' +
+        '<option value=""' + (!p.moeda ? ' selected' : '') + '>Moeda automática</option>' +
+        moedas.map(function (x) { return '<option value="' + x[0] + '"' + (p.moeda === x[0] ? ' selected' : '') + '>' + PL.esc(x[1]) + '</option>'; }).join('') + '</select></div>' +
+      '<button type="button" class="lado-ctrl" data-act="trocarTema"><span class="lado-cor" aria-hidden="true" style="background:' + (tema ? tema.cor : 'var(--acc)') + '"></span>' + PL.esc(tema ? tema.nome : 'Cor do planner') + '</button>' +
+      (PL.conta ? '<button type="button" class="lado-sair" data-act="sair" title="' + PL.esc(PL.conta.email || '') + '">Sair</button>' : '');
+    if (pe.getAttribute('data-h') !== html) { pe.setAttribute('data-h', html); pe.innerHTML = html; }
   }
   /* diminui a letra até cada linha da frase caber */
   function ajustarFaltam() {
@@ -517,9 +553,9 @@
     document.body.innerHTML =
       '<div class="topo-movel"><a class="topo-logo" href="#inicio" data-act="ir" data-to="inicio" aria-label="Início"><img src="/app/icones/logo-coracao.png" alt=""></a><a class="marca topo-centro" href="#inicio" data-act="ir" data-to="inicio" id="topo-centro"><b>Love<i>Check</i></b></a>' +
       '<a class="ic" id="topo-bonus" href="#bonus" data-act="ir" data-to="bonus" aria-label="Bônus">' + PL.ic('presente') + '</a></div>' +
-      '<div class="app"><aside class="lado" aria-label="Menu"><a class="marca" href="#inicio" data-act="ir" data-to="inicio"><div><b>Love<i>Check</i></b></div></a>' +
-      '<div class="mini-casal" id="mini"></div><nav class="menu" id="menu"></nav>' +
-      '<div class="lado-rodape" id="rodape"><a href="#bonus" data-act="ir" data-to="bonus">' + PL.ic('presente') + 'Bônus</a>' + (PL.rodapeLado || '') + '</div></aside>' +
+      '<div class="app"><aside class="lado" aria-label="Menu"><a class="marca" href="#inicio" data-act="ir" data-to="inicio"><div><b>Love<i>Check</i></b><small>Planner de casamento</small></div></a>' +
+      '<div class="mini-casal" id="mini" hidden></div><nav class="menu" id="menu"></nav>' +
+      '<div class="lado-rodape" id="rodape"><div class="lado-pe" id="lado-pe"></div></div></aside>' +
       '<main class="principal"><div class="conteudo" id="main"></div></main></div><nav class="abas-baixo" id="baixo" aria-label="Áreas"></nav><div class="veu" data-act="fechar"></div><div class="toast" id="toast" hidden role="status"></div>';
     main = document.getElementById('main'); menu = document.getElementById('menu'); miniCasal = document.getElementById('mini');
     baixo = document.getElementById('baixo'); rodape = document.getElementById('rodape');

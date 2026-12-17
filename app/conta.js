@@ -215,6 +215,9 @@
       return;
     }
     clearTimeout(tAcesso);
+    /* validade do plano (vem como planner_ate:AAAA-MM-DD:meses quando o app/acessos.sql novo estiver rodado) */
+    var ate = acesso.lista.filter(function (x) { return x.indexOf('planner_ate:') === 0; })[0];
+    PL.validade = ate ? { ate: ate.split(':')[1], meses: +ate.split(':')[2] || 0 } : null;
     PL.acessos = { livre: !!acesso.livre, convite: acesso.lista.indexOf('convite') >= 0, album: acesso.lista.indexOf('album') >= 0 };
     try {
       var linha = await escolherLinha();

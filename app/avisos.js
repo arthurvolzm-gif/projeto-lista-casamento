@@ -101,7 +101,7 @@
     painel.style.width = larg + 'px';
     painel.style.top = (r.bottom + 8) + 'px';
     painel.style.left = Math.max(8, Math.min(r.right - larg, window.innerWidth - larg - 8)) + 'px';
-    if (r.left < 300 && window.innerWidth > 900) painel.style.left = Math.max(8, r.left) + 'px';
+    if (r.left < 300 && window.innerWidth > 767) painel.style.left = Math.max(8, r.left) + 'px';
   }
   function abrir(b) {
     fechar();

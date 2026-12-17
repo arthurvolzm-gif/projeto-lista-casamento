@@ -107,6 +107,7 @@
   var BANDEIRAS = { BRL: '🇧🇷', USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', CAD: '🇨🇦', AUD: '🇦🇺', MXN: '🇲🇽', ARS: '🇦🇷', CLP: '🇨🇱', CHF: '🇨🇭' };
   var MOEDAS = [['BRL', 'Real (R$)'], ['USD', 'Dólar americano (US$)'], ['EUR', 'Euro (€)'], ['GBP', 'Libra esterlina (£)'], ['JPY', 'Iene (¥)'], ['CAD', 'Dólar canadense (CA$)'], ['AUD', 'Dólar australiano (A$)'], ['MXN', 'Peso mexicano (MX$)'], ['ARS', 'Peso argentino (ARS)'], ['CLP', 'Peso chileno (CLP)'], ['CHF', 'Franco suíço (CHF)']];
 
+  PL.MOEDAS = MOEDAS; PL.BANDEIRAS = BANDEIRAS;
   function compartilhar() {
     var c = PL.conta;
     if (!c.dono) return '<h2 class="pf-titulo">Planner compartilhado</h2><section class="card pf-bloco"><p>' + PL.t('Você está editando o planner de <b>{email}</b>. O que você muda aparece para os dois.', { email: e(c.donoEmail || PL.t('outra conta')) }) + '</p></section>';
