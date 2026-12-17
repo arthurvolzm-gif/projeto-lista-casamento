@@ -337,12 +337,12 @@ header{position:sticky;top:0;z-index:40}
   .rotulos{max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
   .rotulos b{font-size:13px}.rotulos small{display:none}
   .rotulos li i{margin-top:4px}
-  .c3-grid{flex-direction:column;gap:30px}
-  .passos3{gap:0;position:relative;min-height:168px;width:100%;max-width:360px;text-align:center}
+  .c3-grid{flex-direction:column;gap:16px}
+  .passos3{gap:0;position:relative;min-height:150px;width:100%;max-width:360px;text-align:center}
   .passos3 li{position:absolute;inset:0;transform:translateY(8px)}
   .passos3 li.on{transform:none}
   .passos3 li:not(.on){opacity:0}
-  .c3 .fone{width:max(150px,min(290px,66vw,calc((100svh - 400px) * .49)))}
+  .c3 .fone{width:max(136px,min(310px,74vw,calc((100svh - 278px) * .48)))}
 }
 /* celular realista: a moldura já vem na imagem */
 .fone{aspect-ratio:560/1146;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none;filter:drop-shadow(0 34px 34px rgba(40,10,90,.32)) drop-shadow(0 6px 10px rgba(40,10,90,.12))}
@@ -393,7 +393,7 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 .pb-bola.on{background:var(--roxo);border-color:var(--roxo);color:#fff;transform:scale(1.08);box-shadow:0 6px 14px -6px rgba(122,63,214,.8)}
 .pb-linha{flex:1;height:4px;margin:0 6px;border-radius:99px;background:var(--roxo-borda);overflow:hidden}
 .pb-linha i{display:block;height:100%;width:0;background:var(--roxo);border-radius:99px}
-@media (max-width:760px){.c3{gap:10px;justify-content:flex-start;padding-top:76px}.passos-bar{max-width:330px}.pb-bola{width:26px;height:26px;font-size:12px}}
+@media (max-width:760px){.c3{gap:8px;justify-content:flex-start;padding-top:66px}.passos-bar{max-width:330px}.pb-bola{width:26px;height:26px;font-size:12px}}
 .sem-anim .passos-bar{display:none}
 /* barra fixa de compra no celular: aparece depois da abertura e some perto dos planos */
 .barra-plano{display:none}
@@ -950,10 +950,19 @@ window.addEventListener('DOMContentLoaded', function () {
   tl2.to(cams, { opacity: 0, ease: 'none', duration: .15 }, '>');
   tl2.to({}, { duration: .25 });
   /* rolando mais um pouco: o celular vai para a esquerda e o botão Ver todas as telas aparece do lado direito */
-  function desvio() { return cel ? innerWidth * .2 : Math.min(190, innerWidth * .15); }
+  /* no celular o celular ocupa a metade esquerda e o texto a metade direita, medidos na hora (cada aparelho tem uma largura) */
+  var lado = null;
+  function medirLado() {
+    var f = document.getElementById('fone2').getBoundingClientRect(), pe = document.querySelector('.pilha'), s0 = +gsap.getProperty(pe, 'scale') || 1;
+    if (!cel) { lado = { shift: Math.min(190, innerWidth * .15), scale: s0, left: null }; return lado; }
+    var m = 12, w2 = Math.min(f.width * 1.08, innerWidth * .5 - m - 6), k = w2 / f.width;
+    lado = { shift: (f.left + f.width / 2) - (m + w2 / 2), scale: s0 * k, left: m + w2 + 14 };
+    return lado;
+  }
   function meioFone() { var f = document.getElementById('fone2').getBoundingClientRect(), c = document.getElementById('cena2').getBoundingClientRect(), b = document.getElementById('c2-ver'); return f.top + f.height / 2 - c.top - b.offsetHeight / 2; }
-  tl2.to('.pilha', { x: function () { return '-=' + desvio(); }, scale: cel ? 1.08 : 1, ease: 'power2.inOut', duration: .6 }, '>');
-  tl2.fromTo('#c2-ver', { autoAlpha: 0, x: 40, top: meioFone }, { autoAlpha: 1, x: 0, top: meioFone, ease: 'power2.out', duration: .45 }, '<+.2');
+  tl2.to('.pilha', { x: function () { return '-=' + medirLado().shift; }, scale: function () { return (lado || medirLado()).scale; }, ease: 'power2.inOut', duration: .6 }, '>');
+  tl2.fromTo('#c2-ver', { autoAlpha: 0, x: 40, top: meioFone, left: function () { var l = lado || medirLado(); return l.left == null ? '' : l.left; }, width: function () { var l = lado || medirLado(); return l.left == null ? '' : innerWidth - l.left - 12; } },
+    { autoAlpha: 1, x: 0, top: meioFone, ease: 'power2.out', duration: .45 }, '<+.2');
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
