@@ -392,6 +392,11 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 }
 /* depoimentos */
 .depos{background:#f8f7fc;padding:26px 0 6px}
+/* mais respiro entre bônus, depoimentos e planos */
+.bonus-app{padding:64px 0 56px!important;border-bottom:1px solid #ece7f6}
+.depos{padding:60px 0 64px!important;background:#fff!important;border-bottom:1px solid #ece7f6}
+#planos{padding-top:64px!important}
+@media (max-width:760px){.bonus-app{padding:52px 0 44px!important}.depos{padding:48px 0 52px!important}#planos{padding-top:52px!important}}
 .depos-lista{display:flex;flex-direction:column;gap:12px;max-width:440px;margin:18px auto 0}
 .depos-lista img{width:100%;border-radius:18px;box-shadow:0 14px 30px -20px rgba(40,20,80,.45);border:1px solid var(--linha)}
 @media (max-width:760px){.pilha-area{margin-top:3vh;gap:6px}.pilha{width:min(250px,60vw);height:min(330px,46vh)}.pilha-in{top:4%}.rotulos{margin-top:4px}}
@@ -814,10 +819,7 @@ window.addEventListener('DOMContentLoaded', function () {
   /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
     scrollTrigger: { trigger: '#bonus', start: 'top 95%', end: 'top 35%', scrub: SC } });
-  gsap.utils.toArray('.depos h2, .depos-lista img, .bonus-app .bonus-pill, .bonus-app h2, .bonus-app .sub, .bn-item, #planos h2, #planos .sub, .plano').forEach(function (el, i) {
-    gsap.fromTo(el, { opacity: 0, y: 60, filter: BL('blur(6px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: SC } });
-  });
+  /* bônus, depoimentos e planos ficam parados (sem o efeito de borrado ao entrar na tela) */
   passo(0); barra(0);
   });
 });
