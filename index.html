@@ -210,6 +210,17 @@ header a.mini{white-space:nowrap;font-size:13px;font-weight:600;color:var(--tint
 .faq summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--roxo)}
 .faq details[open] summary::after{content:'−'}
 .faq p{padding:0 18px 16px;font-size:14.5px;color:var(--suave)}
+/* chamada final, depois das perguntas */
+.final{background:radial-gradient(90% 120% at 50% 0%,#3b2366 0%,#22143d 70%);color:#fff;text-align:center;padding:76px 0 70px}
+.final-pre{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#d8c4fb}
+.final h2{color:#fff;font-size:clamp(28px,5.4vw,46px);line-height:1.15;margin-top:14px;font-weight:800}
+.final h2 em{display:block;font-style:italic;background:linear-gradient(90deg,#c9a4ff,#f0b6e4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.final-sub{font-size:16px;line-height:1.65;color:rgba(255,255,255,.78);max-width:560px;margin:18px auto 0}
+.final-bt{display:inline-block;margin-top:30px;padding:18px 34px;border-radius:999px;background:linear-gradient(135deg,#b48af2,#8a52e2);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 40px -14px rgba(180,138,242,.8)}
+.final-bt:hover{transform:translateY(-2px)}
+.final-seg{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:16px;letter-spacing:.02em}
+.final-noivas{font-size:14px;font-style:italic;color:rgba(255,255,255,.85);margin-top:18px}
+@media (max-width:760px){.final{padding:60px 0 56px}.final-bt{padding:17px 22px;font-size:13px;letter-spacing:.08em;width:100%;max-width:360px}}
 footer{padding:28px 0 46px;text-align:center;font-size:12.5px;color:var(--mudo)}
 footer p+p{margin-top:6px}
 
@@ -608,6 +619,16 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 
 <div class="barra-plano" id="barra-plano" aria-hidden="true"><div><small>Plano anual</small><b>R$ 9,90<span>/mês</span></b></div><a href="#planos" tabindex="-1">Ver planos</a></div>
 
+<section class="final" id="final">
+  <div class="wrap">
+    <p class="final-pre">✦ Você merece esse momento</p>
+    <h2>Seu casamento é único.<em>Seu planejamento também deveria ser.</em></h2>
+    <p class="final-sub">Junte-se a centenas de noivas que já estão planejando o casamento dos sonhos com leveza, organização e amor.</p>
+    <a class="final-bt" href="#planos">✦ Garantir agora por R$ 9,90/mês</a>
+    <p class="final-seg"><span aria-hidden="true">🔒</span> Pagamento seguro via Zuptos · 7 dias de garantia · Acesso imediato</p>
+    <p class="final-noivas">Junte-se às +300 noivas que já planejam com leveza <span aria-hidden="true">❤️</span></p>
+  </div>
+</section>
 <footer><div class="wrap"><p>LoveCheck · Planner do casamento · App no navegador</p><p>Este site não faz parte do Facebook nem do Google e não é endossado por eles.</p></div></footer>
 
 <div class="aviso" id="aviso">Link de checkout ainda não configurado.</div>
