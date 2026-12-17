@@ -473,17 +473,6 @@ section[style*="padding-top:0"]{padding-bottom:34px}
   </div>
 </section>
 
-<section class="depos" id="depoimentos">
-  <div class="wrap">
-    <h2>Quem já usou <em>aprovou</em></h2>
-    <div class="depos-lista">
-      <img src="/img/pagina/depo1.webp" alt="Mensagem: Consegui sim, muito obrigada, amei o LoveCheck" width="720" height="409" loading="lazy">
-      <img src="/img/pagina/depo2.webp" alt="Mensagens: Esse aplicativo me ajudou muito, já tenho tudo organizado até o dia" width="720" height="750" loading="lazy">
-      <img src="/img/pagina/depo3.webp" alt="Mensagens: Que aplicativo maravilhoso, parabéns e obrigada pela ajuda" width="720" height="401" loading="lazy">
-    </div>
-  </div>
-</section>
-
 <section class="bonus-app" id="bonus">
   <div class="wrap">
     <span class="bonus-pill">Bônus exclusivos</span>
@@ -496,6 +485,17 @@ section[style*="padding-top:0"]{padding-bottom:34px}
         <div><span class="bn-n">Bônus 2</span><h3>Guia do Casamento Econômico</h3><p>Como economizar até 30% sem abrir mão do sonho.</p></div></div>
       <div class="bn-item"><div class="bn-img"><img src="/img/bonus-casa.webp?v=2" alt="" width="240" height="240" loading="lazy"></div>
         <div><span class="bn-n">Bônus 3</span><h3>Grupo de Promoções para Casa Nova</h3><p>Descontos para montar o enxoval da casa nova.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="depos" id="depoimentos">
+  <div class="wrap">
+    <h2>Quem já usou <em>aprovou</em></h2>
+    <div class="depos-lista">
+      <img src="/img/pagina/depo1.webp" alt="Mensagem: Consegui sim, muito obrigada, amei o LoveCheck" width="720" height="409" loading="lazy">
+      <img src="/img/pagina/depo2.webp" alt="Mensagens: Esse aplicativo me ajudou muito, já tenho tudo organizado até o dia" width="720" height="750" loading="lazy">
+      <img src="/img/pagina/depo3.webp" alt="Mensagens: Que aplicativo maravilhoso, parabéns e obrigada pela ajuda" width="720" height="401" loading="lazy">
     </div>
   </div>
 </section>
@@ -811,7 +811,7 @@ window.addEventListener('DOMContentLoaded', function () {
     scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: SC } });
   /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
-    scrollTrigger: { trigger: '#depoimentos', start: 'top 95%', end: 'top 35%', scrub: SC } });
+    scrollTrigger: { trigger: '#bonus', start: 'top 95%', end: 'top 35%', scrub: SC } });
   gsap.utils.toArray('.depos h2, .depos-lista img, .bonus-app .bonus-pill, .bonus-app h2, .bonus-app .sub, .bn-item, #planos h2, #planos .sub, .plano').forEach(function (el, i) {
     gsap.fromTo(el, { opacity: 0, y: 60, filter: BL('blur(6px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none',
       scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 70%', scrub: SC } });
