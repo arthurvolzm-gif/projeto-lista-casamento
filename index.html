@@ -187,7 +187,11 @@ header a.mini{white-space:nowrap;font-size:13px;font-weight:600;color:var(--tint
 .btn{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--roxo);color:#fff;font:700 17px 'Poppins',sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -10px rgba(122,63,214,.8)}
 .btn:active{transform:translateY(2px)}
 .btn.claro{background:#fff;color:var(--roxo-esc);border:2px solid var(--roxo-borda);box-shadow:none;font-size:15.5px}
-.pulsa{animation:pulsa 3.6s ease-in-out infinite;will-change:transform}@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
+/* botão principal: um anel de luz que sai do botão (sem mexer no tamanho, que deixava o texto tremido) */
+.pulsa{position:relative;isolation:isolate}
+.pulsa::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:pulsa-anel 2.6s ease-out infinite}
+@keyframes pulsa-anel{0%{box-shadow:0 0 0 0 rgba(154,86,246,.5)}70%{box-shadow:0 0 0 12px rgba(154,86,246,0)}100%{box-shadow:0 0 0 0 rgba(154,86,246,0)}}
+@media (prefers-reduced-motion:reduce){.pulsa::after{animation:none}}
 .selos{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-size:12.5px;color:var(--mudo);font-weight:500}
 
 /* bloco longe */
@@ -429,23 +433,6 @@ section[style*="padding-top:0"]{padding-bottom:34px}
   .cp p{max-width:none;margin-top:4px;font-size:14.5px}
 }
 .sem-anim .cp h3,.sem-anim .cp p{opacity:1;transform:none}
-/* lista completa do que tem no app */
-.tudo{background:#fff;padding:64px 0 60px;border-bottom:1px solid #ece7f6;text-align:center}
-.tudo-wrap{max-width:1040px}
-.tudo-pill{display:inline-block;border:1.5px solid var(--roxo-borda);color:var(--roxo-esc);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:999px;background:#fff}
-.tudo h2{font-size:clamp(26px,4.4vw,38px);margin-top:12px}
-.tudo .sub{color:var(--suave);margin-top:8px}
-.tudo-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:34px;text-align:left}
-.tudo-g{background:#faf8fe;border:1px solid #ece4fa;border-radius:18px;padding:18px 18px 14px}
-.tudo-g h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--tinta)}
-.tudo-g h3 span{font-size:20px}
-.tudo-g ul{list-style:none;margin-top:10px;padding:0}
-.tudo-g li{position:relative;padding:7px 0 7px 28px;border-top:1px dashed #e6def5}
-.tudo-g li:first-child{border-top:0}
-.tudo-g li::before{content:'';position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
-.tudo-g li b{display:block;font-size:14.5px;font-weight:600;color:var(--tinta)}
-.tudo-g li span{display:block;font-size:13px;color:var(--suave);line-height:1.45;margin-top:1px}
-@media (max-width:760px){.tudo{padding:52px 0 48px}.tudo-grade{gap:12px;margin-top:26px}}
 /* lista curta dentro do card do plano anual */
 .plano-inclui{list-style:none;text-align:left;margin:16px 0 4px;padding:14px 0 0;border-top:1px dashed #e3dcf1}
 .plano-inclui li{position:relative;padding:4px 0 4px 26px;font-size:13.5px;color:var(--texto,#3a3550);line-height:1.4}
@@ -588,15 +575,6 @@ body.tl-aberto{overflow:hidden}
       <div class="tela-anim" data-v="3" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-loja.mp4?v=3" muted playsinline preload="auto" aria-hidden="true"></video></div>
       <img class="moldura" src="/img/pagina/moldura.webp?v=1" alt="" width="560" height="1146" aria-hidden="true">
     </div>
-  </div>
-</section>
-
-<section class="tudo" id="tudo">
-  <div class="wrap tudo-wrap">
-    <span class="tudo-pill">Tudo em um app só</span>
-    <h2>Tudo o que tem <em>no LoveCheck</em></h2>
-    <p class="sub">Cada parte do casamento organizada no mesmo lugar.</p>
-    <div class="tudo-grade"><div class="tudo-g"><h3><span aria-hidden="true">💰</span>Finanças</h3><ul><li><b>Orçamento</b><span>quanto já foi usado e quanto ainda sobra</span></li><li><b>Gastos</b><span>o que já foi pago e o que falta pagar, com vencimento</span></li><li><b>Fornecedores</b><span>contatos, contratos e valores de cada um</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">✅</span>Planejamento</h3><ul><li><b>Contagem regressiva</b><span>com a foto do casal na tela inicial</span></li><li><b>Tarefas e prazos</b><span>cronograma de 12 meses pela data do casamento</span></li><li><b>Avisos</b><span>o sininho lembra das tarefas e pagamentos perto do prazo</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">👥</span>Convidados</h3><ul><li><b>Lista de convidados</b><span>grupos, contatos e confirmação de presença</span></li><li><b>Padrinhos</b><span>quem são, de que lado e o traje de cada um</span></li><li><b>Convites</b><span>controle de quem já recebeu o convite</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">💒</span>O dia</h3><ul><li><b>Ordem de entrada</b><span>quem entra e em que ordem no cortejo</span></li><li><b>Mapa de mesas</b><span>quem senta em cada mesa</span></li><li><b>Votos</b><span>espaço para os dois escreverem, com ideias</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">🎉</span>Clima da festa</h3><ul><li><b>Playlist</b><span>as músicas de cada momento</span></li><li><b>Chás e eventos</b><span>chá de panela, despedidas e outros</span></li><li><b>Mural</b><span>as referências de vestido, decoração e festa</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">🏡</span>Vida a dois</h3><ul><li><b>Civil</b><span>o passo a passo do casamento no cartório</span></li><li><b>Enxoval</b><span>o que comprar para cada cômodo da casa nova</span></li><li><b>Lua de mel</b><span>destino, datas, reservas e o que levar</span></li></ul></div><div class="tudo-g"><h3><span aria-hidden="true">🛍️</span>Extras</h3><ul><li><b>Lojinha</b><span>vestidos, traje do noivo, acessórios e lembrancinhas com link da loja</span></li><li><b>Planner a dois</b><span>o noivo ou a cerimonialista editam junto, cada um na sua conta</span></li><li><b>Tudo salvo na conta</b><span>no celular, no tablet e no computador</span></li></ul></div></div>
   </div>
 </section>
 
@@ -982,7 +960,7 @@ window.addEventListener('DOMContentLoaded', function () {
     scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: SC } });
   /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
-    scrollTrigger: { trigger: '#tudo', start: 'top 95%', end: 'top 35%', scrub: SC } });
+    scrollTrigger: { trigger: '#bonus', start: 'top 95%', end: 'top 35%', scrub: SC } });
   /* bônus, depoimentos e planos ficam parados (sem o efeito de borrado ao entrar na tela) */
   /* como começar: a linha se enche com a rolagem e cada número acende quando ela chega nele */
   (function () {
