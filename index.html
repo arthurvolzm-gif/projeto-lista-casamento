@@ -390,6 +390,34 @@ section[style*="padding-top:0"]{padding-bottom:34px}
   .barra-plano b span{font-size:13px;font-weight:600;color:var(--suave)}
   .barra-plano a{flex:none;padding:12px 20px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 10px 22px -10px rgba(122,63,214,.9)}
 }
+/* como começar: 4 passos ligados por uma linha que se enche com a rolagem */
+.comeco{background:#f8f7fc;padding:64px 0 60px;border-bottom:1px solid #ece7f6}
+.comeco-wrap{max-width:1040px}
+.comeco h2{font-size:clamp(26px,4.4vw,40px);line-height:1.15}
+.comeco-passos{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:46px;padding:0}
+.comeco-linha{position:absolute;left:12.5%;right:12.5%;top:36px;height:2px;background:#e4dcf3;border-radius:2px}
+.comeco-linha i{position:absolute;inset:0;background:linear-gradient(90deg,var(--roxo),#c48af7);border-radius:2px;transform-origin:left center;transform:scaleX(var(--p,0))}
+.cp{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cp-n{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #e4dcf3;color:#b9a6dc;font:700 22px/1 'Poppins',sans-serif;transition:background .45s,border-color .45s,color .45s,box-shadow .45s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.cp-n::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--roxo);opacity:0;transform:scale(.8)}
+.cp.on .cp-n{background:linear-gradient(135deg,#b07cf5,var(--roxo-esc));border-color:transparent;color:#fff;box-shadow:0 14px 28px -10px rgba(122,63,214,.6);transform:scale(1.06)}
+.cp.on .cp-n::after{animation:cp-onda 1.1s ease-out}
+@keyframes cp-onda{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+.cp h3{font-size:17px;font-weight:700;margin-top:18px;color:var(--tinta);transition:color .4s}
+.cp p{font-size:13.5px;color:var(--suave);line-height:1.55;margin-top:6px;max-width:240px}
+.cp h3,.cp p{opacity:.35;transform:translateY(10px);transition:opacity .5s,transform .5s,color .4s}
+.cp.on h3,.cp.on p{opacity:1;transform:none}
+@media (max-width:760px){
+  .comeco{padding:52px 0 48px}
+  .comeco-passos{grid-template-columns:1fr;gap:34px;margin-top:36px;max-width:400px;margin-left:auto;margin-right:auto;padding:0 4px}
+  .comeco-linha{left:31px;right:auto;top:30px;bottom:40px;width:2px;height:auto}
+  .comeco-linha i{transform-origin:center top;transform:scaleY(var(--p,0))}
+  .cp{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;text-align:left;align-items:start}
+  .cp-n{grid-row:1 / span 2;width:60px;height:60px;font-size:20px}
+  .cp h3{margin-top:6px;font-size:18px}
+  .cp p{max-width:none;margin-top:4px;font-size:14.5px}
+}
+.sem-anim .cp h3,.sem-anim .cp p{opacity:1;transform:none}
 /* depoimentos */
 .depos{background:#f8f7fc;padding:26px 0 6px}
 /* mais respiro entre bônus, depoimentos e planos */
@@ -504,6 +532,19 @@ section[style*="padding-top:0"]{padding-bottom:34px}
       <img src="/img/pagina/depo2.webp" alt="Mensagens: Esse aplicativo me ajudou muito, já tenho tudo organizado até o dia" width="720" height="750" loading="lazy">
       <img src="/img/pagina/depo3.webp" alt="Mensagens: Que aplicativo maravilhoso, parabéns e obrigada pela ajuda" width="720" height="401" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section class="comeco" id="comeco">
+  <div class="wrap comeco-wrap">
+    <h2>Começa a usar em <em>menos de 5 minutos</em></h2>
+    <ol class="comeco-passos">
+      <li class="comeco-linha" aria-hidden="true"><i></i></li>
+      <li class="cp"><span class="cp-n"><b>1</b></span><h3>Adquira o acesso</h3><p>Pagamento seguro via cartão, Pix ou boleto. Acesso liberado imediatamente.</p></li>
+      <li class="cp"><span class="cp-n"><b>2</b></span><h3>Personalize</h3><p>Escolha seu tema visual favorito e insira as informações do seu casamento.</p></li>
+      <li class="cp"><span class="cp-n"><b>3</b></span><h3>Organize tudo</h3><p>Use as finanças, os convidados, as tarefas, a cerimônia e a Lojinha para organizar cada detalhe do seu grande dia.</p></li>
+      <li class="cp"><span class="cp-n"><b>4</b></span><h3>Curta o processo</h3><p>Com tudo organizado, você tem energia para aproveitar cada momento.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -645,7 +686,7 @@ window.addEventListener('DOMContentLoaded', function () {
     v3.forEach(function (b) { if (+b.dataset.v === n) tocar(b); else parar(b); });
   }
   passo(0);
-  if (calma || !window.gsap || !window.ScrollTrigger) { document.body.classList.add('sem-anim'); r2.forEach(function (x) { x.classList.add('on'); });
+  if (calma || !window.gsap || !window.ScrollTrigger) { document.body.classList.add('sem-anim'); r2.forEach(function (x) { x.classList.add('on'); }); document.querySelectorAll('.cp').forEach(function (x) { x.classList.add('on'); }); var cl = document.querySelector('.comeco-linha'); if (cl) cl.style.setProperty('--p', 1);
     var bt0 = document.getElementById('bt-rolar'); if (bt0) bt0.addEventListener('click', function () { var c2 = document.getElementById('cena2'); if (c2) c2.scrollIntoView({ behavior: 'smooth' }); });
     return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -820,6 +861,16 @@ window.addEventListener('DOMContentLoaded', function () {
   gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
     scrollTrigger: { trigger: '#bonus', start: 'top 95%', end: 'top 35%', scrub: SC } });
   /* bônus, depoimentos e planos ficam parados (sem o efeito de borrado ao entrar na tela) */
+  /* como começar: a linha se enche com a rolagem e cada número acende quando ela chega nele */
+  (function () {
+    var lista = document.querySelector('.comeco-passos'); if (!lista) return;
+    var linha = lista.querySelector('.comeco-linha'), passos = lista.querySelectorAll('.cp');
+    ScrollTrigger.create({ trigger: lista, start: cel ? 'top 75%' : 'top 80%', end: cel ? 'bottom 60%' : 'top 35%', scrub: true,
+      onUpdate: function (st) {
+        var p = st.progress; linha.style.setProperty('--p', p.toFixed(3));
+        passos.forEach(function (li, i) { li.classList.toggle('on', p >= (passos.length > 1 ? i / (passos.length - 1) : 0) - .02); });
+      } });
+  })();
   passo(0); barra(0);
   });
 });
