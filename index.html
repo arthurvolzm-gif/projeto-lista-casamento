@@ -269,8 +269,11 @@ header{position:sticky;top:0;z-index:40}
 .c1-prova p{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--suave)}
 .c1-prova b{color:var(--tinta);font-weight:700}
 .estrelas{color:#f5b301;letter-spacing:2px;font-size:16px;text-shadow:0 1px 0 rgba(160,110,0,.25)}
-.c1-bt{width:min(370px,100%);height:56px;border:0;border-radius:999px;cursor:pointer;font:700 14px/1 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
-  background:linear-gradient(135deg,#b48af2,#8a52e2);box-shadow:0 16px 30px -14px rgba(122,63,214,.75),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
+.c1{--fone1:min(310px,70vw,calc((100svh - 250px) * .5))}
+.c1 #fone1{width:var(--fone1)}
+@media (max-width:760px){.c1{--fone1:min(300px,70vw)}}
+.c1-bt{width:var(--fone1);height:54px;border:0;border-radius:999px;cursor:pointer;font:700 15.5px/1 'Poppins',sans-serif;color:#fff;
+  padding:0 12px;white-space:nowrap;background:var(--roxo);box-shadow:0 12px 26px -12px rgba(122,63,214,.9);transition:transform .2s,box-shadow .2s}
 .c1-bt:hover{transform:translateY(-2px);box-shadow:0 20px 34px -14px rgba(122,63,214,.85)}
 .c1-bt:active{transform:scale(.98)}
 .sem-anim .c1-prova{margin-bottom:10px}
@@ -411,10 +414,9 @@ section[style*="padding-top:0"]{padding-bottom:34px}
   <div class="c1-txt">
     <h1>Organize seu casamento inteiro <em>pelo celular</em></h1>
     <p class="lead">Tarefas com prazo, orçamento, convidados e cerimônia em lugar só.</p>
-    <a class="c1-cta" href="#planos">Quero meu app agora</a>
   </div>
   <div class="fone" id="fone1"><img src="/img/pagina/fone-inicio.webp?v=6" alt="Tela inicial do app com a contagem regressiva, o orçamento e as tarefas" width="560" height="1146" fetchpriority="high"><div class="kpi-voa" data-k="0" style="left:8.39%;top:32.55%"><img src="/img/pagina/kpi0.webp?v=4" alt="Orçamento usado: 97%" width="226" height="158"></div><div class="kpi-voa" data-k="1" style="left:51.25%;top:32.55%"><img src="/img/pagina/kpi1.webp?v=4" alt="Já pago: R$ 19.600,00" width="226" height="158"></div><div class="kpi-voa" data-k="2" style="left:8.39%;top:47.38%"><img src="/img/pagina/kpi2.webp?v=4" alt="Tarefas: 15 de 72" width="226" height="128"></div><div class="kpi-voa" data-k="3" style="left:51.25%;top:47.38%"><img src="/img/pagina/kpi3.webp?v=4" alt="Convidados: 6 de 10 confirmados" width="226" height="128"></div></div>
-  <div class="c1-prova" id="prova1"><p><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>Noivas</b> já planejando com o LoveCheck</span></p><button type="button" class="c1-bt" id="bt-rolar">✦ Quero planejar com leveza</button></div>
+  <div class="c1-prova" id="prova1"><p><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>Noivas</b> já planejando com o LoveCheck</span></p><button type="button" class="c1-bt" id="bt-rolar">Quero começar a planejar</button></div>
   <div class="c1-palco">
     <div class="emo" style="left:8%;top:34%;--pl:17%;--pt:24%" data-dx="-60" data-dy="-30"><img src="/img/emoji/ring.webp" alt="" width="180" height="180" style="--t:6s;--dl:0s"></div><div class="emo" style="left:80%;top:30%;--pl:74%;--pt:22%" data-dx="60" data-dy="-40"><img src="/img/emoji/bouquet.webp" alt="" width="180" height="180" style="--t:7s;--dl:0.6s"></div><div class="emo" style="left:14%;top:70%;--pl:20%;--pt:64%" data-dx="-70" data-dy="40"><img src="/img/emoji/birthday_cake.webp" alt="" width="180" height="180" style="--t:6.5s;--dl:0.3s"></div><div class="emo" style="left:78%;top:66%;--pl:71%;--pt:62%" data-dx="70" data-dy="30"><img src="/img/emoji/love_letter.webp" alt="" width="180" height="180" style="--t:5.5s;--dl:1s"></div><div class="emo m-esconde" style="left:11%;top:50%;--pl:11%;--pt:46%" data-dx="-90" data-dy="0"><img src="/img/emoji/clinking_glasses.webp" alt="" width="180" height="180" style="--t:7.5s;--dl:0.8s"></div><div class="emo m-esconde" style="left:83%;top:47%;--pl:81%;--pt:44%" data-dx="90" data-dy="10"><img src="/img/emoji/money_bag.webp" alt="" width="180" height="180" style="--t:6s;--dl:1.2s"></div><div class="emo" style="left:4%;top:86%;--pl:35%;--pt:78%" data-dx="-50" data-dy="60"><img src="/img/emoji/spiral_calendar.webp" alt="" width="180" height="180" style="--t:6.8s;--dl:0.4s"></div><div class="emo" style="left:88%;top:86%;--pl:57%;--pt:80%" data-dx="50" data-dy="60"><img src="/img/emoji/sparkling_heart.webp" alt="" width="180" height="180" style="--t:5.8s;--dl:0.2s"></div>
     <div class="c1-frase" id="frase1"><p>O planejamento do seu casamento merece ser <em>tão bonito quanto o dia.</em></p></div>
