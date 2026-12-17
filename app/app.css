@@ -1479,3 +1479,25 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .lado-moeda{cursor:default;padding-right:6px}
 .lado-moeda .sel-btn{border:0!important;background:none!important;box-shadow:none!important;padding:0 4px 0 0;height:36px;font-size:13px;font-weight:400;color:var(--texto)}
 .lado-moeda .sel-seta svg{width:15px;height:15px}
+/* celular: playlist e cortejo em duas linhas, para os nomes aparecerem inteiros */
+@media (max-width:767px){
+  #main[data-tela="playlist"] .chk li{display:grid;grid-template-columns:22px minmax(0,1fr);grid-auto-columns:auto;column-gap:2px;align-items:center}
+  #main[data-tela="playlist"] .chk li>b{grid-row:1 / 3}
+  #main[data-tela="playlist"] .chk li>div.txt:nth-of-type(1){grid-column:2;grid-row:1}
+  #main[data-tela="playlist"] .chk li>div.txt:nth-of-type(2){grid-column:2;grid-row:2}
+  #main[data-tela="playlist"] .chk li>div.txt:nth-of-type(1) input{font-weight:600;color:var(--tinta);padding-bottom:0}
+  #main[data-tela="playlist"] .chk li>div.txt:nth-of-type(2) input{color:var(--suave);padding-top:0}
+  #main[data-tela="playlist"] .chk li>a,#main[data-tela="playlist"] .chk li>button{grid-row:1 / 3}
+  #main[data-tela="cortejo"] .tb thead{display:none}
+  #main[data-tela="cortejo"] .tb,#main[data-tela="cortejo"] .tb tbody{display:block;width:100%}
+  #main[data-tela="cortejo"] .tb tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;padding:6px 0;border-bottom:1px dashed var(--linha)}
+  #main[data-tela="cortejo"] .tb td{border:0;padding:0 4px;min-width:0!important;width:auto!important}
+  #main[data-tela="cortejo"] .tb td:nth-child(1){grid-row:1 / 4}
+  #main[data-tela="cortejo"] .tb td:nth-child(2){grid-column:2 / 4;grid-row:1}
+  #main[data-tela="cortejo"] .tb td:nth-child(2) input{font-weight:600;color:var(--tinta)}
+  #main[data-tela="cortejo"] .tb td:nth-child(3){grid-column:2;grid-row:2}
+  #main[data-tela="cortejo"] .tb td:nth-child(4){grid-column:2 / 4;grid-row:3}
+  #main[data-tela="cortejo"] .tb td:nth-child(4) input{font-size:14px!important;padding:2px 6px;color:var(--suave)}
+  #main[data-tela="cortejo"] .tb td:nth-child(4):has(input:placeholder-shown),#main[data-tela="cortejo"] .tb td:nth-child(4):has(input[value=""]){display:none}
+  #main[data-tela="cortejo"] .tb td:nth-child(5){grid-column:3;grid-row:2;white-space:nowrap}
+}

@@ -451,6 +451,52 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 .plano-inclui li{position:relative;padding:4px 0 4px 26px;font-size:13.5px;color:var(--texto,#3a3550);line-height:1.4}
 .plano-inclui li::before{content:'';position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;background:#e9f6ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8048' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
 .plano-inclui li b{font-weight:600;color:var(--tinta)}
+/* botão Ver todas as telas e carrossel com as telas preenchidas */
+.ver-telas-faixa{position:relative;z-index:6;text-align:center;padding:4px 16px 34px}
+.ver-telas{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:11px 20px;border-radius:999px;border:1.5px solid var(--roxo-borda);background:#fff;color:var(--roxo-esc);font:700 14px/1 'Poppins',sans-serif;cursor:pointer;box-shadow:0 10px 24px -16px rgba(122,63,214,.6);position:relative;z-index:5;transition:transform .2s,box-shadow .2s,background .2s}
+.ver-telas svg{width:17px;height:17px;transition:transform .25s}
+.ver-telas:hover{background:var(--roxo-sua);transform:translateY(-1px)}.ver-telas:hover svg{transform:translateX(3px)}
+.tl{position:fixed;inset:0;z-index:200;background:rgba(24,14,44,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s}
+.tl.on{opacity:1}
+.tl[hidden]{display:none}
+.tl-caixa{position:relative;width:min(980px,100%);max-height:100%;overflow:auto;background:#f8f7fc;border-radius:26px;padding:26px 0 20px;text-align:center;transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.tl.on .tl-caixa{transform:none}
+.tl-fechar{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px -6px rgba(0,0,0,.25);z-index:2}
+.tl-pre{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo)}
+.tl h2{font-size:clamp(22px,4vw,30px);margin-top:4px;padding:0 50px}
+.tl-nota{font-size:13px;color:var(--suave);margin:6px auto 0;max-width:460px;padding:0 20px}
+.tl-palco{position:relative;margin-top:16px}
+.tl-trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px calc(50% - 130px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tl-trilho::-webkit-scrollbar{display:none}
+.tl-slide{flex:none;width:260px;scroll-snap-align:center;margin:0;transition:transform .35s,opacity .35s;opacity:.45;transform:scale(.9)}
+.tl-slide.on{opacity:1;transform:none}
+.tl-slide img{width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(40,10,90,.28))}
+.tl-slide figcaption{margin-top:10px}
+.tl-slide figcaption b{display:block;font-size:17px;color:var(--tinta)}
+.tl-slide figcaption span{display:block;font-size:13px;color:var(--suave);margin-top:2px}
+.tl-seta{position:absolute;top:44%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--roxo-esc);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(60,20,120,.45);transition:transform .2s,opacity .2s}
+.tl-seta svg{width:22px;height:22px}
+.tl-seta:hover{transform:translateY(-50%) scale(1.06)}
+.tl-seta.esq{left:calc(50% - 200px)}.tl-seta.dir{right:calc(50% - 200px)}
+.tl-seta:disabled{opacity:.3;cursor:default}
+.tl-pontos{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:12px;padding:0 20px}
+.tl-pontos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#d9cdf0;cursor:pointer;transition:width .25s,background .25s}
+.tl-pontos button.on{width:22px;border-radius:5px;background:var(--roxo)}
+body.tl-aberto{overflow:hidden}
+@media (max-width:760px){
+  .ver-telas-faixa{margin-top:-15vh;margin-top:-15svh;background:none;padding-bottom:20px}
+  .ver-telas{padding:12px 20px;font-size:14px}
+  .tl{padding:0}
+  .tl-caixa{border-radius:0;height:100%;padding-top:20px}
+  .tl-caixa{display:flex;flex-direction:column;justify-content:center}
+  .tl{--sw:min(230px,calc((100svh - 300px) * .49))}
+  .tl-trilho{padding:6px calc(50% - var(--sw) / 2) 6px;gap:12px}
+  .tl-slide{width:var(--sw)}
+  .tl h2{font-size:22px}.tl-nota{font-size:12.5px}
+  .tl-slide figcaption{margin-top:6px}.tl-slide figcaption b{font-size:16px}
+  .tl-seta{width:42px;height:42px;top:42%}
+  .tl-seta.esq{left:8px}.tl-seta.dir{right:8px}
+}
 /* depoimentos */
 .depos{background:#f8f7fc;padding:26px 0 6px}
 /* mais respiro entre bônus, depoimentos e planos */
@@ -519,6 +565,9 @@ section[style*="padding-top:0"]{padding-bottom:34px}
     </ul>
   </div>
 </section>
+<div class="ver-telas-faixa">
+  <button type="button" class="ver-telas" id="ver-telas">Ver todas as telas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
 
 <section class="cena c3" id="cena3">
   <div class="passos-bar" aria-hidden="true"><span class="pb-bola" data-b="0">1</span><span class="pb-linha" data-b="0"><i></i></span><span class="pb-bola" data-b="1">2</span><span class="pb-linha" data-b="1"><i></i></span><span class="pb-bola" data-b="2">3</span><span class="pb-linha" data-b="2"><i></i></span><span class="pb-bola" data-b="3">4</span><span class="pb-linha" data-b="3"><i></i></span></div>
@@ -668,6 +717,20 @@ section[style*="padding-top:0"]{padding-bottom:34px}
     <p class="final-noivas">Junte-se às +300 noivas que já planejam com leveza <span aria-hidden="true">❤️</span></p>
   </div>
 </section>
+<div class="tl" id="telas" role="dialog" aria-modal="true" aria-labelledby="tl-t" hidden>
+  <div class="tl-caixa">
+    <button type="button" class="tl-fechar" aria-label="Fechar">&times;</button>
+    <p class="tl-pre">Cerimônia</p>
+    <h2 id="tl-t">Todas as telas <em>da cerimônia</em></h2>
+    <p class="tl-nota">Exemplo com um casamento fictício, do jeito que fica no app depois de preenchido.</p>
+    <div class="tl-palco">
+      <button type="button" class="tl-seta esq" aria-label="Tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="tl-trilho" id="tl-trilho"><figure class="tl-slide"><img src="/img/pagina/telas/convidados.webp?v=1" alt="Tela de Convidados do app" width="560" height="1146" loading="lazy"><figcaption><b>Convidados</b><span>Lista com confirmação de presença</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/padrinhos.webp?v=1" alt="Tela de Padrinhos do app" width="560" height="1146" loading="lazy"><figcaption><b>Padrinhos</b><span>Padrinhos, madrinhas e daminhas</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/convites.webp?v=1" alt="Tela de Convites do app" width="560" height="1146" loading="lazy"><figcaption><b>Convites</b><span>Quem já recebeu o convite</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/cortejo.webp?v=1" alt="Tela de Cortejo do app" width="560" height="1146" loading="lazy"><figcaption><b>Cortejo</b><span>Quem entra e em que ordem</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/mesas.webp?v=1" alt="Tela de Mapa de mesas do app" width="560" height="1146" loading="lazy"><figcaption><b>Mapa de mesas</b><span>Quem senta em cada mesa</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/votos.webp?v=1" alt="Tela de Votos do app" width="560" height="1146" loading="lazy"><figcaption><b>Votos</b><span>O que vocês vão dizer no altar</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/playlist.webp?v=1" alt="Tela de Playlist do app" width="560" height="1146" loading="lazy"><figcaption><b>Playlist</b><span>As músicas de cada momento</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/eventos.webp?v=1" alt="Tela de Chás e eventos do app" width="560" height="1146" loading="lazy"><figcaption><b>Chás e eventos</b><span>Chá de panela, despedidas e outros eventos</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/moodboard.webp?v=1" alt="Tela de Mural do app" width="560" height="1146" loading="lazy"><figcaption><b>Mural</b><span>As referências de cada parte do casamento</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/civil.webp?v=1" alt="Tela de Civil do app" width="560" height="1146" loading="lazy"><figcaption><b>Civil</b><span>O passo a passo do casamento no cartório</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/enxoval.webp?v=1" alt="Tela de Enxoval do app" width="560" height="1146" loading="lazy"><figcaption><b>Enxoval</b><span>O que comprar para cada cômodo da casa nova</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/luamel.webp?v=1" alt="Tela de Lua de mel do app" width="560" height="1146" loading="lazy"><figcaption><b>Lua de mel</b><span>Destino, datas, reservas e o que preparar</span></figcaption></figure></div>
+      <button type="button" class="tl-seta dir" aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="tl-pontos" id="tl-pontos"><button type="button" aria-label="Convidados" data-i="0"></button><button type="button" aria-label="Padrinhos" data-i="1"></button><button type="button" aria-label="Convites" data-i="2"></button><button type="button" aria-label="Cortejo" data-i="3"></button><button type="button" aria-label="Mapa de mesas" data-i="4"></button><button type="button" aria-label="Votos" data-i="5"></button><button type="button" aria-label="Playlist" data-i="6"></button><button type="button" aria-label="Chás e eventos" data-i="7"></button><button type="button" aria-label="Mural" data-i="8"></button><button type="button" aria-label="Civil" data-i="9"></button><button type="button" aria-label="Enxoval" data-i="10"></button><button type="button" aria-label="Lua de mel" data-i="11"></button></div>
+  </div>
+</div>
 <footer><div class="wrap"><p>LoveCheck · Planner do casamento · App no navegador</p><p>Este site não faz parte do Facebook nem do Google e não é endossado por eles.</p></div></footer>
 
 <div class="aviso" id="aviso">Link de checkout ainda não configurado.</div>
@@ -949,6 +1012,48 @@ window.addEventListener('DOMContentLoaded', function () {
     bar.querySelector('a').tabIndex = on ? 0 : -1;
   }
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+})();
+
+/* Ver todas as telas: abre o carrossel com as telas preenchidas */
+(function () {
+  var bt = document.getElementById('ver-telas'), m = document.getElementById('telas'); if (!bt || !m) return;
+  var tr = document.getElementById('tl-trilho'), sl = tr.querySelectorAll('.tl-slide'), pt = document.querySelectorAll('#tl-pontos button');
+  var esq = m.querySelector('.tl-seta.esq'), dir = m.querySelector('.tl-seta.dir'), atual = 0;
+  function marcar() {
+    var meio = tr.scrollLeft + tr.clientWidth / 2, k = 0, d = 1e9;
+    sl.forEach(function (x, i) { var c = x.offsetLeft + x.offsetWidth / 2, dd = Math.abs(c - meio); if (dd < d) { d = dd; k = i; } });
+    atual = k;
+    sl.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+    pt.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+    esq.disabled = k === 0; dir.disabled = k === sl.length - 1;
+  }
+  function ir(i) { i = Math.max(0, Math.min(sl.length - 1, i)); var x = sl[i]; tr.scrollTo({ left: x.offsetLeft - (tr.clientWidth - x.offsetWidth) / 2, behavior: 'smooth' }); }
+  var t; tr.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(marcar); }, { passive: true });
+  esq.addEventListener('click', function () { ir(atual - 1); });
+  dir.addEventListener('click', function () { ir(atual + 1); });
+  pt.forEach(function (x) { x.addEventListener('click', function () { ir(+x.getAttribute('data-i')); }); });
+  function abrir() {
+    m.hidden = false; document.body.classList.add('tl-aberto'); if (window.lenisSite) window.lenisSite.stop();
+    sl.forEach(function (x) { var im = x.querySelector('img'); im.loading = 'eager'; });
+    tr.style.scrollBehavior = 'auto'; tr.scrollLeft = 0; tr.style.scrollBehavior = '';
+    requestAnimationFrame(function () { m.classList.add('on'); marcar(); m.querySelector('.tl-fechar').focus({ preventScroll: true }); });
+  }
+  function fechar() {
+    m.classList.remove('on'); document.body.classList.remove('tl-aberto'); if (window.lenisSite) window.lenisSite.start();
+    setTimeout(function () { m.hidden = true; }, 250); bt.focus({ preventScroll: true });
+  }
+  bt.addEventListener('click', abrir);
+  m.querySelector('.tl-fechar').addEventListener('click', fechar);
+  m.addEventListener('click', function (e) { if (e.target === m) fechar(); });
+  document.addEventListener('keydown', function (e) {
+    if (m.hidden) return;
+    if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowRight') ir(atual + 1); else if (e.key === 'ArrowLeft') ir(atual - 1);
+  });
+  /* com o mouse, dá para arrastar o carrossel */
+  var arr = null;
+  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; arr = { x: e.clientX, s: tr.scrollLeft }; tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto'; });
+  addEventListener('pointermove', function (e) { if (arr) tr.scrollLeft = arr.s - (e.clientX - arr.x); });
+  addEventListener('pointerup', function () { if (!arr) return; arr = null; tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; ir(atual); });
 })();
 </script>
 </body>
