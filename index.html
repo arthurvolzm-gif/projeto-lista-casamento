@@ -439,7 +439,10 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 .plano-inclui li::before{content:'';position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;background:#e9f6ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8048' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
 .plano-inclui li b{font-weight:600;color:var(--tinta)}
 /* botão Ver todas as telas e carrossel com as telas preenchidas */
-.ver-telas-faixa{position:relative;z-index:6;text-align:center;padding:4px 16px 34px}
+.c2-ver{position:absolute;z-index:6;left:calc(50% + 40px);top:50%;width:min(300px,40vw);text-align:left;opacity:0;visibility:hidden}
+.c2-ver p{font-size:17px;line-height:1.45;color:var(--suave);margin-bottom:14px}
+@media (max-width:760px){.c2-ver{left:calc(50% + 2px);width:calc(50% - 18px)}.c2-ver p{font-size:13.5px;margin-bottom:10px}.c2-ver .ver-telas{padding:10px 14px;font-size:13px;white-space:normal;text-align:left;line-height:1.25}}
+.sem-anim .c2-ver{position:static;opacity:1;visibility:visible;margin:18px auto 0;text-align:center}
 .ver-telas{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:11px 20px;border-radius:999px;border:1.5px solid var(--roxo-borda);background:#fff;color:var(--roxo-esc);font:700 14px/1 'Poppins',sans-serif;cursor:pointer;box-shadow:0 10px 24px -16px rgba(122,63,214,.6);position:relative;z-index:5;transition:transform .2s,box-shadow .2s,background .2s}
 .ver-telas svg{width:17px;height:17px;transition:transform .25s}
 .ver-telas:hover{background:var(--roxo-sua);transform:translateY(-1px)}.ver-telas:hover svg{transform:translateX(3px)}
@@ -471,7 +474,6 @@ section[style*="padding-top:0"]{padding-bottom:34px}
 .tl-pontos button.on{width:22px;border-radius:5px;background:var(--roxo)}
 body.tl-aberto{overflow:hidden}
 @media (max-width:760px){
-  .ver-telas-faixa{margin-top:-15vh;margin-top:-15svh;background:none;padding-bottom:20px}
   .ver-telas{padding:12px 20px;font-size:14px}
   .tl{padding:0}
   .tl-caixa{border-radius:0;height:100%;padding-top:20px}
@@ -551,10 +553,9 @@ body.tl-aberto{overflow:hidden}
       <li data-o="8"><i></i><span><b>Lua de mel</b><small>Destino, datas, reservas e o que preparar antes de viajar</small></span></li>
     </ul>
   </div>
+  <div class="c2-ver" id="c2-ver"><p>Veja cada tela preenchida, como num casamento de verdade.</p>
+  <button type="button" class="ver-telas" id="ver-telas">Ver todas as telas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </section>
-<div class="ver-telas-faixa">
-  <button type="button" class="ver-telas" id="ver-telas">Ver todas as telas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-</div>
 
 <section class="cena c3" id="cena3">
   <div class="passos-bar" aria-hidden="true"><span class="pb-bola" data-b="0">1</span><span class="pb-linha" data-b="0"><i></i></span><span class="pb-bola" data-b="1">2</span><span class="pb-linha" data-b="1"><i></i></span><span class="pb-bola" data-b="2">3</span><span class="pb-linha" data-b="2"><i></i></span><span class="pb-bola" data-b="3">4</span><span class="pb-linha" data-b="3"><i></i></span></div>
@@ -878,7 +879,7 @@ window.addEventListener('DOMContentLoaded', function () {
   var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length, COLS = 3;
   /* inclinação da pilha em valores explícitos (ler a do CSS deixava um giro de lado sobrando) */
   gsap.set('.pilha-in', { rotationX: 56, rotationY: 0, rotationZ: -34, scale: 1 });
-  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=170%' : '+=260%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=210%' : '+=310%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: function (st) { var k = Math.floor(st.progress * 3.1 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
   window.fimCena1 = function () { return tl2.scrollTrigger.start; };
   tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
@@ -947,6 +948,12 @@ window.addEventListener('DOMContentLoaded', function () {
   if (!cel) tl2.to('.pilha', { x: function () { var a = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), r = pe.getBoundingClientRect(); return a.left + a.width / 2 - (r.left + r.width / 2 - gx(pe)); }, ease: 'power2.inOut', duration: .6 }, '<');
   /* pousados, os cards dão lugar ao próprio print (sem sobra de borda nem texto duplicado em cima da barra do app) */
   tl2.to(cams, { opacity: 0, ease: 'none', duration: .15 }, '>');
+  tl2.to({}, { duration: .25 });
+  /* rolando mais um pouco: o celular vai para a esquerda e o botão Ver todas as telas aparece do lado direito */
+  function desvio() { return cel ? innerWidth * .2 : Math.min(190, innerWidth * .15); }
+  function meioFone() { var f = document.getElementById('fone2').getBoundingClientRect(), c = document.getElementById('cena2').getBoundingClientRect(), b = document.getElementById('c2-ver'); return f.top + f.height / 2 - c.top - b.offsetHeight / 2; }
+  tl2.to('.pilha', { x: function () { return '-=' + desvio(); }, scale: cel ? 1.08 : 1, ease: 'power2.inOut', duration: .6 }, '>');
+  tl2.fromTo('#c2-ver', { autoAlpha: 0, x: 40, top: meioFone }, { autoAlpha: 1, x: 0, top: meioFone, ease: 'power2.out', duration: .45 }, '<+.2');
   tl2.to({}, { duration: .5 });
 
   /* cena 3: a tela do celular troca a cada passo */
