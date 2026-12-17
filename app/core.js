@@ -230,7 +230,13 @@
     if (area !== menuArea) { menuArea = area; menuAberto = area ? area.nome : null; }
     menu.innerHTML = menuLateral(id);
     /* mantém o item aberto visível dentro da lista que rola */
-    if (id !== menuUltimo) { menuUltimo = id; var on = menu.querySelector('a.on'); if (on) { var mt = menu.getBoundingClientRect(), ot = on.getBoundingClientRect(); if (ot.top < mt.top || ot.bottom > mt.bottom) menu.scrollTop += ot.top - mt.top - mt.height / 2 + ot.height / 2; } }
+    if (id !== menuUltimo) {
+      menuUltimo = id;
+      requestAnimationFrame(function () {
+        var on = menu.querySelector('a.on'), mt = menu.getBoundingClientRect(); if (!on || !mt.height) { menuUltimo = null; return; }
+        var ot = on.getBoundingClientRect(); if (ot.top < mt.top + 8 || ot.bottom > mt.bottom - 8) menu.scrollTop += ot.top - mt.top - mt.height / 2 + ot.height / 2;
+      });
+    }
     /* no celular: Bônus fica no ícone do topo e Perfil entra no lugar dele na barra de baixo */
     baixo.innerHTML = PL.AREAS.filter(function (a) { return a.mods[0] !== 'bonus'; }).map(function (a, i) {
       /* círculo branco com a logo no meio do rodapé (leva para o Início) */

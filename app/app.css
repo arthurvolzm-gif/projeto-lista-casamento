@@ -1,7 +1,7 @@
 /* Planner LoveCheck: painel com menu lateral, cartões brancos sobre fundo marfim, títulos em serifa itálica */
 :root{
   --acc:#7a45d8;--acc-esc:#5a2fb0;--acc-sua:#f2ebfd;--acc-borda:#ddcdf7;
-  --bg:#f8f5f0;--card:#fff;--tinta:#1f1b2e;--texto:#3a3550;--suave:#6e6984;--mudo:#9c97ad;--linha:#ebe5dc;--lado:#f3eee7;
+  --bg:#fcfaf7;--card:#fff;--tinta:#1f1b2e;--texto:#3a3550;--suave:#6e6984;--mudo:#9c97ad;--linha:#efe9e1;--lado:#f8f4ee;
   --ok:#1d8048;--ok-sua:#e3f4ea;--alerta:#9a6410;--alerta-sua:#fcf1dc;--erro:#b4362a;--erro-sua:#fcebe8;
   --disp:'Playfair Display',Georgia,'Times New Roman',serif;--corpo:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
   --raio:14px;--sombra:0 1px 2px rgba(31,27,46,.05),0 8px 24px -16px rgba(31,27,46,.18);
@@ -1441,7 +1441,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 .lado{background:var(--lado)}
 .lado .menu a:hover,.lado .lado-rodape>a:hover{background:rgba(255,255,255,.7)}
 .card{box-shadow:0 1px 2px rgba(70,50,30,.04),0 10px 26px -18px rgba(70,50,30,.22)}
-@media (max-width:767px){.topo-movel{background:rgba(248,245,240,.95)!important}}
+@media (max-width:767px){.topo-movel{background:rgba(252,250,247,.95)!important}}
 
 /* ===== lateral no estilo lista (computador e tablet) ===== */
 .lado{padding:0;gap:0;width:256px;overflow:hidden;flex-direction:column}
