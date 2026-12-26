@@ -4,7 +4,8 @@
   var PL = window.PL, e = PL.esc;
   var C = window.CONVITE_CONFIG || {};
   var ATIVO = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
-  var sb = ATIVO ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
+  /* sem a trava entre abas do navegador: com várias abas abertas ela podia deixar o login esperando para sempre */
+  var sb = ATIVO ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { lock: function (nome, espera, fn) { return fn(); } } }) : null;
   var TABELA = 'planner', BUCKET = 'planner', ANTIGA = 'checklove_planner_v1';
   var usuario = null, tNuvem = null, iniciado = false, abrindo = false, donoId = null, ultimo = null;
 
@@ -347,9 +348,14 @@
       var recuperando = /type=recovery/.test(location.hash);
       sb.auth.onAuthStateChange(function (evento, sessao) {
         if (evento === 'PASSWORD_RECOVERY') { recuperando = true; tela('nova'); }
-        else if (evento === 'SIGNED_IN' && !iniciado && !recuperando && sessao) abrir(sessao);
+        /* fora do aviso do Supabase: chamar o banco dentro dele trava o login (acontece no Firefox) */
+        else if (evento === 'SIGNED_IN' && !iniciado && !recuperando && sessao) setTimeout(function () { abrir(sessao); }, 0);
       });
-      var s = await sb.auth.getSession();
+      /* se a sessão demorar para responder, não fica em branco: tenta de novo e, se não vier, mostra a entrada */
+      function comPrazo(ms) { return Promise.race([sb.auth.getSession(), new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); }
+      var s = await comPrazo(4000);
+      if (!s) s = await comPrazo(3500);
+      if (!s) { tela('inicio', 'A conexão está lenta. Se você já tinha entrado, entre de novo.'); return; }
       if (recuperando) { tela('nova'); return; }
       if (s.data.session) abrir(s.data.session);
       else {
