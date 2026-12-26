@@ -18,6 +18,28 @@
 <link rel="stylesheet" href="/app/app.css?v=194">
 </head>
 <body>
+<script>
+/* se algo impedir o app de abrir, em vez da tela em branco aparece o motivo e um botão para recarregar */
+(function () {
+  var erros = [];
+  window.addEventListener('error', function (e) {
+    var t = e.target && e.target !== window && (e.target.src || e.target.href);
+    erros.push(t ? 'Não carregou: ' + String(t).split('/').pop() : (e.message || 'erro') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { erros.push('Promessa: ' + ((e.reason && e.reason.message) || e.reason)); });
+  function vazio() { var b = document.body; return b && !b.querySelector('.app, .entrada, main, .ob, .bv'); }
+  setTimeout(function () {
+    if (!vazio()) return;
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#fcfaf7;font:15px/1.5 Poppins,system-ui,sans-serif;color:#3a3550;text-align:center';
+    d.innerHTML = '<div style="max-width:420px"><b style="display:block;font-size:19px;color:#1f1b2e">O app não abriu direito</b><p style="margin-top:8px">Toque em recarregar. Se continuar assim, mande um print desta tela para o suporte.</p>' +
+      '<button type="button" style="margin-top:18px;border:0;border-radius:999px;background:#7a45d8;color:#fff;font:600 15px Poppins,system-ui,sans-serif;padding:13px 26px;cursor:pointer">Recarregar</button>' +
+      '<pre style="margin-top:18px;white-space:pre-wrap;text-align:left;font-size:11.5px;color:#6e6984;background:#f3eee7;border-radius:12px;padding:10px">' + (erros.length ? erros.slice(0, 6).join('\n').replace(/</g, '&lt;') : 'Sem erro registrado.') + '\n' + navigator.userAgent.replace(/</g, '&lt;') + '</pre></div>';
+    d.querySelector('button').onclick = function () { location.reload(); };
+    document.body.appendChild(d);
+  }, 9000);
+})();
+</script>
 <script src="/app/abertura.js?v=3"></script>
 <noscript>O planner precisa do JavaScript ligado no navegador.</noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
