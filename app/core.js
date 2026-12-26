@@ -273,7 +273,8 @@
       var fim = new Date(v.ate + 'T23:59:59'), resta = Math.max(0, Math.ceil((fim - new Date()) / 86400000));
       var total = v.meses ? v.meses * 30.4 : 0, pct = total ? Math.max(4, Math.min(100, Math.round(resta / total * 100))) : 100;
       val = '<div class="lado-val"><i style="width:' + pct + '%"></i></div><small class="lado-val-tx">' + (resta === 1 ? 'Acesso válido por 1 dia' : 'Acesso válido por ' + resta + ' dias') + '</small>';
-    } else if (PL.acessos && PL.acessos.livre) val = '<small class="lado-val-tx">Acesso liberado</small>';
+    } else if (PL.gratis) val = '<small class="lado-val-tx">Versão grátis</small>';
+    else if (PL.acessos && PL.acessos.livre) val = '<small class="lado-val-tx">Acesso liberado</small>';
     var moedas = PL.MOEDAS || [['BRL', 'Real (R$)']], m = PL.moeda();
     var band = (PL.BANDEIRAS || {})[m] || '💱';
     var tema = ((window.PL_DADOS && PL_DADOS.temas) || []).filter(function (x) { return x.id === (p.tema || 'roxo'); })[0];

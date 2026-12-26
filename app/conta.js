@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var PL = window.PL, e = PL.esc;
+  PL.gratis = /(^|\.)app-lovecheck\.vercel\.app$/.test(location.hostname);
   var C = window.CONVITE_CONFIG || {};
   var ATIVO = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   var sb = ATIVO ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
@@ -206,8 +207,14 @@
     PL.usarChave(ANTIGA + '_' + usuario.id);
     document.body.innerHTML = '<main class="entrada"><div class="entrada-card"><p class="nota">Carregando seu planner...</p></div></main>';
     var acesso;
+    /* versão grátis (app-lovecheck.vercel.app): entra sem compra; os produtos extras pagos continuam valendo pela compra */
+    if (PL.gratis) {
+      try { acesso = await buscarAcessos(); } catch (x) { acesso = { lista: [] }; }
+      acesso.livre = true;
+    } else {
     try { acesso = await buscarAcessos(); }
     catch (x) { abrindo = false; usuario = null; telaPendente(email, 'Não deu para confirmar a compra agora. Confira a internet e toque em "Verificar de novo".'); return; }
+    }
     if (!acesso.livre && acesso.lista.indexOf('planner') < 0) {
       abrindo = false; usuario = null;
       var venc = acesso.lista.filter(function (x) { return x.indexOf('planner_expirou:') === 0; })[0];
