@@ -49,6 +49,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "app-lovecheck.vercel.app"
+        }
+      ],
+      "destination": "/2.0",
+      "permanent": false
+    },
+    {
       "source": "/planner",
       "destination": "/",
       "permanent": false
