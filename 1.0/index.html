@@ -89,6 +89,14 @@ section{padding:84px 0}
 /* depoimentos */
 .depos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .depos img{width:100%;border-radius:20px;border:1px solid var(--borda);box-shadow:0 14px 30px -22px rgba(40,20,80,.5)}
+/* card de chamada antes das perguntas */
+.sec-cta{padding:0 0 84px}
+.cta-card{display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(135deg,#f3ecfe,#fbf3ff);border:1px solid var(--borda);border-radius:28px;padding:40px 44px}
+.cta-card h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.15;color:var(--tinta)}
+.cta-card h2 .serif{color:var(--roxo)}
+.cta-card p{color:var(--suave);margin-top:10px;max-width:520px}
+.cta-card .btn{flex:none}
+@media (max-width:820px){.sec-cta{padding-bottom:60px}.cta-card{flex-direction:column;text-align:center;padding:32px 22px}.cta-card .btn{width:100%}}
 /* perguntas */
 .faq{max-width:720px;margin:0 auto;display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:16px 20px}
@@ -206,6 +214,13 @@ footer a{color:var(--roxo-esc);text-decoration:none}
     <img src="/img/pagina/depo1.webp" alt="Mensagem de uma noiva sobre o app" loading="lazy">
     <img src="/img/pagina/depo2.webp" alt="Mensagem de uma noiva sobre o app" loading="lazy">
     <img src="/img/pagina/depo3.webp" alt="Mensagem de uma noiva sobre o app" loading="lazy">
+  </div>
+</div></section>
+
+<section class="sec-cta"><div class="wrap">
+  <div class="cta-card">
+    <div class="cta-tx"><h2>Pronta para organizar o seu <span class="serif">casamento</span>?</h2><p>Crie sua conta e tenha orçamento, convidados e tarefas em um lugar só, no celular e no computador.</p></div>
+    <a class="btn" href="/app">Começar grátis</a>
   </div>
 </div></section>
 
