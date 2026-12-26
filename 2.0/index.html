@@ -532,7 +532,7 @@ body.tl-aberto{overflow:hidden}
 <body>
 <div id="topo"></div>
 
-<header><div class="wrap"><span class="logo">LoveCheck</span><a class="mini" href="/app">Começar grátis</a></div></header>
+<header><div class="wrap"><span class="logo">LoveCheck</span><a class="mini" href="https://app-lovecheck.vercel.app/app">Começar grátis</a></div></header>
 
 <section class="cena c1" id="cena1">
   <div class="c1-txt">
@@ -643,7 +643,7 @@ body.tl-aberto{overflow:hidden}
           <li><b>Lojinha</b> com produtos para o casamento</li>
           <li><b>Planner a dois:</b> o noivo edita junto</li>
         </ul>
-        <a class="btn pulsa" href="/app" id="bt-gratis">Começar grátis</a>
+        <a class="btn pulsa" href="https://app-lovecheck.vercel.app/app" id="bt-gratis">Começar grátis</a>
         <div class="selos"><span>Sem cartão</span><span>*</span><span>Acesso imediato</span><span>*</span><span>Celular e computador</span></div>
       </div>
     </div>
@@ -695,7 +695,7 @@ body.tl-aberto{overflow:hidden}
       <a class="rod-social" href="https://wa.me/5541987975115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/></svg>Fale com a gente no WhatsApp</a>
     </div>
     <div class="rod-col"><h4>Produto</h4><a href="#comeco">Como funciona</a><a href="#planos">Plano grátis</a><a href="#duvidas">Dúvidas</a></div>
-    <div class="rod-col"><h4>Conta</h4><a href="/app">Entrar</a><a href="/app">Começar grátis</a><a href="https://wa.me/5541987975115" target="_blank" rel="noopener">Suporte</a></div>
+    <div class="rod-col"><h4>Conta</h4><a href="https://app-lovecheck.vercel.app/app">Entrar</a><a href="https://app-lovecheck.vercel.app/app">Começar grátis</a><a href="https://wa.me/5541987975115" target="_blank" rel="noopener">Suporte</a></div>
     <div class="rod-col"><h4>Legal</h4><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade</a></div>
   </div>
   <div class="rod-pe">
@@ -1042,6 +1042,10 @@ window.addEventListener('DOMContentLoaded', function () {
   addEventListener('pointermove', function (e) { if (arr) tr.scrollLeft = arr.s - (e.clientX - arr.x); });
   addEventListener('pointerup', function () { if (!arr) return; arr = null; tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; ir(atual); });
 })();
+</script>
+<script>
+/* utms-app: o botão Começar grátis leva as UTMs da página para o app */
+(function () { var q = location.search; if (!q) return; document.querySelectorAll('a[href="https://app-lovecheck.vercel.app/app"]').forEach(function (a) { a.href = 'https://app-lovecheck.vercel.app/app' + q; }); })();
 </script>
 </body>
 </html>
