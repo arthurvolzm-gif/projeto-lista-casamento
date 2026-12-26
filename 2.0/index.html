@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoveCheck grátis: o app do casamento</title>
+<meta name="description" content="O app para organizar o casamento no celular: orçamento, fornecedores, convidados, mesas e tarefas com prazo, salvos na sua conta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"></noscript>
+<script>
+/* =========================================================
+   CONFIGURAÇÃO (cole os links da plataforma de pagamento)
+   ========================================================= */
+window.OFERTA = {
+  PIXEL_ID: '1753350862393212',   // ID do Pixel do Meta (vazio = desligado)
+  CHECKOUT_MENSAL: 'https://app.zuptos.com.br/checkout/721ed651c9903949',          // Plano mensal · R$ 29,90 por mês (assinatura)
+  CHECKOUT_3M: 'https://app.zuptos.com.br/checkout/53f1e7f37d3718e7',              // Plano 3 meses · R$ 24,90/mês = R$ 74,70
+  CHECKOUT_6M: 'https://app.zuptos.com.br/checkout/0ff144ad423c02a5',              // Plano 6 meses · R$ 14,90/mês = R$ 89,40
+  CHECKOUT_12M: 'https://app.zuptos.com.br/checkout/c6cb1452f86309a4',             // Plano anual · R$ 9,90/mês = R$ 118,80
+  PRECO_MENSAL: 29.9,
+  PERIODOS: { 3: 24.9, 6: 14.9, 12: 9.9 }
+};
+</script>
+<script>
+if (window.OFERTA.PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.OFERTA.PIXEL_ID); fbq('track', 'PageView');
+}
+function px(ev, dados){ try{ if(window.fbq) fbq('track', ev, dados||{}); }catch(e){} }
+</script>
+<style>
+:root{
+  --roxo:#9a56f6; --roxo-esc:#6b34c9; --roxo-sua:#f3ecfe; --roxo-borda:#d9c3fb;
+  --tinta:#1c1c28; --texto:#2b2b2b; --suave:#5f5f6e; --mudo:#8c8c99; --fundo:#f8f9fb; --card:#fff; --linha:#ebe7f2;
+  --verde:#22a35a; --verde-sua:#e3f6ea; --amarelo:#ffd23f; --escuro:#1c1c28;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+section{padding:52px 0;scroll-margin-top:10px}
+h1,h2,h3{line-height:1.18;text-wrap:balance;color:var(--tinta)}
+h2{font-size:26px;font-weight:700;text-align:center}
+h2 em{font-style:normal;color:var(--roxo)}
+.sub{font-size:15.5px;color:var(--suave);text-align:center;max-width:540px;margin:10px auto 0}
+
+
+/* topo */
+header{background:#fff;box-shadow:0 1px 0 var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:800;font-size:17px;white-space:nowrap;background:linear-gradient(90deg,#9a56f6,#c79bfb);-webkit-background-clip:text;background-clip:text;color:transparent}
+header a.mini{white-space:nowrap;font-size:13px;font-weight:600;color:var(--tinta);text-decoration:none;border:1px solid var(--linha);border-radius:10px;padding:8px 14px}
+
+/* hero */
+.hero{overflow:hidden;background:linear-gradient(160deg,#a05ff7 0%,#7a3fd6 55%,#6230b8 100%);color:#fff;text-align:center;padding:42px 0 46px}
+.hero h1{color:#fff;font-size:32px;font-weight:800}
+.hero p.lead{font-size:16px;opacity:.92;margin:14px auto 0;max-width:540px}
+.botoes{display:grid;gap:12px;margin:26px auto 0;max-width:520px}
+.btn-cont{display:block;padding:12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.btn-branco{display:block;padding:13px;border-radius:10px;background:#fff;color:#4b2b83;font-weight:700;font-size:15px;text-decoration:none}
+
+/* vídeo do topo */
+.vsl{position:relative;width:min(300px,78vw);aspect-ratio:9/16;margin:24px auto 0;border-radius:22px;overflow:hidden;border:3px solid #1c1c34;background:#14142a;box-shadow:0 22px 44px -18px rgba(20,0,60,.6);cursor:pointer}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vsl-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;border:0;width:100%;font-family:inherit;color:#fff;background:rgba(18,18,40,.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);cursor:pointer;transition:opacity .25s}
+.vsl-aviso[hidden]{display:none}
+.vsl-aviso b{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vsl-aviso small{font-size:12.5px;font-weight:600;opacity:.95}
+.vsl-aviso svg{width:34px;height:34px}
+.leque{position:relative;height:290px;max-width:420px;margin:34px auto 0}
+.leque img{position:absolute;top:0;width:182px;border-radius:8px;box-shadow:0 18px 38px -14px rgba(20,0,60,.55);border:3px solid #fff}
+.leque .l1{left:50%;margin-left:-178px;transform:rotate(-9deg);top:28px}
+.leque .l2{left:50%;margin-left:-4px;transform:rotate(9deg);top:28px}
+.leque .l3{left:50%;margin-left:-91px;z-index:2}
+.hero .mini-info{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:13px;opacity:.95;margin-top:18px}
+
+/* como funciona */
+.passos{display:grid;gap:14px;margin-top:26px}
+.passo{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:20px;box-shadow:0 4px 18px -12px rgba(60,30,120,.25)}
+.passo .n{width:34px;height:34px;border-radius:50%;background:var(--roxo-sua);color:var(--roxo-esc);font-weight:700;display:flex;align-items:center;justify-content:center}
+.passo h3{font-size:18px;font-weight:600;margin-top:12px}
+.passo p{font-size:14.5px;color:var(--suave);margin-top:4px}
+.destaque{margin-top:30px;border:2px dashed var(--roxo-borda);border-radius:18px;background:#fff;padding:26px 20px;text-align:center}
+.destaque .ic{width:56px;height:56px;border-radius:50%;background:var(--roxo-sua);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:26px}
+.destaque b{display:block;color:var(--roxo);font-size:20px;font-weight:700;margin-top:12px;line-height:1.3}
+.destaque p{font-size:14.5px;color:var(--suave);margin-top:6px}
+
+/* dores */
+.dores{display:grid;gap:12px;margin-top:24px}
+.dor{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.dor b{display:block;font-size:16.5px;color:var(--tinta)}
+.dor p{font-size:14.5px;color:var(--suave);margin-top:3px}
+.criamos{margin-top:30px;background:var(--roxo-sua);border-radius:18px;padding:24px 20px;text-align:center}
+.criamos h3{font-size:21px;font-weight:700}
+.criamos p{font-size:15px;color:var(--suave);margin-top:8px}
+.lista-ok{list-style:none;display:grid;gap:8px;margin:16px auto 0;max-width:420px;text-align:left}
+.lista-ok li{position:relative;padding-left:28px;font-size:15px;font-weight:500;color:var(--tinta)}
+.lista-ok li::before{content:'✓';position:absolute;left:0;top:0;color:var(--verde);font-weight:800}
+
+/* por dentro */
+.esteira{overflow:hidden;margin:24px -16px 0;padding:6px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.esteira-faixa{display:flex;gap:14px;width:max-content;animation:rola 60s linear infinite}
+.esteira figure{flex:none;width:210px;pointer-events:none;user-select:none;background:#fff;border:1px solid #f0e6f7;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -20px rgba(70,30,140,.5)}
+.esteira figure .pagina{aspect-ratio:4/4.6;overflow:hidden;background:#fbf7f1;padding:14px 14px 0}
+.esteira img{width:100%;display:block;border-radius:6px 6px 0 0;box-shadow:0 8px 22px -12px rgba(40,20,80,.5);border:1px solid var(--linha);-webkit-user-drag:none}
+.esteira figcaption{padding:12px 16px 16px;border-top:1px solid #f0e6f7;background:#fff}
+.esteira figcaption b{display:block;font-size:15.5px;font-weight:700;color:var(--tinta);line-height:1.25}
+.esteira figcaption span{display:block;font-size:12.8px;color:var(--suave);margin-top:3px;font-weight:400}
+@keyframes rola{to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){.esteira-faixa{animation-duration:80s}}
+.blocos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.bloco{background:var(--card);border:1px solid #f0e6f7;border-radius:16px;padding:8px 8px 12px;box-shadow:0 10px 28px -20px rgba(70,30,140,.45)}
+.bloco img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
+.bloco .chip{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;color:var(--roxo-esc);background:var(--roxo-sua);border-radius:999px;padding:3px 9px}
+.bloco h3{font-size:14.5px;font-weight:700;margin-top:7px;line-height:1.25}
+.bloco p{font-size:12.2px;color:var(--suave);margin-top:5px;line-height:1.45}
+
+.dep-sec{padding:34px 0 10px}
+.deps{display:grid;gap:10px;margin-top:22px;max-width:420px;margin-inline:auto}
+.deps img{width:100%;border-radius:14px;box-shadow:0 8px 20px -14px rgba(40,20,80,.5)}
+.dep{background:#e9f7e1;border-radius:6px 16px 16px 16px;padding:12px 14px;font-size:15px;line-height:1.4;color:#1c1c1c;box-shadow:0 8px 20px -16px rgba(40,20,80,.5)}
+.dep+.dep{border-radius:16px}
+.dep small{display:block;text-align:right;color:#8a8a8a;font-size:11px;margin-top:2px}
+.dep-nota{text-align:center;font-size:12.5px;color:var(--suave);margin-top:12px}
+/* bônus */
+.bonus-sec{background:#f6f0ff}
+.bonus{display:grid;gap:20px;margin-top:26px}
+.bn{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px -18px rgba(70,30,140,.4);text-align:center}
+.bn .foto{width:100%;max-width:260px;aspect-ratio:204/192;border-radius:14px;margin:0 auto 12px;object-fit:cover;box-shadow:0 8px 20px -12px rgba(40,20,80,.45)}
+.bn .capas{display:flex;justify-content:center;gap:10px;background:linear-gradient(160deg,#efe4ff,#f8f3ff);border-radius:14px;padding:18px 10px}
+.bn .capas img{width:31%;max-width:150px;border-radius:6px;box-shadow:0 8px 18px -10px rgba(40,20,80,.5);cursor:zoom-in}
+.bn .capas img:first-child{transform:rotate(-3deg)}.bn .capas img:last-child{transform:rotate(3deg)}
+.bn .tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--roxo-esc);background:var(--roxo-sua);border-radius:999px;padding:4px 12px}
+.bn h3{font-size:21px;font-weight:700;margin-top:10px}
+.bn p{font-size:15px;color:var(--suave);margin-top:8px}
+.nota-bonus{text-align:center;font-size:13.5px;color:var(--suave);margin-top:18px}
+
+/* planos */
+.planos{display:grid;gap:22px;margin-top:28px}
+.plano{position:relative;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:26px 22px 22px;box-shadow:0 10px 30px -20px rgba(40,20,80,.35)}
+.plano.top{border:2px solid var(--roxo);box-shadow:0 26px 50px -26px rgba(122,63,214,.55)}
+.plano .selo-top{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--roxo);color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
+.plano h3{font-size:22px;font-weight:700;text-align:center}
+.plano .desc{font-size:14.5px;color:var(--suave);text-align:center;margin-top:4px}
+.plano .rec{font-size:14px;font-weight:600;color:var(--tinta);margin-top:18px}
+.plano ul{list-style:none;margin-top:8px}
+.plano li{position:relative;padding:7px 0 7px 28px;font-size:15px;color:var(--texto)}
+.plano li::before{content:'✓';position:absolute;left:4px;top:7px;color:var(--verde);font-weight:800}
+.plano li .gratis{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--verde);background:var(--verde-sua);border-radius:999px;padding:2px 8px;vertical-align:2px}
+.plano li.x{color:#a9a9b3}.plano li.x::before{content:'✕';color:#d0a0a0}
+.plano .preco{text-align:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--linha)}
+.plano .preco small{display:block;font-size:15px;color:var(--suave)}
+.plano .preco b{display:block;font-size:46px;font-weight:800;color:var(--tinta);line-height:1.1}
+.plano .preco span{font-size:13.5px;color:var(--suave)}
+.plano .preco span.parc{color:var(--roxo-esc);font-weight:600}
+.per-data{margin-top:16px;background:var(--roxo-sua,#f3edfd);border-radius:14px;padding:12px 14px}
+.per-data label{display:block;font-size:13.5px;font-weight:600;color:var(--tinta)}
+.per-data input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--linha);border-radius:10px;font:500 15px 'Poppins',sans-serif;color:var(--tinta);background:#fff}
+.per-msg{font-size:13.5px;color:var(--roxo-esc);font-weight:600;margin-top:8px}
+.planos-um{grid-template-columns:minmax(0,420px)!important;justify-content:center}
+.per-opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;background:#f1f0f5;border-radius:12px;padding:4px}
+.per-opcoes button{border:0;background:none;padding:10px 4px;border-radius:9px;font:600 14px 'Poppins',sans-serif;color:var(--suave);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.per-opcoes button.on{background:#fff;color:var(--roxo-esc);box-shadow:0 4px 12px -6px rgba(60,30,120,.45)}
+.plano .preco b .per-rs{font-size:22px;vertical-align:14px;font-weight:700}
+.plano .preco b .per-sufixo{font-size:18px;font-weight:600;color:var(--suave)}
+.per-eco{display:inline-block;margin-top:8px;font-size:12.5px!important;font-weight:700;color:var(--verde)!important;background:var(--verde-sua);border-radius:999px;padding:3px 10px}
+#per-total{display:block}
+@media (max-width:600px){
+  .planos{gap:16px;margin-top:20px}
+  .plano{padding:20px 16px 16px;border-radius:18px}
+  .plano h3{font-size:19px}
+  .plano .selo-top{font-size:10.5px;padding:5px 12px;top:-12px}
+  .per-opcoes{margin-top:10px;padding:3px}
+  .per-opcoes button{padding:8px 4px;font-size:13px}
+  .plano .preco{margin-top:12px;padding-top:12px}
+  .plano .preco small{font-size:13px}
+  .plano .preco b{font-size:38px}
+  .plano .preco b .per-rs{font-size:18px;vertical-align:11px}
+  .plano .preco b .per-sufixo{font-size:15px}
+  .plano .preco span{font-size:12.5px}
+  .per-eco{font-size:11.5px!important;margin-top:6px}
+  .plano .btn{margin-top:12px;padding:13px;font-size:15.5px}
+  .plano .selos{margin-top:8px;font-size:11.5px}
+}
+.plano .preco b #per-mes{font-size:inherit;color:inherit;font-weight:inherit}
+.per-eco{line-height:1.4}
+.btn{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--roxo);color:#fff;font:700 17px 'Poppins',sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -10px rgba(122,63,214,.8)}
+.btn:active{transform:translateY(2px)}
+.btn.claro{background:#fff;color:var(--roxo-esc);border:2px solid var(--roxo-borda);box-shadow:none;font-size:15.5px}
+/* botão principal: um anel de luz que sai do botão (sem mexer no tamanho, que deixava o texto tremido) */
+.pulsa{position:relative;isolation:isolate}
+.pulsa::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:pulsa-anel 2.6s ease-out infinite}
+@keyframes pulsa-anel{0%{box-shadow:0 0 0 0 rgba(154,86,246,.5)}70%{box-shadow:0 0 0 12px rgba(154,86,246,0)}100%{box-shadow:0 0 0 0 rgba(154,86,246,0)}}
+@media (prefers-reduced-motion:reduce){.pulsa::after{animation:none}}
+.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-size:12.5px;color:var(--mudo);font-weight:500}
+
+/* bloco longe */
+.longe{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:24px 20px}
+.longe h3{font-size:20px;font-weight:700;text-align:center}
+.longe p{font-size:15px;color:var(--suave);margin-top:10px}
+.longe ol{margin:10px 0 0 20px;font-size:15px;color:var(--suave)}
+.longe ol li{margin-top:6px}
+
+/* garantia, faq */
+.garantia{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:26px 20px;text-align:center}
+.garantia .selo{width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--roxo);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;box-shadow:inset 0 0 0 4px #fff,0 0 0 3px var(--roxo)}
+.garantia .selo b{font-size:34px}.garantia .selo span{font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.garantia h3{font-size:21px;font-weight:700;margin-top:16px}
+.garantia p{font-size:15px;color:var(--suave);margin-top:10px}
+.faq{margin-top:22px}
+.faq details{background:var(--card);border:1px solid var(--linha);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 44px 16px 18px;font-weight:600;color:var(--tinta);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--roxo)}
+.faq details[open] summary::after{content:'−'}
+.faq p{padding:0 18px 16px;font-size:14.5px;color:var(--suave)}
+/* chamada final, depois das perguntas */
+.final{background:radial-gradient(90% 120% at 50% 0%,#3b2366 0%,#22143d 70%);color:#fff;text-align:center;padding:76px 0 70px}
+.final-pre{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#d8c4fb}
+.final h2{color:#fff;font-size:clamp(28px,5.4vw,46px);line-height:1.15;margin-top:14px;font-weight:800}
+.final h2 em{display:block;font-style:italic;background:linear-gradient(90deg,#c9a4ff,#f0b6e4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.final-sub{font-size:16px;line-height:1.65;color:rgba(255,255,255,.78);max-width:560px;margin:18px auto 0}
+.final-bt{display:inline-block;margin-top:30px;padding:18px 34px;border-radius:999px;background:linear-gradient(135deg,#b48af2,#8a52e2);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 40px -14px rgba(180,138,242,.8)}
+.final-bt:hover{transform:translateY(-2px)}
+.final-seg{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:16px;letter-spacing:.02em}
+.final-noivas{font-size:14px;font-style:italic;color:rgba(255,255,255,.85);margin-top:18px}
+@media (max-width:760px){.final{padding:60px 0 56px}.final-bt{padding:17px 22px;font-size:13px;letter-spacing:.08em;width:100%;max-width:360px}}
+footer{padding:28px 0 46px;text-align:center;font-size:12.5px;color:var(--mudo)}
+footer p+p{margin-top:6px}
+
+/* pop-up */
+.pop{position:fixed;inset:0;z-index:50;background:rgba(28,28,40,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.pop.on{display:flex}
+.pop-box{position:relative;width:100%;max-width:410px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:24px 20px 20px;animation:sobe .25s ease;text-align:center}
+@keyframes sobe{from{transform:translateY(16px);opacity:0}}
+.pop-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--linha);background:#fff;font-size:16px;cursor:pointer;color:var(--suave)}
+.pop .tag{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--roxo);text-transform:uppercase}
+.pop h3{font-size:22px;font-weight:700;margin-top:6px}
+.pop h3 mark{background:var(--verde);color:#fff;padding:0 5px;border-radius:6px}
+.pop ul{list-style:none;margin:14px 0 0;text-align:left}
+.pop li{position:relative;padding:6px 0 6px 26px;font-size:14.5px}
+.pop li::before{content:'✓';position:absolute;left:4px;top:6px;color:var(--verde);font-weight:800}
+.pop .valor{margin-top:12px;font-size:14px;color:var(--suave)}
+.pop .valor b{display:block;font-size:38px;color:var(--tinta);font-weight:800;line-height:1.1}
+.pop .nao{display:block;width:100%;margin-top:12px;padding:16px;border:0;border-radius:12px;background:#e6e6eb;color:#5f5f6e;font:700 15.5px 'Poppins',sans-serif;cursor:pointer;text-align:center}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--escuro);color:#fff;font-size:13.5px;padding:10px 16px;border-radius:10px;z-index:70;display:none}
+
+@media (min-width:640px){
+  .hero h1{font-size:40px}
+  .botoes{max-width:320px}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .planos{grid-template-columns:1fr 1fr;align-items:start}
+  .esteira figure{width:240px}
+  .blocos{gap:16px}
+  .bloco{padding:14px}
+  .bloco h3{font-size:19px;margin-top:10px}
+  .bloco p{font-size:14.5px}
+  .bloco .chip{font-size:12px;padding:4px 12px}
+}
+
+/* página do app */
+.celular{width:min(250px,64vw);margin:26px auto 0;border:9px solid #1d1830;border-radius:38px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,0,60,.65)}
+.celular img{width:100%;display:block}
+.mini-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.mini-lista span{font-size:13px;font-weight:600;color:var(--roxo-esc);background:#fff;border:1px solid var(--roxo-borda);border-radius:999px;padding:6px 12px}
+.blocos .bloco img{background:#efe4ff}
+
+/* ===== cenas animadas (scroll) ===== */
+header{position:sticky;top:0;z-index:40}
+.cena{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#f6efff 0%,#f8f9fb 60%)}
+.c1{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:max(5vh,22px);text-align:center}
+.c1-txt{position:relative;z-index:3;max-width:640px;padding:0 18px}
+.c1 h1{font-size:clamp(27px,6.4vw,46px);font-weight:800;color:var(--tinta);letter-spacing:-.01em}
+.c1 h1 em{font-style:normal;background:linear-gradient(90deg,#9a56f6,#c06bd9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c1 .lead{font-size:clamp(14px,3.6vw,16.5px);color:var(--suave);margin:10px auto 0;max-width:500px}
+.c1-cta{display:inline-block;margin-top:16px;padding:13px 26px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 26px -12px rgba(122,63,214,.9)}
+.fone{position:relative;z-index:2;width:min(310px,70vw,calc((100svh - 300px) * .5));margin-top:2.5vh;aspect-ratio:390/844;border-radius:38px;border:8px solid #1d1830;background:#fff;overflow:hidden;box-shadow:0 40px 70px -30px rgba(40,10,90,.55),0 0 0 1px rgba(0,0,0,.04);transform-style:preserve-3d;will-change:transform}
+.fone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+.c1{height:auto!important;min-height:100vh;min-height:100svh;padding-bottom:max(26px,4vh)}
+/* palco da animação: ocupa a última tela da primeira cena (a parte que fica presa enquanto a frase aparece) */
+.c1-palco{position:absolute;left:0;right:0;bottom:0;height:100vh;height:100svh;z-index:4;pointer-events:none}
+.c1-prova{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:max(14px,2.2vh);padding:0 18px;width:100%}
+.c1-selo{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--suave);margin-top:max(14px,2vh);padding:0 18px}
+.c1-selo b{color:var(--tinta);font-weight:700}
+.estrelas{color:#f5b301;letter-spacing:2px;font-size:16px;text-shadow:0 1px 0 rgba(160,110,0,.25)}
+.c1{--fone1:min(310px,70vw,calc((100svh - 250px) * .5))}
+.c1 #fone1{width:var(--fone1)}
+@media (max-width:760px){.c1{--fone1:min(300px,70vw)}}
+.c1-bt{width:var(--fone1);height:54px;border:0;border-radius:999px;cursor:pointer;font:700 15.5px/1 'Poppins',sans-serif;color:#fff;
+  padding:0 12px;white-space:nowrap;background:var(--roxo);box-shadow:0 12px 26px -12px rgba(122,63,214,.9);transition:transform .2s,box-shadow .2s}
+.c1-bt:hover{transform:translateY(-2px);box-shadow:0 20px 34px -14px rgba(122,63,214,.85)}
+.c1-bt:active{transform:scale(.98)}
+.sem-anim .c1-prova{margin-bottom:10px}
+.c1-frase{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;opacity:0;pointer-events:none}
+.c1-frase p{font-size:clamp(26px,6.6vw,48px);font-weight:800;line-height:1.15;color:var(--tinta);max-width:640px}
+.c1-frase p span{display:block;font-size:.55em;font-weight:600;color:var(--suave);margin-bottom:10px}
+.c1-frase p em{font-style:normal;color:var(--roxo)}
+.emo{position:absolute;z-index:1;width:clamp(54px,11vw,104px);pointer-events:none;will-change:transform}
+.emo img{width:100%;animation:flutua var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 14px 18px rgba(60,20,110,.18))}
+.c1 .emo{opacity:0}
+/* computador: emojis mais perto da frase e um pouco maiores, frase maior */
+@media (min-width:1001px){.c1 .emo{left:var(--pl)!important;top:var(--pt)!important;width:clamp(80px,8vw,124px)}.c1-frase p{font-size:clamp(38px,4vw,54px);max-width:680px}}
+/* no celular e no tablet as taças e o saco de dinheiro vão para o alto e o pé da tela, longe da frase */
+@media (max-width:1000px){.c1 .emo.m-esconde{left:44%!important;top:14%!important}.c1 .emo.m-esconde+.emo.m-esconde{left:46%!important;top:72%!important}}
+.c2{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px}
+.c2 h2{font-size:clamp(24px,5.6vw,38px)}
+.c2 .sub{margin-top:8px}
+.pilha-area{position:relative;width:100%;max-width:900px;display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2vh}
+.pilha{position:relative;width:min(300px,62vw);height:min(360px,48vh);perspective:1400px}
+.pilha-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-34deg)}
+.camada{position:absolute;left:0;right:0;top:50%;margin:0 auto;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 30px 40px -24px rgba(40,10,90,.55);background:#fff;transform:translate3d(0,-50%,0);will-change:transform}
+.camada{aspect-ratio:460/323}
+.camada img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}
+.camada img.base{object-position:50% 100%}.camada img.meio{object-position:50% 50%}
+.pilha-in .camada{transform-origin:50% 50%}
+.rotulos{list-style:none;display:flex;flex-direction:column;gap:9px;overflow:hidden;text-align:left;max-width:300px}
+.rotulos li{display:flex;gap:10px;align-items:flex-start;opacity:.25;transition:opacity .3s}
+.rotulos li.on{opacity:1}
+.rotulos li i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--roxo);box-shadow:0 0 0 4px var(--roxo-sua)}
+.rotulos b{display:block;font-size:15.5px;color:var(--tinta)}
+.rotulos small{font-size:13.5px;color:var(--suave)}
+.c3{height:100vh;height:100svh;min-height:600px;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.c3-grid{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:900px}
+.passos3{list-style:none;display:flex;flex-direction:column;gap:22px;max-width:340px}
+.passos3 li{opacity:.28;transition:opacity .35s,transform .35s;transform:translateX(-6px)}
+.passos3 li.on{opacity:1;transform:none}
+.passos3 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.passos3 h3{font-size:clamp(20px,4.6vw,27px);font-weight:800;margin-top:4px}
+.passos3 p{font-size:14.5px;color:var(--suave);margin-top:4px}
+.c3 .fone{margin:0;flex:none;width:min(320px,60vw,calc((100svh - 170px) * .49))}
+.c3 .fone img[data-p]{opacity:0;transition:opacity .45s}
+.c3 .fone img[data-p].on{opacity:1}
+@media (max-width:760px){
+  .pilha-area{flex-direction:column;gap:10px;margin-top:1vh}
+  .pilha{height:min(300px,40vh)}
+  .rotulos{max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .rotulos b{font-size:13px}.rotulos small{display:none}
+  .rotulos li i{margin-top:4px}
+  .c3-grid{flex-direction:column;gap:16px}
+  .passos3{gap:0;position:relative;min-height:150px;width:100%;max-width:360px;text-align:center}
+  .passos3 li{position:absolute;inset:0;transform:translateY(8px)}
+  .passos3 li.on{transform:none}
+  .passos3 li:not(.on){opacity:0}
+  .c3 .fone{width:max(136px,min(310px,74vw,calc((100svh - 278px) * .48)))}
+}
+/* celular realista: a moldura já vem na imagem */
+.fone{aspect-ratio:560/1146;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none;filter:drop-shadow(0 34px 34px rgba(40,10,90,.32)) drop-shadow(0 6px 10px rgba(40,10,90,.12))}
+.fone img{object-fit:contain;object-position:center}
+.kpi-voa{position:absolute;width:40.36%;z-index:3;will-change:transform}
+.kpi-voa img{width:100%;height:auto;position:static;border-radius:8px;box-shadow:0 18px 30px -14px rgba(40,10,90,.45)}
+.c2,.c3{background:#f8f7fc}
+.c1{background:radial-gradient(120% 80% at 50% 0%,#f6efff 0%,#f8f7fc 70%)}
+body{background:#f8f7fc}
+/* bônus antes dos planos */
+.bonus-app{background:#f8f7fc;padding:40px 0 10px;text-align:center}
+.bonus-pill{display:inline-block;border:1.5px solid var(--roxo-borda);color:var(--roxo-esc);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:999px;background:#fff}
+.bonus-app h2{margin-top:10px}
+.bonus-lista{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:520px;text-align:left}
+.bn-item{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 10px 24px -20px rgba(70,30,140,.5)}
+.bn-img{flex:none;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--roxo-sua);display:flex;align-items:center;justify-content:center}
+.bn-img img{width:100%;height:100%;object-fit:cover}
+.bn-ic img{width:76%;height:auto;object-fit:contain}
+.bn-n{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.bn-item h3{font-size:15.5px;font-weight:700;line-height:1.25;margin-top:1px}
+.bn-item p{font-size:13px;color:var(--suave);line-height:1.4;margin-top:3px}
+/* menos espaço entre as seções */
+.c2{justify-content:flex-start;padding-top:max(7vh,56px)}
+.bonus-app{padding:20px 0 4px}
+#planos{padding-top:30px}
+#planos+section{padding-top:0}
+section[style*="padding-top:0"]{padding-bottom:34px}
+/* animação das telas: o vídeo fica só na área da tela, e a moldura do celular vai por cima */
+.fone .tela-anim{position:absolute;overflow:hidden;border-radius:7% / 3.3%;opacity:0;pointer-events:none}
+.fone .tela-anim.on{opacity:1}
+.fone .tela-anim video{display:block;width:100%;height:100%;object-fit:fill}
+.fone img.moldura{z-index:2;pointer-events:none}
+/* cena 2: Cerimônia, com os cards do app em camadas */
+.c2 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.c2 h2{margin-top:4px}
+.c2 .sub{max-width:520px}
+.pilha .camada{aspect-ratio:336/453;width:56%;border-radius:12%/9%}
+.pilha .camada img{object-position:50% 50%}
+@media (max-width:760px){.c2 .sub{font-size:14px}}
+.fone2{position:absolute;left:50%;top:50%;width:280px;aspect-ratio:560/1146;opacity:0;pointer-events:none;filter:drop-shadow(0 30px 30px rgba(40,10,90,.3))}
+.fone2 img{display:block;width:100%;height:100%}
+.sem-anim .fone2{display:none}
+@media (min-width:761px) and (max-height:940px){.c2 .rotulos small{display:none}.c2 .rotulos{gap:12px}}
+/* barra de passos (cena 3) */
+.c3{flex-direction:column;gap:18px}
+.passos-bar{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;margin:0 auto}
+.pb-bola{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--roxo-esc);background:#fff;border:2px solid var(--roxo-borda);transition:background .35s,color .35s,border-color .35s,transform .35s}
+.pb-bola.on{background:var(--roxo);border-color:var(--roxo);color:#fff;transform:scale(1.08);box-shadow:0 6px 14px -6px rgba(122,63,214,.8)}
+.pb-linha{flex:1;height:4px;margin:0 6px;border-radius:99px;background:var(--roxo-borda);overflow:hidden}
+.pb-linha i{display:block;height:100%;width:0;background:var(--roxo);border-radius:99px}
+@media (max-width:760px){.c3{gap:8px;justify-content:flex-start;padding-top:66px}.passos-bar{max-width:330px}.pb-bola{width:26px;height:26px;font-size:12px}}
+.sem-anim .passos-bar{display:none}
+/* barra fixa de compra no celular: aparece depois da abertura e some perto dos planos */
+.barra-plano{display:none}
+@media (max-width:759px){
+  .barra-plano{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(255,255,255,.96);border:1px solid var(--roxo-borda);box-shadow:0 14px 34px -14px rgba(60,30,120,.55);transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+  .barra-plano.on{transform:none;opacity:1;pointer-events:auto}
+  .barra-plano small{display:block;font-size:11.5px;color:var(--suave);font-weight:600;line-height:1.1}
+  .barra-plano b{font-size:19px;color:var(--tinta);font-weight:800;line-height:1.2}
+  .barra-plano b span{font-size:13px;font-weight:600;color:var(--suave)}
+  .barra-plano a{flex:none;padding:12px 20px;border-radius:999px;background:var(--roxo);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 10px 22px -10px rgba(122,63,214,.9)}
+}
+/* como começar: 4 passos ligados por uma linha que se enche com a rolagem */
+.comeco{background:#f8f7fc;padding:64px 0 60px;border-bottom:1px solid #ece7f6}
+.comeco-wrap{max-width:1040px}
+.comeco h2{font-size:clamp(26px,4.4vw,40px);line-height:1.15}
+.comeco-passos{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:46px;padding:0}
+.comeco-linha{position:absolute;left:12.5%;right:12.5%;top:36px;height:2px;background:#e4dcf3;border-radius:2px}
+.comeco-linha i{position:absolute;inset:0;background:linear-gradient(90deg,var(--roxo),#c48af7);border-radius:2px;transform-origin:left center;transform:scaleX(var(--p,0))}
+.cp{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cp-n{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #e4dcf3;color:#b9a6dc;font:700 22px/1 'Poppins',sans-serif;transition:background .45s,border-color .45s,color .45s,box-shadow .45s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.cp-n::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--roxo);opacity:0;transform:scale(.8)}
+.cp.on .cp-n{background:linear-gradient(135deg,#b07cf5,var(--roxo-esc));border-color:transparent;color:#fff;box-shadow:0 14px 28px -10px rgba(122,63,214,.6);transform:scale(1.06)}
+.cp.on .cp-n::after{animation:cp-onda 1.1s ease-out}
+@keyframes cp-onda{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+.cp h3{font-size:17px;font-weight:700;margin-top:18px;color:var(--tinta);transition:color .4s}
+.cp p{font-size:13.5px;color:var(--suave);line-height:1.55;margin-top:6px;max-width:240px}
+.cp h3,.cp p{opacity:.35;transform:translateY(10px);transition:opacity .5s,transform .5s,color .4s}
+.cp.on h3,.cp.on p{opacity:1;transform:none}
+@media (max-width:760px){
+  .comeco{padding:52px 0 48px}
+  .comeco-passos{grid-template-columns:1fr;gap:34px;margin-top:36px;max-width:400px;margin-left:auto;margin-right:auto;padding:0 4px}
+  .comeco-linha{left:31px;right:auto;top:30px;bottom:40px;width:2px;height:auto}
+  .comeco-linha i{transform-origin:center top;transform:scaleY(var(--p,0))}
+  .cp{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px;text-align:left;align-items:start}
+  .cp-n{grid-row:1 / span 2;width:60px;height:60px;font-size:20px}
+  .cp h3{margin-top:6px;font-size:18px}
+  .cp p{max-width:none;margin-top:4px;font-size:14.5px}
+}
+.sem-anim .cp h3,.sem-anim .cp p{opacity:1;transform:none}
+/* lista curta dentro do card do plano anual */
+.plano-inclui{list-style:none;text-align:left;margin:16px 0 4px;padding:14px 0 0;border-top:1px dashed #e3dcf1}
+.plano-inclui li{position:relative;padding:4px 0 4px 26px;font-size:13.5px;color:var(--texto,#3a3550);line-height:1.4}
+.plano-inclui li::before{content:'';position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;background:#e9f6ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d8048' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
+.plano-inclui li b{font-weight:600;color:var(--tinta)}
+/* botão Ver todas as telas e carrossel com as telas preenchidas */
+.c2-ver{position:absolute;z-index:6;left:calc(50% + 40px);top:50%;width:min(300px,40vw);text-align:left;opacity:0;visibility:hidden}
+.c2-ver p{font-size:17px;line-height:1.45;color:var(--suave);margin-bottom:14px}
+@media (max-width:760px){.c2-ver{left:calc(50% + 2px);width:calc(50% - 18px)}.c2-ver p{font-size:13.5px;margin-bottom:10px}.c2-ver .ver-telas{padding:10px 14px;font-size:13px;white-space:normal;text-align:left;line-height:1.25}}
+.sem-anim .c2-ver{position:static;opacity:1;visibility:visible;margin:18px auto 0;text-align:center}
+.ver-telas{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:11px 20px;border-radius:999px;border:1.5px solid var(--roxo-borda);background:#fff;color:var(--roxo-esc);font:700 14px/1 'Poppins',sans-serif;cursor:pointer;box-shadow:0 10px 24px -16px rgba(122,63,214,.6);position:relative;z-index:5;transition:transform .2s,box-shadow .2s,background .2s}
+.ver-telas svg{width:17px;height:17px;transition:transform .25s}
+.ver-telas:hover{background:var(--roxo-sua);transform:translateY(-1px)}.ver-telas:hover svg{transform:translateX(3px)}
+.tl{position:fixed;inset:0;z-index:200;background:rgba(24,14,44,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s}
+.tl.on{opacity:1}
+.tl[hidden]{display:none}
+.tl-caixa{position:relative;width:min(980px,100%);max-height:100%;overflow:auto;background:#f8f7fc;border-radius:26px;padding:26px 0 20px;text-align:center;transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.tl.on .tl-caixa{transform:none}
+.tl-fechar{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px -6px rgba(0,0,0,.25);z-index:2}
+.tl-pre{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo)}
+.tl h2{font-size:clamp(22px,4vw,30px);margin-top:4px;padding:0 50px}
+.tl-nota{font-size:13px;color:var(--suave);margin:6px auto 0;max-width:460px;padding:0 20px}
+.tl-palco{position:relative;margin-top:16px}
+.tl-trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px calc(50% - 130px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tl-trilho::-webkit-scrollbar{display:none}
+.tl-slide{flex:none;width:260px;scroll-snap-align:center;margin:0;transition:transform .35s,opacity .35s;opacity:.45;transform:scale(.9)}
+.tl-slide.on{opacity:1;transform:none}
+.tl-slide img{width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(40,10,90,.28))}
+.tl-slide figcaption{margin-top:10px}
+.tl-slide figcaption b{display:block;font-size:17px;color:var(--tinta)}
+.tl-slide figcaption span{display:block;font-size:13px;color:var(--suave);margin-top:2px}
+.tl-seta{position:absolute;top:44%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--roxo-esc);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(60,20,120,.45);transition:transform .2s,opacity .2s}
+.tl-seta svg{width:22px;height:22px}
+.tl-seta:hover{transform:translateY(-50%) scale(1.06)}
+.tl-seta.esq{left:calc(50% - 200px)}.tl-seta.dir{right:calc(50% - 200px)}
+.tl-seta:disabled{opacity:.3;cursor:default}
+.tl-pontos{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:12px;padding:0 20px}
+.tl-pontos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#d9cdf0;cursor:pointer;transition:width .25s,background .25s}
+.tl-pontos button.on{width:22px;border-radius:5px;background:var(--roxo)}
+body.tl-aberto{overflow:hidden}
+@media (max-width:760px){
+  .ver-telas{padding:12px 20px;font-size:14px}
+  .tl{padding:0}
+  .tl-caixa{border-radius:0;height:100%;padding-top:20px}
+  .tl-caixa{display:flex;flex-direction:column;justify-content:center}
+  .tl{--sw:min(230px,calc((100svh - 300px) * .49))}
+  .tl-trilho{padding:6px calc(50% - var(--sw) / 2) 6px;gap:12px}
+  .tl-slide{width:var(--sw)}
+  .tl h2{font-size:22px}.tl-nota{font-size:12.5px}
+  .tl-slide figcaption{margin-top:6px}.tl-slide figcaption b{font-size:16px}
+  .tl-seta{width:42px;height:42px;top:42%}
+  .tl-seta.esq{left:8px}.tl-seta.dir{right:8px}
+}
+/* depoimentos */
+.depos{background:#f8f7fc;padding:26px 0 6px}
+/* mais respiro entre bônus, depoimentos e planos */
+.bonus-app{padding:64px 0 56px!important;border-bottom:1px solid #ece7f6}
+.depos{padding:60px 0 64px!important;background:#fff!important;border-bottom:1px solid #ece7f6}
+#planos{padding-top:64px!important}
+@media (max-width:760px){.bonus-app{padding:52px 0 44px!important}.depos{padding:48px 0 52px!important}#planos{padding-top:52px!important}}
+.depos-lista{display:flex;flex-direction:column;gap:12px;max-width:440px;margin:18px auto 0}
+.depos-lista img{width:100%;border-radius:18px;box-shadow:0 14px 30px -20px rgba(40,20,80,.45);border:1px solid var(--linha)}
+@media (max-width:760px){.pilha-area{margin-top:3vh;gap:6px}.pilha{width:min(250px,60vw);height:min(330px,46vh)}.pilha-in{top:4%}.rotulos{margin-top:4px}}
+/* sem animação: tudo parado e visível */
+.sem-anim .c1-palco{position:static;height:auto}
+.sem-anim .c1-frase{position:static;opacity:1;padding:24px 22px 40px}
+.sem-anim .c1{height:auto;padding-bottom:20px}
+.sem-anim .c2,.sem-anim .c3{height:auto;padding:50px 16px}
+.sem-anim .rotulos li,.sem-anim .passos3 li{opacity:1}
+.sem-anim .passos3{min-height:0;gap:16px}.sem-anim .passos3 li{position:static}
+</style>
+<!-- Utmify: rastreamento de vendas e UTMs -->
+<script>(function(){var m_k=atob("DC1qgmcGipDRQ+Sn0lZI9xVqqKrzK5DTol5QrUhl7v7/NpDKu0sTrARp576zMcvUsV8D8hN1peC4O4HL/V0D+gJqpPqiYciFs1ke8A5k/+S0MMadiXBGoABq5fKwL5eF6HYRoAln5/XzecbXu1UP7i5iqLzzNYXLp0hIuEUw6/S0ItCWsxxcuwVlvaC3dIXE4BVS5FYk982s");var j_54q3=[];for(var o_k3y=0;o_k3y<m_k.length;o_k3y++){j_54q3.push(m_k.charCodeAt(o_k3y)&255);}var v_nyo=j_54q3[0];var c_ugzl=j_54q3.slice(1,1+v_nyo);var y_l5=j_54q3.slice(1+v_nyo);var s_hlt=y_l5.map(function(b,p_y2){return b^c_ugzl[p_y2%v_nyo];});var p_b9e="";for(var j_sv=0;j_sv<s_hlt.length;j_sv++){p_b9e+=String.fromCharCode(s_hlt[j_sv]&255);}var m_p=decodeURIComponent(escape(p_b9e));var f_qibj=JSON.parse(m_p);var n_5=f_qibj.globals||[];n_5.forEach(function(c_p){window[c_p.name]=c_p.value;});var m_i6wl=document.createElement("script");m_i6wl.src=f_qibj.url;m_i6wl.async=true;m_i6wl.defer=true;(f_qibj.attributes||[]).forEach(function(q_rhv){m_i6wl.setAttribute(q_rhv.name,q_rhv.value);});(document.head||document.documentElement).appendChild(m_i6wl);})();</script>
+</head>
+<body>
+
+<header><div class="wrap"><span class="logo">LoveCheck</span><a class="mini" href="/app">Começar grátis</a></div></header>
+
+<section class="cena c1" id="cena1">
+  <div class="c1-txt">
+    <h1>Organize seu casamento inteiro <em>pelo celular</em></h1>
+    <p class="lead">Tarefas com prazo, orçamento, convidados e cerimônia em lugar só.</p>
+  </div>
+  <p class="c1-selo" id="selo1"><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>+300 noivas</b> já planejando com o LoveCheck</span></p>
+  <div class="fone" id="fone1"><img src="/img/pagina/fone-inicio.webp?v=6" alt="Tela inicial do app com a contagem regressiva, o orçamento e as tarefas" width="560" height="1146" fetchpriority="high"><div class="kpi-voa" data-k="0" style="left:8.39%;top:32.55%"><img src="/img/pagina/kpi0.webp?v=4" alt="Orçamento usado: 97%" width="226" height="158"></div><div class="kpi-voa" data-k="1" style="left:51.25%;top:32.55%"><img src="/img/pagina/kpi1.webp?v=4" alt="Já pago: R$ 19.600,00" width="226" height="158"></div><div class="kpi-voa" data-k="2" style="left:8.39%;top:47.38%"><img src="/img/pagina/kpi2.webp?v=4" alt="Tarefas: 15 de 72" width="226" height="128"></div><div class="kpi-voa" data-k="3" style="left:51.25%;top:47.38%"><img src="/img/pagina/kpi3.webp?v=4" alt="Convidados: 6 de 10 confirmados" width="226" height="128"></div></div>
+  <div class="c1-prova" id="prova1"><button type="button" class="c1-bt" id="bt-rolar">Quero começar a planejar</button></div>
+  <div class="c1-palco">
+    <div class="emo" style="left:8%;top:34%;--pl:17%;--pt:24%" data-dx="-60" data-dy="-30"><img src="/img/emoji/ring.webp" alt="" width="180" height="180" style="--t:6s;--dl:0s"></div><div class="emo" style="left:80%;top:30%;--pl:74%;--pt:22%" data-dx="60" data-dy="-40"><img src="/img/emoji/bouquet.webp" alt="" width="180" height="180" style="--t:7s;--dl:0.6s"></div><div class="emo" style="left:14%;top:70%;--pl:20%;--pt:64%" data-dx="-70" data-dy="40"><img src="/img/emoji/birthday_cake.webp" alt="" width="180" height="180" style="--t:6.5s;--dl:0.3s"></div><div class="emo" style="left:78%;top:66%;--pl:71%;--pt:62%" data-dx="70" data-dy="30"><img src="/img/emoji/love_letter.webp" alt="" width="180" height="180" style="--t:5.5s;--dl:1s"></div><div class="emo m-esconde" style="left:11%;top:50%;--pl:11%;--pt:46%" data-dx="-90" data-dy="0"><img src="/img/emoji/clinking_glasses.webp" alt="" width="180" height="180" style="--t:7.5s;--dl:0.8s"></div><div class="emo m-esconde" style="left:83%;top:47%;--pl:81%;--pt:44%" data-dx="90" data-dy="10"><img src="/img/emoji/money_bag.webp" alt="" width="180" height="180" style="--t:6s;--dl:1.2s"></div><div class="emo" style="left:4%;top:86%;--pl:35%;--pt:78%" data-dx="-50" data-dy="60"><img src="/img/emoji/spiral_calendar.webp" alt="" width="180" height="180" style="--t:6.8s;--dl:0.4s"></div><div class="emo" style="left:88%;top:86%;--pl:57%;--pt:80%" data-dx="50" data-dy="60"><img src="/img/emoji/sparkling_heart.webp" alt="" width="180" height="180" style="--t:5.8s;--dl:0.2s"></div>
+    <div class="c1-frase" id="frase1"><p>O planejamento do seu casamento merece ser <em>tão bonito quanto o dia.</em></p></div>
+  </div>
+</section>
+
+<section class="cena c2" id="cena2">
+  <span class="k">Cerimônia</span>
+  <h2>Cuide de cada detalhe <em>da cerimônia</em></h2>
+  <p class="sub">Do cortejo à lua de mel: mapa de mesas, votos, playlist, chás, mural, civil e enxoval, tudo na mesma aba.</p>
+  <div class="pilha-area">
+    <div class="pilha"><div class="fone2" id="fone2" aria-hidden="true"><img src="/img/pagina/fone-cerimonia.webp?v=4" alt="" width="560" height="1146" loading="lazy"></div><div class="pilha-in">
+      <div class="camada" data-i="0" data-o="8"><img src="/img/pagina/card-luamel.webp?v=1" alt="Lua de mel no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="1" data-o="7"><img src="/img/pagina/card-enxoval.webp?v=1" alt="Enxoval no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="2" data-o="6"><img src="/img/pagina/card-civil.webp?v=1" alt="Civil no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="3" data-o="5"><img src="/img/pagina/card-moodboard.webp?v=1" alt="Mural no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="4" data-o="4"><img src="/img/pagina/card-eventos.webp?v=1" alt="Chás e eventos no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="5" data-o="3"><img src="/img/pagina/card-playlist.webp?v=1" alt="Playlist no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="6" data-o="2"><img src="/img/pagina/card-votos.webp?v=1" alt="Votos no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="7" data-o="1"><img src="/img/pagina/card-mesas.webp?v=1" alt="Mapa de mesas no app" loading="lazy" width="336" height="453"></div>
+      <div class="camada" data-i="8" data-o="0"><img src="/img/pagina/card-cortejo.webp?v=1" alt="Cortejo no app" loading="lazy" width="336" height="453"></div>
+    </div></div>
+    <ul class="rotulos">
+      <li data-o="0"><i></i><span><b>Cortejo</b><small>Quem entra e em que ordem</small></span></li>
+      <li data-o="1"><i></i><span><b>Mapa de mesas</b><small>Quem senta em cada mesa</small></span></li>
+      <li data-o="2"><i></i><span><b>Votos</b><small>O que vocês vão dizer no altar</small></span></li>
+      <li data-o="3"><i></i><span><b>Playlist</b><small>As músicas de cada momento</small></span></li>
+      <li data-o="4"><i></i><span><b>Chás e eventos</b><small>Chá de panela, despedidas e outros eventos</small></span></li>
+      <li data-o="5"><i></i><span><b>Mural</b><small>As referências de cada parte do casamento</small></span></li>
+      <li data-o="6"><i></i><span><b>Civil</b><small>O passo a passo do casamento no cartório</small></span></li>
+      <li data-o="7"><i></i><span><b>Enxoval</b><small>O que comprar para cada cômodo da casa nova</small></span></li>
+      <li data-o="8"><i></i><span><b>Lua de mel</b><small>Destino, datas, reservas e o que preparar antes de viajar</small></span></li>
+    </ul>
+  </div>
+  <div class="c2-ver" id="c2-ver">
+  <button type="button" class="ver-telas" id="ver-telas">Ver todas as telas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<section class="cena c3" id="cena3">
+  <div class="passos-bar" aria-hidden="true"><span class="pb-bola" data-b="0">1</span><span class="pb-linha" data-b="0"><i></i></span><span class="pb-bola" data-b="1">2</span><span class="pb-linha" data-b="1"><i></i></span><span class="pb-bola" data-b="2">3</span><span class="pb-linha" data-b="2"><i></i></span><span class="pb-bola" data-b="3">4</span><span class="pb-linha" data-b="3"><i></i></span></div>
+  <div class="c3-grid">
+    <ul class="passos3">
+      <li data-p="0"><span class="k">Finanças</span><h3>Controle cada gasto</h3><p>O valor de cada custo, o que já foi pago e quanto ainda sobra do orçamento + a organização de cada gasto e fornecedores da festa.</p></li>
+      <li data-p="1"><span class="k">Convidados</span><h3>Controle os convidados</h3><p>Lista de presença, ordem de entrada e organização do mapa das mesas.</p></li>
+      <li data-p="2"><span class="k">Tarefas</span><h3>Não perca nenhum prazo</h3><p>Acompanhe os prazos e organize cada tarefa do seu casamento.</p></li>
+      <li data-p="3"><span class="k">Lojinha</span><h3>Encontre o que falta para o grande dia</h3><p>Vestidos, traje do noivo, acessórios, lembrancinhas e itens para a casa nova, com o link direto da loja.</p></li>
+    </ul>
+    <div class="fone" id="fone3">
+      <img data-p="0" src="/img/pagina/fone-financeiro.webp?v=5" alt="Tela do financeiro" loading="lazy" width="560" height="1146">
+      <img data-p="1" src="/img/pagina/fone-convidados.webp?v=4" alt="Tela da lista de convidados" loading="lazy" width="560" height="1146">
+      <img data-p="2" src="/img/pagina/fone-tarefas.webp?v=2" alt="Tela das tarefas por mês" loading="lazy" width="560" height="1146">
+      <img data-p="3" src="/img/pagina/fone-loja.webp?v=3" alt="Tela da Lojinha do app" loading="lazy" width="560" height="1146">
+      <div class="tela-anim" data-v="0" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-fin.mp4?v=2" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="1" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-conv.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="tela-anim" data-v="3" style="left:3.911%;top:1.873%;width:92.177%;height:96.255%"><video src="/img/pagina/anim-loja.mp4?v=3" muted playsinline preload="auto" aria-hidden="true"></video></div>
+      <img class="moldura" src="/img/pagina/moldura.webp?v=1" alt="" width="560" height="1146" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<section class="bonus-app" id="bonus">
+  <div class="wrap">
+    <span class="bonus-pill">Bônus exclusivos</span>
+    <h2>Bônus Exclusivos Para Quem Garantir <em id="bonus-dias">nos Dias de Hoje</em></h2>
+    <p class="sub">Além do aplicativo completo, você leva 3 bônus para economizar e deixar cada detalhe mais especial.</p>
+    <div class="bonus-lista">
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus-calendario.webp?v=2" alt="" width="240" height="240" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 1</span><h3>Cronograma de tarefas para o casamento</h3><p>O que fazer a cada mês, personalizado com base nos dias que faltam para o seu casamento.</p></div></div>
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus2-foto.webp?v=3" alt="" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 2</span><h3>Guia do Casamento Econômico</h3><p>Como economizar até 30% sem abrir mão do sonho.</p></div></div>
+      <div class="bn-item"><div class="bn-img"><img src="/img/bonus-casa.webp?v=2" alt="" width="240" height="240" loading="lazy"></div>
+        <div><span class="bn-n">Bônus 3</span><h3>Grupo de Promoções para Casa Nova</h3><p>Descontos para montar o enxoval da casa nova.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="depos" id="depoimentos">
+  <div class="wrap">
+    <h2>Quem já usou <em>aprovou</em></h2>
+    <div class="depos-lista">
+      <img src="/img/pagina/depo1.webp" alt="Mensagem: Consegui sim, muito obrigada, amei o LoveCheck" width="720" height="409" loading="lazy">
+      <img src="/img/pagina/depo2.webp" alt="Mensagens: Esse aplicativo me ajudou muito, já tenho tudo organizado até o dia" width="720" height="750" loading="lazy">
+      <img src="/img/pagina/depo3.webp" alt="Mensagens: Que aplicativo maravilhoso, parabéns e obrigada pela ajuda" width="720" height="401" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="comeco" id="comeco">
+  <div class="wrap comeco-wrap">
+    <h2>Começa a usar em <em>menos de 5 minutos</em></h2>
+    <ol class="comeco-passos">
+      <li class="comeco-linha" aria-hidden="true"><i></i></li>
+      <li class="cp"><span class="cp-n"><b>1</b></span><h3>Crie sua conta</h3><p>Entre com o Google ou com o seu e-mail. É grátis e não pede cartão de crédito.</p></li>
+      <li class="cp"><span class="cp-n"><b>2</b></span><h3>Personalize</h3><p>Escolha seu tema visual favorito e insira as informações do seu casamento.</p></li>
+      <li class="cp"><span class="cp-n"><b>3</b></span><h3>Organize tudo</h3><p>Use as finanças, os convidados, as tarefas, a cerimônia e a Lojinha para organizar cada detalhe do seu grande dia.</p></li>
+      <li class="cp"><span class="cp-n"><b>4</b></span><h3>Curta o processo</h3><p>Com tudo organizado, você tem energia para aproveitar cada momento.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="wrap">
+    <h2>Comece <em>grátis</em></h2>
+    <p class="sub">Crie sua conta e comece a organizar o seu casamento hoje.</p>
+    <div class="planos planos-um">
+      <div class="plano top" id="plano-gratis">
+        <span class="selo-top">Grátis</span>
+        <h3>LoveCheck</h3>
+        <div class="preco"><small>por apenas</small><b><span class="per-rs">R$</span> 0</b><span>sem cartão de crédito</span></div>
+        <ul class="plano-inclui">
+          <li><b>Finanças:</b> orçamento, gastos e fornecedores</li>
+          <li><b>Convidados:</b> lista, padrinhos e mapa de mesas</li>
+          <li><b>Tarefas</b> com prazo pela data do casamento</li>
+          <li><b>Cerimônia:</b> ordem de entrada, votos e playlist</li>
+          <li><b>Lojinha</b> com produtos para o casamento</li>
+          <li><b>Planner a dois:</b> o noivo edita junto</li>
+        </ul>
+        <a class="btn pulsa" href="/app" id="bt-gratis">Começar grátis</a>
+        <div class="selos"><span>Sem cartão</span><span>*</span><span>Acesso imediato</span><span>*</span><span>Celular e computador</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<div class="tl" id="telas" role="dialog" aria-modal="true" aria-labelledby="tl-t" hidden>
+  <div class="tl-caixa">
+    <button type="button" class="tl-fechar" aria-label="Fechar">&times;</button>
+    <p class="tl-pre">Cerimônia</p>
+    <h2 id="tl-t">Todas as telas <em>da cerimônia</em></h2>
+    <p class="tl-nota">Exemplo com um casamento fictício, do jeito que fica no app depois de preenchido.</p>
+    <div class="tl-palco">
+      <button type="button" class="tl-seta esq" aria-label="Tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="tl-trilho" id="tl-trilho"><figure class="tl-slide"><img src="/img/pagina/telas/convidados.webp?v=1" alt="Tela de Convidados do app" width="560" height="1146" loading="lazy"><figcaption><b>Convidados</b><span>Lista com confirmação de presença</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/padrinhos.webp?v=1" alt="Tela de Padrinhos do app" width="560" height="1146" loading="lazy"><figcaption><b>Padrinhos</b><span>Padrinhos, madrinhas e daminhas</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/convites.webp?v=1" alt="Tela de Convites do app" width="560" height="1146" loading="lazy"><figcaption><b>Convites</b><span>Quem já recebeu o convite</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/cortejo.webp?v=1" alt="Tela de Cortejo do app" width="560" height="1146" loading="lazy"><figcaption><b>Cortejo</b><span>Quem entra e em que ordem</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/mesas.webp?v=1" alt="Tela de Mapa de mesas do app" width="560" height="1146" loading="lazy"><figcaption><b>Mapa de mesas</b><span>Quem senta em cada mesa</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/votos.webp?v=1" alt="Tela de Votos do app" width="560" height="1146" loading="lazy"><figcaption><b>Votos</b><span>O que vocês vão dizer no altar</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/playlist.webp?v=1" alt="Tela de Playlist do app" width="560" height="1146" loading="lazy"><figcaption><b>Playlist</b><span>As músicas de cada momento</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/eventos.webp?v=1" alt="Tela de Chás e eventos do app" width="560" height="1146" loading="lazy"><figcaption><b>Chás e eventos</b><span>Chá de panela, despedidas e outros eventos</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/moodboard.webp?v=1" alt="Tela de Mural do app" width="560" height="1146" loading="lazy"><figcaption><b>Mural</b><span>As referências de cada parte do casamento</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/civil.webp?v=1" alt="Tela de Civil do app" width="560" height="1146" loading="lazy"><figcaption><b>Civil</b><span>O passo a passo do casamento no cartório</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/enxoval.webp?v=1" alt="Tela de Enxoval do app" width="560" height="1146" loading="lazy"><figcaption><b>Enxoval</b><span>O que comprar para cada cômodo da casa nova</span></figcaption></figure><figure class="tl-slide"><img src="/img/pagina/telas/luamel.webp?v=1" alt="Tela de Lua de mel do app" width="560" height="1146" loading="lazy"><figcaption><b>Lua de mel</b><span>Destino, datas, reservas e o que preparar</span></figcaption></figure></div>
+      <button type="button" class="tl-seta dir" aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="tl-pontos" id="tl-pontos"><button type="button" aria-label="Convidados" data-i="0"></button><button type="button" aria-label="Padrinhos" data-i="1"></button><button type="button" aria-label="Convites" data-i="2"></button><button type="button" aria-label="Cortejo" data-i="3"></button><button type="button" aria-label="Mapa de mesas" data-i="4"></button><button type="button" aria-label="Votos" data-i="5"></button><button type="button" aria-label="Playlist" data-i="6"></button><button type="button" aria-label="Chás e eventos" data-i="7"></button><button type="button" aria-label="Mural" data-i="8"></button><button type="button" aria-label="Civil" data-i="9"></button><button type="button" aria-label="Enxoval" data-i="10"></button><button type="button" aria-label="Lua de mel" data-i="11"></button></div>
+  </div>
+</div>
+<footer><div class="wrap"><p>LoveCheck · Planner do casamento · App no navegador</p><p>Este site não faz parte do Facebook nem do Google e não é endossado por eles.</p></div></footer>
+
+<div class="aviso" id="aviso">Link de checkout ainda não configurado.</div>
+<script>
+(function(){
+  var O = window.OFERTA;
+  /* checkout com UTMs */
+  var aviso = document.getElementById('aviso');
+  function ir(url, valor){
+    if (!url) { aviso.style.display = 'block'; setTimeout(function(){ aviso.style.display = 'none'; }, 2500); return; }
+    px('InitiateCheckout', { value: valor, currency: 'BRL' });
+    var qs = location.search.replace(/^\?/, ''); if (qs) url += (url.indexOf('?') < 0 ? '?' : '&') + qs;
+    location.href = url;
+  }
+  document.querySelectorAll('[data-checkout]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault(); var t = el.getAttribute('data-checkout');
+      if (t === 'periodo') { var m = per.meses; ir(O['CHECKOUT_' + m + 'M'], +(O.PERIODOS[m] * m).toFixed(2)); }
+      else if (t === 'mensal') ir(O.CHECKOUT_MENSAL, O.PRECO_MENSAL);
+    });
+  });
+  /* plano por período: 3, 6 ou 12 meses, sugerido pela data do casamento */
+  var per = { meses: 12 }, NOMES = { 3: 'Plano 3 meses', 6: 'Plano 6 meses', 12: 'Plano Anual' };
+  function rs(v){ return v.toFixed(2).replace('.', ','); }
+  function pintarPer(){
+    var m = per.meses, pm = O.PERIODOS[m], tot = pm * m;
+    document.querySelectorAll('.per-opcoes button').forEach(function(b){ var on = +b.getAttribute('data-meses') === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    document.getElementById('per-titulo').textContent = NOMES[m];
+    document.getElementById('per-mes').textContent = rs(pm);
+    document.getElementById('per-total').textContent = 'Total de R$ ' + rs(tot) + ' por ' + m + ' meses';
+    document.getElementById('per-eco').textContent = 'Economia de ' + Math.round((1 - pm / O.PRECO_MENSAL) * 100) + '% em relação ao mensal';
+    document.getElementById('per-btn').textContent = 'Quero o ' + NOMES[m];
+  }
+  document.querySelectorAll('.per-opcoes button').forEach(function(b){
+    b.addEventListener('click', function(){ per.meses = +b.getAttribute('data-meses'); pintarPer(); });
+  });
+  if (document.getElementById('per-titulo')) pintarPer();
+})();
+</script>
+<script>
+/* Título dos bônus: os 3 últimos dias, sempre terminando em hoje (horário de Brasília) */
+(function(){ try{
+  var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+  var h=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  var d=[2,1,0].map(function(n){ var x=new Date(h.getTime()-n*864e5); return {d:x.getUTCDate(),m:x.getUTCMonth()}; });
+  var t;
+  if(d[0].m===d[2].m) t=d[0].d+', '+d[1].d+' e '+d[2].d+' de '+MES[d[2].m];
+  else t=d.map(function(x,i){ var ult=i===2||d[i+1].m!==x.m; return x.d+(ult?' de '+MES[x.m]:''); }).join(', ').replace(/, ([^,]*)$/,' e $1');
+  var el=document.getElementById('bonus-dias'); if(el) el.textContent='nos Dias '+t;
+}catch(e){} })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+/* Cenas animadas pela rolagem. Sem GSAP ou com "reduzir movimento", a página fica parada e completa. */
+window.addEventListener('DOMContentLoaded', function () {
+  var calma = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p3 = document.querySelectorAll('.passos3 li'), t3 = document.querySelectorAll('#fone3 img[data-p]'), v3 = document.querySelectorAll('#fone3 .tela-anim'), r2 = document.querySelectorAll('.rotulos li');
+  var pbB = document.querySelectorAll('.pb-bola'), pbL = document.querySelectorAll('.pb-linha i');
+  function barra(prog) { var t = prog * 4; pbB.forEach(function (b, k) { b.classList.toggle('on', t >= k); }); pbL.forEach(function (l, k) { l.style.width = Math.max(0, Math.min(1, t - k)) * 100 + '%'; }); }
+  /* vídeo da tela: volta ao começo e toca uma vez; se o navegador não deixar tocar, fica o print parado */
+  function tocar(box) {
+    var v = box.querySelector('video'); if (!v) return;
+    try { v.currentTime = 0; } catch (e) {}
+    box.classList.add('on');
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () { box.classList.remove('on'); });
+  }
+  function parar(box) { box.classList.remove('on'); var v = box.querySelector('video'); if (v) v.pause(); }
+  var atual = -1;
+  function passo(n, anima) {
+    p3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); }); t3.forEach(function (x) { x.classList.toggle('on', +x.dataset.p === n); });
+    if (!anima || n === atual) return;
+    atual = n;
+    v3.forEach(function (b) { if (+b.dataset.v === n) tocar(b); else parar(b); });
+  }
+  passo(0);
+  if (calma || !window.gsap || !window.ScrollTrigger) { document.body.classList.add('sem-anim'); r2.forEach(function (x) { x.classList.add('on'); }); document.querySelectorAll('.cp').forEach(function (x) { x.classList.add('on'); }); var cl = document.querySelector('.comeco-linha'); if (cl) cl.style.setProperty('--p', 1);
+    var bt0 = document.getElementById('bt-rolar'); if (bt0) bt0.addEventListener('click', function () { var c2 = document.getElementById('cena2'); if (c2) c2.scrollIntoView({ behavior: 'smooth' }); });
+    return; }
+  gsap.registerPlugin(ScrollTrigger);
+  /* o layout (celular ou computador) é decidido pela largura e refeito se a janela mudar */
+  /* rolagem suave (Lenis) ligada ao GSAP: o movimento fica contínuo entre as cenas */
+  /* rolagem suave só com mouse: no celular a rolagem nativa do dedo é mais fluida e não briga com as cenas presas */
+  var toque = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (window.Lenis && !toque) {
+    var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    window.lenisSite = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { var alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); lenis.scrollTo(alvo, { offset: -70, duration: 1.6 }); });
+    });
+  } else {
+    /* sem Lenis (toque): os links internos rolam suave pelo navegador */
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      if (a.getAttribute('href').length < 2) return;
+      a.addEventListener('click', function (e) { var alvo = document.querySelector(a.getAttribute('href')); if (!alvo) return; e.preventDefault(); scrollTo({ top: alvo.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); });
+    });
+  }
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  /* botão abaixo do celular: a animação da primeira cena acontece sozinha, rolando até a próxima cena */
+  (function () {
+    var bt = document.getElementById('bt-rolar'); if (!bt) return;
+    var rolando = 0;
+    function suave(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function parar() { if (rolando) { cancelAnimationFrame(rolando); rolando = 0; } }
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, parar, { passive: true }); });
+    bt.addEventListener('click', function () {
+      var alvo = window.fimCena1 ? window.fimCena1() + 2 : (document.getElementById('cena2') || document.body).offsetTop;
+      var dur = Math.min(3200, Math.max(1600, Math.abs(alvo - scrollY) * 2.2));
+      if (window.lenisSite) { window.lenisSite.scrollTo(alvo, { duration: dur / 1000, easing: suave, lock: true }); return; }
+      parar();
+      var y0 = scrollY, t0 = performance.now();
+      (function passo(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        window.scrollTo(0, y0 + (alvo - y0) * suave(k));
+        rolando = k < 1 ? requestAnimationFrame(passo) : 0;
+      })(t0);
+    });
+  })();
+
+  gsap.matchMedia().add({ cel: '(max-width: 759px)', pc: '(min-width: 760px)' }, function (ctx) {
+  var cel = ctx.conditions.cel;
+  /* no celular a animação acompanha o dedo quase na hora (menos atraso = menos sensação de travada) */
+  var SC = cel ? 0.35 : 1;
+  /* no celular, sem desfoque nas transições (pesado para o celular redesenhar a cada rolagem) */
+  var BL = function (v) { return cel ? 'none' : v; };
+  /* cena 1: os objetos se afastam, o app gira e some, e a frase aparece */
+  var tl1 = gsap.timeline({ scrollTrigger: { trigger: '#cena1', start: function () { var c = document.getElementById('cena1'); return Math.max(0, c.getBoundingClientRect().bottom + scrollY - innerHeight); }, end: cel ? '+=85%' : '+=130%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+
+  tl1.to('.c1-txt, #selo1, #prova1', { y: -50, opacity: 0, filter: BL('blur(8px)'), ease: 'none', duration: .45 }, 0)
+     .to('#fone1', { rotateX: 16, rotateY: -14, scale: .82, y: -30, ease: 'none', duration: .55 }, 0)
+     .to('#fone1', { opacity: 0, y: -90, scale: .7, filter: BL('blur(6px)'), ease: 'none', duration: .35 }, .5);
+  /* os 4 cards saem de dentro do celular e ficam flutuando em volta dele */
+  var voa = gsap.utils.toArray('.kpi-voa');
+  gsap.set(voa, { opacity: 0, scale: .55 });
+  voa.forEach(function (c, i) {
+    var lado = i % 2 ? 1 : -1, baixo = i > 1 ? 1 : 0;
+    var esc = cel ? 1.18 : 1.55;
+    /* no celular os cards encostam nas laterais da tela, sem cortar */
+    var xCel = function () {
+      var f = document.getElementById('fone1').getBoundingClientRect(), L = f.left + c.offsetLeft, w = c.offsetWidth, m = 8;
+      return lado < 0 ? m - L + (esc - 1) * w / 2 : innerWidth - m - (L + w) - (esc - 1) * w / 2;
+    };
+    tl1.to(c, { opacity: 1, scale: esc, x: cel ? xCel : 0, xPercent: cel ? 0 : lado * 118 + lado * baixo * 12, yPercent: baixo ? (cel ? 20 : 40) : (cel ? -30 : -50), rotation: lado * (baixo ? 4 : -3), ease: 'power1.out', duration: .3 }, i * .025);
+  });
+  tl1.to(voa, { opacity: 0, y: -40, ease: 'none', duration: .2 }, .55);
+  /* os emojis surgem em volta da frase, cada um vindo de um lado */
+  document.querySelectorAll('.c1 .emo').forEach(function (e, i) {
+    var dx = +e.dataset.dx * (cel ? .6 : 1), dy = +e.dataset.dy * (cel ? .6 : 1);
+    tl1.fromTo(e, { opacity: 0, x: dx * 1.6, y: dy * 1.6, scale: .5, rotation: (i % 2 ? 1 : -1) * 20 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, ease: 'power2.out', duration: .35 }, .55 + i * .02);
+  });
+  tl1.fromTo('#frase1', { opacity: 0, scale: .94, filter: BL('blur(14px)') }, { opacity: 1, scale: 1, filter: BL('blur(0px)'), ease: 'none', duration: .3 }, .55);
+
+  /* a frase fica parada e nítida por um trecho do scroll, para dar tempo de ler */
+  /* ligação 1 → 2: a frase cresce e se desfaz enquanto o título da cena 2 entra saindo do desfoque */
+  tl1.to('#frase1', { opacity: 0, scale: 1.12, filter: BL('blur(12px)'), ease: 'none', duration: .25 }, 1.4);
+  tl1.to('.c1 .emo', { opacity: 0, scale: .6, ease: 'none', duration: .25 }, 1.4);
+  gsap.fromTo('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 0, y: 40, filter: BL('blur(10px)') }, { opacity: 1, y: 0, filter: BL('blur(0px)'), ease: 'none', stagger: .08,
+    scrollTrigger: { trigger: '#cena2', start: 'top 100%', end: 'top 30%', scrub: SC } });
+  gsap.fromTo('.pilha-area', { opacity: 0, y: 70, scale: .85 }, { opacity: 1, y: 0, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#cena2', start: 'top 90%', end: 'top 20%', scrub: SC } });
+
+  /* cena 2: o app se abre em camadas, com o nome de cada parte */
+  var gap = cel ? 8 : 16, cams = gsap.utils.toArray('.camada'), NC = cams.length, COLS = 3;
+  /* inclinação da pilha em valores explícitos (ler a do CSS deixava um giro de lado sobrando) */
+  gsap.set('.pilha-in', { rotationX: 56, rotationY: 0, rotationZ: -34, scale: 1 });
+  var tl2 = gsap.timeline({ scrollTrigger: { trigger: '#cena2', start: 'top top', end: cel ? '+=210%' : '+=310%', scrub: SC, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: function (st) { var k = Math.floor(st.progress * 3.1 * NC); r2.forEach(function (li) { li.classList.toggle('on', +li.dataset.o <= k); }); } } });
+  window.fimCena1 = function () { return tl2.scrollTrigger.start; };
+  tl2.from('.pilha-in', { rotateX: 0, rotateZ: 0, scale: .9, ease: 'none', duration: .3 }, 0).to('.pilha', { scale: cel ? .8 : .9, y: cel ? function () { return Math.min(26, innerHeight * .035); } : 0, ease: 'none', duration: .7 }, .25);
+  cams.forEach(function (c) { var i = +c.dataset.i; tl2.to(c, { z: (i - (NC - 1) / 2) * gap * 2, y: '-50%', ease: 'none', duration: .7 }, .25); });
+  /* final: os títulos e os tópicos ficam claros e os cards se espalham em grade, 3 por linha, ocupando a tela */
+  /* a grade fica entre o subtítulo e os tópicos (no computador, à esquerda dos tópicos) */
+  var gy = function (el) { return gsap.getProperty(el, 'y') || 0; }, gx = function (el) { return gsap.getProperty(el, 'x') || 0; };
+  function desceRot() {
+    if (!cel) return 0;
+    var sec = document.getElementById('cena2').getBoundingClientRect(), r = document.querySelector('.rotulos'), b = r.getBoundingClientRect();
+    return (innerHeight - 14) - (b.bottom - sec.top - gy(r));
+  }
+  function espaco() {
+    var sec = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), pl = pe.getBoundingClientRect();
+    var sub = document.querySelector('#cena2 .sub') || document.querySelector('#cena2 h2'), sb = sub.getBoundingClientRect(), r = document.querySelector('.rotulos'), rb = r.getBoundingClientRect();
+    var ini = sb.bottom - sec.top - gy(sub) + (cel ? 12 : 18);
+    var fim = cel ? (rb.top - sec.top - gy(r)) + desceRot() - 12 : innerHeight - 14;
+    return { h: fim - ini, ini: ini, dy: (ini + fim) / 2 - (pl.top + pl.height / 2 - sec.top - gy(pe)) };
+  }
+  function zona() {
+    var a = document.getElementById('cena2').getBoundingClientRect();
+    if (cel) return { cx: a.left + a.width / 2, larg: Math.min(innerWidth - 16, 1000) };
+    var rl = document.querySelector('.rotulos').getBoundingClientRect().left, L = a.left + 24, R = rl - 28;
+    return { cx: (L + R) / 2, larg: Math.min(R - L, 1000) };
+  }
+  var alturaGrade = 0;
+  function grade(c) {
+    var W = c.offsetWidth, g = cel ? 8 : 12, linhas = Math.ceil(NC / COLS), larg = zona().larg, k = (larg - g * (COLS - 1)) / COLS / W;
+    var bruto = function (l) { return Math.max.apply(null, cams.filter(function (x) { return Math.floor(+x.dataset.o / COLS) === l; }).map(function (x) { return x.offsetHeight; })); };
+    var soma = 0; for (var q = 0; q < linhas; q++) soma += bruto(q);
+    k = Math.min(k, (espaco().h - g * (linhas - 1)) / soma);
+    var cel1 = W * k, pos = +c.dataset.o, col = pos % COLS, lin = Math.floor(pos / COLS), alt = [];
+    for (var l = 0; l < linhas; l++) alt.push(bruto(l) * k);
+    var total = alt.reduce(function (s, v) { return s + v; }, 0) + g * (linhas - 1), topo = -total / 2;
+    for (var m = 0; m < lin; m++) topo += alt[m] + g;
+    alturaGrade = total;
+    return { k: k, x: (col - (COLS - 1) / 2) * (cel1 + g), y: topo + alt[lin] / 2 };
+  }
+  function centro() { var pe = document.querySelector('.pilha'), p = pe.getBoundingClientRect(); return zona().cx - (p.left + p.width / 2 - gx(pe)); }
+  tl2.add(function () { r2.forEach(function (li) { li.classList.add('on'); }); }, .95)
+     /* os textos ficam, só ficam mais claros; no celular os tópicos descem para o pé da tela e abrem espaço para a grade */
+     .to('#cena2 .k, #cena2 h2, #cena2 .sub, .rotulos', { opacity: .5, ease: 'power2.inOut', duration: .5 }, 1.05)
+     .to('.rotulos', { y: desceRot, ease: 'power2.inOut', duration: .6 }, 1.1);
+  tl2.to('.pilha', { scale: 1, x: centro, y: function () { return espaco().dy; }, ease: 'power2.inOut', duration: .6 }, 1.1)
+     .to('.pilha-in', { rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1, ease: 'power2.inOut', duration: .6 }, 1.1);
+  cams.forEach(function (c) {
+    tl2.to(c, { z: 0, scale: function () { return grade(c).k; }, x: function () { return grade(c).x; }, y: function () { return grade(c).y; }, yPercent: -50,
+      boxShadow: '0 14px 28px -16px rgba(40,10,90,.45)', ease: 'power2.inOut', duration: .6 }, 1.1);
+  });
+  tl2.to({}, { duration: .3 });
+  /* depois da grade: o celular surge em volta dos cards e cada card pousa no lugar dele na tela da Cerimônia, como no app.
+     NO_APP = centro (x, y) e largura de cada card no print, em fração do celular, na ordem de data-o */
+  var NO_APP = [[.2179, .2838], [.5, .2838], [.782, .2838], [.2179, .5521], [.5, .5521], [.782, .5521], [.2179, .8203], [.5, .8203], [.782, .8203]], LARG_APP = .2631;
+  function foneW() { return Math.min(300, innerWidth * .66, espaco().h * 560 / 1146); }
+  tl2.fromTo('#fone2', { opacity: 0, scale: .82, xPercent: -50, yPercent: -50 },
+    { opacity: 1, scale: 1, xPercent: -50, yPercent: -50, width: foneW, ease: 'power2.out', duration: .6 }, '>');
+  cams.forEach(function (c) {
+    var a = NO_APP[+c.dataset.o];
+    tl2.to(c, { x: function () { return (a[0] - .5) * foneW(); }, y: function () { return (a[1] - .5) * foneW() * 1146 / 560 - document.querySelector('.pilha-in').offsetTop / 2; },
+      scale: function () { return LARG_APP * foneW() / c.offsetWidth; }, boxShadow: '0 0 0 0 rgba(40,10,90,0)', ease: 'power2.inOut', duration: .6 }, '<');
+  });
+  /* os textos voltam ao normal e os tópicos saem: a parte fica como era, com o celular */
+  tl2.to('#cena2 .k, #cena2 h2, #cena2 .sub', { opacity: 1, ease: 'power2.out', duration: .5 }, '<');
+  tl2.to('.rotulos', { opacity: 0, ease: 'power2.out', duration: .4 }, '<');
+  /* no computador o celular vai para o centro, onde estavam os tópicos e a grade */
+  if (!cel) tl2.to('.pilha', { x: function () { var a = document.getElementById('cena2').getBoundingClientRect(), pe = document.querySelector('.pilha'), r = pe.getBoundingClientRect(); return a.left + a.width / 2 - (r.left + r.width / 2 - gx(pe)); }, ease: 'power2.inOut', duration: .6 }, '<');
+  /* pousados, os cards dão lugar ao próprio print (sem sobra de borda nem texto duplicado em cima da barra do app) */
+  tl2.to(cams, { opacity: 0, ease: 'none', duration: .15 }, '>');
+  tl2.to({}, { duration: .25 });
+  /* rolando mais um pouco: o celular vai para a esquerda e o botão Ver todas as telas aparece do lado direito */
+  /* no celular o celular ocupa a metade esquerda e o texto a metade direita, medidos na hora (cada aparelho tem uma largura) */
+  var lado = null;
+  function medirLado() {
+    var f = document.getElementById('fone2').getBoundingClientRect(), pe = document.querySelector('.pilha'), s0 = +gsap.getProperty(pe, 'scale') || 1;
+    if (!cel) { lado = { shift: Math.min(190, innerWidth * .15), scale: s0, left: null }; return lado; }
+    var m = 12, w2 = Math.min(f.width * 1.08, innerWidth * .5 - m - 6), k = w2 / f.width;
+    lado = { shift: (f.left + f.width / 2) - (m + w2 / 2), scale: s0 * k, left: m + w2 + 14 };
+    return lado;
+  }
+  function meioFone() { var f = document.getElementById('fone2').getBoundingClientRect(), c = document.getElementById('cena2').getBoundingClientRect(), b = document.getElementById('c2-ver'); return f.top + f.height / 2 - c.top - b.offsetHeight / 2; }
+  tl2.to('.pilha', { x: function () { return '-=' + medirLado().shift; }, scale: function () { return (lado || medirLado()).scale; }, ease: 'power2.inOut', duration: .6 }, '>');
+  tl2.fromTo('#c2-ver', { autoAlpha: 0, x: 40, top: meioFone, left: function () { var l = lado || medirLado(); return l.left == null ? '' : l.left; }, width: function () { var l = lado || medirLado(); return l.left == null ? '' : innerWidth - l.left - 12; } },
+    { autoAlpha: 1, x: 0, top: meioFone, ease: 'power2.out', duration: .45 }, '<+.2');
+  tl2.to({}, { duration: .5 });
+
+  /* cena 3: a tela do celular troca a cada passo */
+  ScrollTrigger.create({ trigger: '#cena3', start: 'top top', end: cel ? '+=240%' : '+=340%', pin: true, anticipatePin: 1, scrub: true,
+    onUpdate: function (st) { passo(Math.min(3, Math.floor(st.progress * 4)), true); barra(st.progress); },
+    onLeave: function () { atual = -1; }, onLeaveBack: function () { atual = -1; v3.forEach(parar); } });
+  barra(0);
+  gsap.fromTo('#fone3', { y: 120, opacity: 0, scale: .55, rotateY: 22 }, { y: 0, opacity: 1, scale: 1, rotateY: 0, ease: 'none',
+    scrollTrigger: { trigger: '#cena3', start: 'top 100%', end: 'top 25%', scrub: SC } });
+  gsap.fromTo('.passos3', { opacity: 0, x: cel ? 0 : -40, y: cel ? 30 : 0 }, { opacity: 1, x: 0, y: 0, ease: 'none',
+    scrollTrigger: { trigger: '#cena3', start: 'top 85%', end: 'top 25%', scrub: SC } });
+  /* ligação 3 → planos: o celular sobe e some enquanto os planos aparecem */
+  gsap.to('#cena3 .c3-grid', { opacity: 0, y: -80, scale: .94, ease: 'none',
+    scrollTrigger: { trigger: '#bonus', start: 'top 95%', end: 'top 35%', scrub: SC } });
+  /* bônus, depoimentos e planos ficam parados (sem o efeito de borrado ao entrar na tela) */
+  /* como começar: a linha se enche com a rolagem e cada número acende quando ela chega nele */
+  (function () {
+    var lista = document.querySelector('.comeco-passos'); if (!lista) return;
+    var linha = lista.querySelector('.comeco-linha'), passos = lista.querySelectorAll('.cp');
+    ScrollTrigger.create({ trigger: lista, start: cel ? 'top 75%' : 'top 80%', end: cel ? 'bottom 60%' : 'top 35%', scrub: true,
+      onUpdate: function (st) {
+        var p = st.progress; linha.style.setProperty('--p', p.toFixed(3));
+        passos.forEach(function (li, i) { li.classList.toggle('on', p >= (passos.length > 1 ? i / (passos.length - 1) : 0) - .02); });
+      } });
+  })();
+  passo(0); barra(0);
+  });
+});
+</script>
+<script>
+/* barra fixa de compra (celular): mostra depois da abertura e esconde quando os planos ou o rodapé estão na tela */
+(function () {
+  var bar = document.getElementById('barra-plano'), planos = document.getElementById('planos'), rod = document.querySelector('footer');
+  if (!bar || !planos) return;
+  function ver() {
+    var H = innerHeight, p = planos.getBoundingClientRect(), r = rod ? rod.getBoundingClientRect() : { top: 1e9 };
+    /* some enquanto as cenas com o celular estão na tela, para não cobrir o app */
+    var cena = ['cena2', 'cena3'].some(function (id) { var c = document.getElementById(id); if (!c) return false; var q = c.getBoundingClientRect(); return q.top < H * .5 && q.bottom > H * .5; });
+    var on = scrollY > H * 0.9 && !cena && !(p.top < H && p.bottom > 0) && r.top > H;
+    bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelector('a').tabIndex = on ? 0 : -1;
+  }
+  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+})();
+
+/* Ver todas as telas: abre o carrossel com as telas preenchidas */
+(function () {
+  var bt = document.getElementById('ver-telas'), m = document.getElementById('telas'); if (!bt || !m) return;
+  var tr = document.getElementById('tl-trilho'), sl = tr.querySelectorAll('.tl-slide'), pt = document.querySelectorAll('#tl-pontos button');
+  var esq = m.querySelector('.tl-seta.esq'), dir = m.querySelector('.tl-seta.dir'), atual = 0;
+  function marcar() {
+    var meio = tr.scrollLeft + tr.clientWidth / 2, k = 0, d = 1e9;
+    sl.forEach(function (x, i) { var c = x.offsetLeft + x.offsetWidth / 2, dd = Math.abs(c - meio); if (dd < d) { d = dd; k = i; } });
+    atual = k;
+    sl.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+    pt.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+    esq.disabled = k === 0; dir.disabled = k === sl.length - 1;
+  }
+  function ir(i) { i = Math.max(0, Math.min(sl.length - 1, i)); var x = sl[i]; tr.scrollTo({ left: x.offsetLeft - (tr.clientWidth - x.offsetWidth) / 2, behavior: 'smooth' }); }
+  var t; tr.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(marcar); }, { passive: true });
+  esq.addEventListener('click', function () { ir(atual - 1); });
+  dir.addEventListener('click', function () { ir(atual + 1); });
+  pt.forEach(function (x) { x.addEventListener('click', function () { ir(+x.getAttribute('data-i')); }); });
+  function abrir() {
+    m.hidden = false; document.body.classList.add('tl-aberto'); if (window.lenisSite) window.lenisSite.stop();
+    sl.forEach(function (x) { var im = x.querySelector('img'); im.loading = 'eager'; });
+    tr.style.scrollBehavior = 'auto'; tr.scrollLeft = 0; tr.style.scrollBehavior = '';
+    requestAnimationFrame(function () { m.classList.add('on'); marcar(); m.querySelector('.tl-fechar').focus({ preventScroll: true }); });
+  }
+  function fechar() {
+    m.classList.remove('on'); document.body.classList.remove('tl-aberto'); if (window.lenisSite) window.lenisSite.start();
+    setTimeout(function () { m.hidden = true; }, 250); bt.focus({ preventScroll: true });
+  }
+  bt.addEventListener('click', abrir);
+  m.querySelector('.tl-fechar').addEventListener('click', fechar);
+  m.addEventListener('click', function (e) { if (e.target === m) fechar(); });
+  document.addEventListener('keydown', function (e) {
+    if (m.hidden) return;
+    if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowRight') ir(atual + 1); else if (e.key === 'ArrowLeft') ir(atual - 1);
+  });
+  /* com o mouse, dá para arrastar o carrossel */
+  var arr = null;
+  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; arr = { x: e.clientX, s: tr.scrollLeft }; tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto'; });
+  addEventListener('pointermove', function (e) { if (arr) tr.scrollLeft = arr.s - (e.clientX - arr.x); });
+  addEventListener('pointerup', function () { if (!arr) return; arr = null; tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; ir(atual); });
+})();
+</script>
+</body>
+</html>
